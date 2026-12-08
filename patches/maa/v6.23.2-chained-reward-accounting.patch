@@ -1,0 +1,53 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 7d40b69..fd5b1d1 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2241,21 +2241,35 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_a
+         if (!is_reward_shop(cards_after)) {
+             break;
+         }
+-        // 三个免费干员同时出现表示刚才的购买触发了合成。赠送的干员要另行领取。
+-        // 同名素材可能已经合成，失去原副本后不能再沿用它的开局格。
+-        const auto material = [&](const OpeningOper& oper) {
+-            return card.name.empty() || oper.name == card.name;
+-        };
+-        if (opening) {
+-            std::erase_if(*opening, material);
++        board.pending_deploy = true;
++        if (phase == ShopPhase::PromotionReward) {
++            // An additional reward choice does not promote the reward just claimed.
++            if (!card.name.empty()) {
++                board.bench_known.emplace_back(card.name, card.tier);
++            }
++        }
++        else {
++            // 同名素材可能已经合成，失去原副本后不能再沿用它的开局格。
++            const auto material = [&](const OpeningOper& oper) {
++                return card.name.empty() || oper.name == card.name;
++            };
++            if (opening) {
++                std::erase_if(*opening, material);
++            }
++            const auto slots_before = slots_left(before);
++            const auto slots_after = slots_left(after);
++            const auto freed =
++                slots_before && slots_after ? std::optional { *slots_after - *slots_before } : std::nullopt;
++            record_promotion(board, card, freed);
+         }
+-        const auto slots_before = slots_left(before);
+-        const auto slots_after = slots_left(after);
+-        const auto freed = slots_before && slots_after ? std::optional { *slots_after - *slots_before } : std::nullopt;
+-        record_promotion(board, card, freed);
+         const auto reward = shop_pick(cards_after, board, 0, -1);
+-        LogInfo << "promotion after purchase:" << card.name << "purchases" << count << "reward" << reward->name;
+-        board.pending_deploy = true;
++        LogInfo << (phase == ShopPhase::PromotionReward ? "another reward after claimed reward:"
++                                                        : "promotion after purchase:")
++                << card.name << "purchases" << count << "reward" << (reward ? reward->name : "");
++        if (!reward) {
++            LogWarn << "reward options unreadable after purchase; stop claiming";
++            break;
++        }
+         before = after;
+         card = *reward;
+         phase = ShopPhase::PromotionReward;

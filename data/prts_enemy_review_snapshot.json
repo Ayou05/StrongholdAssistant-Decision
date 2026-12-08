@@ -1,0 +1,1202 @@
+{
+  "enemies": {
+    "prts-enemy-019996f63dadff09": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-019996f63dadff09",
+      "name": "异光体饲育者"
+    },
+    "prts-enemy-01bfadcb90161ee9": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-01bfadcb90161ee9",
+      "name": "“榴弹炮”"
+    },
+    "prts-enemy-022985a52a273664": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-022985a52a273664",
+      "name": "速射轻弩手"
+    },
+    "prts-enemy-036dff29d49e5734": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-036dff29d49e5734",
+      "name": "高级军用猎狗"
+    },
+    "prts-enemy-047644358e0d0ce9": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-047644358e0d0ce9",
+      "name": "帝国炮火先兆者"
+    },
+    "prts-enemy-070e70817546962d": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-070e70817546962d",
+      "name": "掠海漂移体"
+    },
+    "prts-enemy-0a6906a4bc757deb": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-0a6906a4bc757deb",
+      "name": "疯狂的逐腐兽"
+    },
+    "prts-enemy-0abd330b7da3315e": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-0abd330b7da3315e",
+      "name": "萨卡兹子裔轰击者"
+    },
+    "prts-enemy-0baa75c3db3981e1": {
+      "attributes": {
+        "敌人": "假想敌：茧",
+        "标准模拟": "298,800",
+        "终极模拟": "4,150,000 6,225,0007,885,000 10,644,750",
+        "绝境模拟": "2,490,0004,731,000 4,257,900",
+        "险境模拟": "996,0001,892,400 1,703,160"
+      },
+      "category": "leader",
+      "id": "prts-enemy-0baa75c3db3981e1",
+      "name": "假想敌：茧"
+    },
+    "prts-enemy-0bc54769abe9e265": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-0bc54769abe9e265",
+      "name": "假想敌：黑云"
+    },
+    "prts-enemy-0d863a6a72be871c": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-0d863a6a72be871c",
+      "name": "法术大师A2"
+    },
+    "prts-enemy-0e478ea2aed9fff1": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-0e478ea2aed9fff1",
+      "name": "深池伙友卫队"
+    },
+    "prts-enemy-0fe3dd2b351bbb5b": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-0fe3dd2b351bbb5b",
+      "name": "巫王乐团管乐家"
+    },
+    "prts-enemy-1144e236a372566b": {
+      "attributes": {
+        "敌人": "假想敌：鳍",
+        "标准模拟": "151,200 166,320",
+        "终极模拟": "2,100,000 3,465,0006,175,000 8,196,875",
+        "绝境模拟": "1,260,000 1,386,0003,705,000 3,278,750",
+        "险境模拟": "504,000 554,4001,482,000 1,311,500"
+      },
+      "category": "leader",
+      "id": "prts-enemy-1144e236a372566b",
+      "name": "假想敌：鳍"
+    },
+    "prts-enemy-13adb8df3885fd78": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-13adb8df3885fd78",
+      "name": "魂灵涡流"
+    },
+    "prts-enemy-1462286b3ebbadd6": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-1462286b3ebbadd6",
+      "name": "深池方阵战士"
+    },
+    "prts-enemy-15198d737a8e8cf8": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-15198d737a8e8cf8",
+      "name": "业余竞演者"
+    },
+    "prts-enemy-15732d054b96cc8a": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-15732d054b96cc8a",
+      "name": "寻路者信使"
+    },
+    "prts-enemy-1782cd60915bded5": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-1782cd60915bded5",
+      "name": "访问团老兵"
+    },
+    "prts-enemy-1813077f680e7fbb": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-1813077f680e7fbb",
+      "name": "深池暗影术师"
+    },
+    "prts-enemy-19ff48b66cd749cc": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-19ff48b66cd749cc",
+      "name": "萨卡兹子裔集恨者"
+    },
+    "prts-enemy-1b2f7cc3d1ec6d39": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-1b2f7cc3d1ec6d39",
+      "name": "身观"
+    },
+    "prts-enemy-1ba3b07273337887": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-1ba3b07273337887",
+      "name": "领潮员"
+    },
+    "prts-enemy-25a779177a918514": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-25a779177a918514",
+      "name": "威龙"
+    },
+    "prts-enemy-27fe580fe2d08741": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-27fe580fe2d08741",
+      "name": "新生血裔"
+    },
+    "prts-enemy-29cc18ebef79ae4b": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-29cc18ebef79ae4b",
+      "name": "联合政府军犬pro"
+    },
+    "prts-enemy-2a874ed959255550": {
+      "attributes": {
+        "敌人": "假想敌：胄",
+        "标准模拟": "283,680 312,048",
+        "终极模拟": "3,940,000 6,501,0006,840,000 10,773,000",
+        "绝境模拟": "2,364,000 2,600,4004,104,000 4,309,200",
+        "险境模拟": "945,600 1,040,1601,641,600 1,723,680"
+      },
+      "category": "leader",
+      "id": "prts-enemy-2a874ed959255550",
+      "name": "假想敌：胄"
+    },
+    "prts-enemy-2dcbe325cd5a9c22": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-2dcbe325cd5a9c22",
+      "name": "访问团持盾者"
+    },
+    "prts-enemy-2e98b1ac0e8a6932": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-2e98b1ac0e8a6932",
+      "name": "萨卡兹穿刺手"
+    },
+    "prts-enemy-30cd4094000956ac": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-30cd4094000956ac",
+      "name": "巫王乐团鼓手"
+    },
+    "prts-enemy-30fa2bd016e8d0b8": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-30fa2bd016e8d0b8",
+      "name": "聚焦魂灵残迹"
+    },
+    "prts-enemy-31a3aa4c080bee2f": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-31a3aa4c080bee2f",
+      "name": "假想敌：淤困"
+    },
+    "prts-enemy-353873d384f3412d": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-353873d384f3412d",
+      "name": "萨卡兹枯朽辟路前锋"
+    },
+    "prts-enemy-35f85000a298fdf2": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-35f85000a298fdf2",
+      "name": "元核孽生者"
+    },
+    "prts-enemy-36075a0a384800de": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-36075a0a384800de",
+      "name": "访问团新兵"
+    },
+    "prts-enemy-39963d62843c468e": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-39963d62843c468e",
+      "name": "“喷射罐”"
+    },
+    "prts-enemy-3a181c04b19f2319": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-3a181c04b19f2319",
+      "name": "骨海漂流体"
+    },
+    "prts-enemy-3b178f96c985587a": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-3b178f96c985587a",
+      "name": "萨卡兹子裔补给车"
+    },
+    "prts-enemy-3b4c065234d11f53": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-3b4c065234d11f53",
+      "name": "尖端萨卡兹枯朽战车"
+    },
+    "prts-enemy-3b59a20b4569919d": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-3b59a20b4569919d",
+      "name": "假想敌：再生"
+    },
+    "prts-enemy-3cc934d0105163f3": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-3cc934d0105163f3",
+      "name": "重装五十夫长"
+    },
+    "prts-enemy-3e5a8119956c7e1c": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-3e5a8119956c7e1c",
+      "name": "假想敌：骨刺"
+    },
+    "prts-enemy-3e8683328aa7604b": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-3e8683328aa7604b",
+      "name": "控潮术师"
+    },
+    "prts-enemy-3e878bcc7c6a6d5f": {
+      "attributes": {
+        "敌人": "矩兽",
+        "标准模拟": "140,400 119,340",
+        "终极模拟": "1,950,000 2,486,250",
+        "绝境模拟": "1,170,000 994,500",
+        "险境模拟": "468,000 397,800"
+      },
+      "category": "leader",
+      "id": "prts-enemy-3e878bcc7c6a6d5f",
+      "name": "矩兽"
+    },
+    "prts-enemy-42af4cb2cb01098c": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-42af4cb2cb01098c",
+      "name": "沸血骑士团精锐"
+    },
+    "prts-enemy-44a639b1249fb5a9": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-44a639b1249fb5a9",
+      "name": "“萨科塔之眼”"
+    },
+    "prts-enemy-4691f610b8a3e901": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-4691f610b8a3e901",
+      "name": "萨卡兹子裔工匠组长"
+    },
+    "prts-enemy-477ee76e2fe948cc": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-477ee76e2fe948cc",
+      "name": "诡核集养者"
+    },
+    "prts-enemy-47bccc7a7fcae23c": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-47bccc7a7fcae23c",
+      "name": "萨卡兹子裔责罚者"
+    },
+    "prts-enemy-4b011eaf5c7d6161": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-4b011eaf5c7d6161",
+      "name": "残党乐团圆号手"
+    },
+    "prts-enemy-4b1016a5b6b51b25": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-4b1016a5b6b51b25",
+      "name": "莱茵生命防卫科高级成员"
+    },
+    "prts-enemy-4cb62b4fb236e49a": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-4cb62b4fb236e49a",
+      "name": "集团军重型火炮"
+    },
+    "prts-enemy-4ea8c710315b8f04": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-4ea8c710315b8f04",
+      "name": "深池侦察队长"
+    },
+    "prts-enemy-4f2cce2a34176497": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-4f2cce2a34176497",
+      "name": "萨卡兹王庭军战士"
+    },
+    "prts-enemy-519c70248f0a91e0": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-519c70248f0a91e0",
+      "name": "寒霜"
+    },
+    "prts-enemy-52950effedec157a": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-52950effedec157a",
+      "name": "灼藤"
+    },
+    "prts-enemy-52d003bfa03873e7": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-52d003bfa03873e7",
+      "name": "假想敌：影役"
+    },
+    "prts-enemy-5302b41698df4b8c": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-5302b41698df4b8c",
+      "name": "深池逐火精锐战士"
+    },
+    "prts-enemy-53b3e0fe88a8acb9": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-53b3e0fe88a8acb9",
+      "name": "速射劲弩手"
+    },
+    "prts-enemy-53bedbb2d43ef61d": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-53bedbb2d43ef61d",
+      "name": "“投石机”"
+    },
+    "prts-enemy-544ca5dbb1b962d6": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-544ca5dbb1b962d6",
+      "name": "萨卡兹子裔毁击者"
+    },
+    "prts-enemy-56d93482b1319d35": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-56d93482b1319d35",
+      "name": "锋盔骑士团学徒"
+    },
+    "prts-enemy-5756d327ea868363": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-5756d327ea868363",
+      "name": "萨卡兹枯朽战士组长"
+    },
+    "prts-enemy-5887a5de1946ea9b": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-5887a5de1946ea9b",
+      "name": "隐形弩手"
+    },
+    "prts-enemy-5a716ac1c9bcf287": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-5a716ac1c9bcf287",
+      "name": "战线推进者"
+    },
+    "prts-enemy-5b88cca5d503fd49": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-5b88cca5d503fd49",
+      "name": "异光体集养者"
+    },
+    "prts-enemy-5c98515e8c1190ae": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-5c98515e8c1190ae",
+      "name": "寻路者阵地破坏者"
+    },
+    "prts-enemy-5d0da6e7c616bbbd": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-5d0da6e7c616bbbd",
+      "name": "萨卡兹王庭军精锐战士"
+    },
+    "prts-enemy-5d0f4635a632ff20": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-5d0f4635a632ff20",
+      "name": "萨卡兹子裔战士组长"
+    },
+    "prts-enemy-5dbb43b31cb5d015": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-5dbb43b31cb5d015",
+      "name": "俗心"
+    },
+    "prts-enemy-5dd672ac7ef25e3e": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-5dd672ac7ef25e3e",
+      "name": "“左手”泰特斯·白杨"
+    },
+    "prts-enemy-5ea1b34d12ce169f": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-5ea1b34d12ce169f",
+      "name": "深池重甲卫士"
+    },
+    "prts-enemy-5edac508aaf2f025": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-5edac508aaf2f025",
+      "name": "宿主重装士兵"
+    },
+    "prts-enemy-5f542eafc753fa65": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-5f542eafc753fa65",
+      "name": "御4"
+    },
+    "prts-enemy-614c30025a63f00b": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-614c30025a63f00b",
+      "name": "深池侦察犬"
+    },
+    "prts-enemy-626c34f1a0c83283": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-626c34f1a0c83283",
+      "name": "萨卡兹子裔惩戒者"
+    },
+    "prts-enemy-628f6edc031d1f10": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-628f6edc031d1f10",
+      "name": "远眺"
+    },
+    "prts-enemy-62993e7be3529f27": {
+      "attributes": {
+        "敌人": "盐风主教昆图斯",
+        "标准模拟": "314,640",
+        "终极模拟": "4,370,000 6,555,000",
+        "绝境模拟": "2,622,000",
+        "险境模拟": "1,048,800"
+      },
+      "category": "leader",
+      "id": "prts-enemy-62993e7be3529f27",
+      "name": "盐风主教昆图斯"
+    },
+    "prts-enemy-62bed19f03d0ae96": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-62bed19f03d0ae96",
+      "name": "变异岩蛛α"
+    },
+    "prts-enemy-63a48d90ce527e4a": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-63a48d90ce527e4a",
+      "name": "普通囚犯"
+    },
+    "prts-enemy-64274881bddc7e04": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-64274881bddc7e04",
+      "name": "假想敌：蚀裂"
+    },
+    "prts-enemy-660ffc710ba815c0": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-660ffc710ba815c0",
+      "name": "沉沙"
+    },
+    "prts-enemy-66316d3768edb03e": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-66316d3768edb03e",
+      "name": "粹影魂灵法骸"
+    },
+    "prts-enemy-678c719db338ac8e": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-678c719db338ac8e",
+      "name": "巫王乐团圆号手"
+    },
+    "prts-enemy-67efda90aacc3e28": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-67efda90aacc3e28",
+      "name": "重装侦察兵"
+    },
+    "prts-enemy-68d5117dd2e64043": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-68d5117dd2e64043",
+      "name": "异光体掠食者"
+    },
+    "prts-enemy-6a69ebaeb3ad4929": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-6a69ebaeb3ad4929",
+      "name": "潜伏者"
+    },
+    "prts-enemy-6ad211d4b68c18df": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-6ad211d4b68c18df",
+      "name": "老练囚犯"
+    },
+    "prts-enemy-6c490842be1cd3b0": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-6c490842be1cd3b0",
+      "name": "萨卡兹枯朽战士"
+    },
+    "prts-enemy-6cb4ad03d0c53767": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-6cb4ad03d0c53767",
+      "name": "萨卡兹大剑组长"
+    },
+    "prts-enemy-6ce4a40ecf881cad": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-6ce4a40ecf881cad",
+      "name": "单核掠食者"
+    },
+    "prts-enemy-6cfaa10c6afaf143": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-6cfaa10c6afaf143",
+      "name": "军用猎狗"
+    },
+    "prts-enemy-6e8bdd63fcc4e217": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-6e8bdd63fcc4e217",
+      "name": "萨卡兹子裔寄生者"
+    },
+    "prts-enemy-6f04bad307a2b1d2": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-6f04bad307a2b1d2",
+      "name": "注能魂灵法骸"
+    },
+    "prts-enemy-6f8649ca22e051ba": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-6f8649ca22e051ba",
+      "name": "萨卡兹子裔战士"
+    },
+    "prts-enemy-6fd8e8c330b23448": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-6fd8e8c330b23448",
+      "name": "明鉴"
+    },
+    "prts-enemy-705982657359d97c": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-705982657359d97c",
+      "name": "潜水员"
+    },
+    "prts-enemy-73290ecc4ff80710": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-73290ecc4ff80710",
+      "name": "Dor-α号失败品"
+    },
+    "prts-enemy-74a3817736670626": {
+      "attributes": {
+        "敌人": "险境模拟、绝境模拟、终极模拟：红色数值为隐秘核心的数值；灰色删除线为更新前数值"
+      },
+      "category": "leader",
+      "id": "prts-enemy-74a3817736670626",
+      "name": "险境模拟、绝境模拟、终极模拟：红色数值为隐秘核心的数值；灰色删除线为更新前数值"
+    },
+    "prts-enemy-778d67d295c86682": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-778d67d295c86682",
+      "name": "“萨科塔之翼”"
+    },
+    "prts-enemy-7983d3b11781cb2d": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-7983d3b11781cb2d",
+      "name": "家族灭迹人"
+    },
+    "prts-enemy-7b2db63138337042": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-7b2db63138337042",
+      "name": "萨卡兹子裔改装补给车"
+    },
+    "prts-enemy-7bb491332fc9c109": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-7bb491332fc9c109",
+      "name": "深池侦察兵"
+    },
+    "prts-enemy-7c7e6a7f3b83b638": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-7c7e6a7f3b83b638",
+      "name": "雪怪小队"
+    },
+    "prts-enemy-7c9d31d21df3ff06": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-7c9d31d21df3ff06",
+      "name": "架桥船工"
+    },
+    "prts-enemy-7db7adb29d49404d": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-7db7adb29d49404d",
+      "name": "弧光锋卫"
+    },
+    "prts-enemy-7dd155558d1d8527": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-7dd155558d1d8527",
+      "name": "假想敌：丛生"
+    },
+    "prts-enemy-8244eced1698d932": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-8244eced1698d932",
+      "name": "深池伙友卫队精英"
+    },
+    "prts-enemy-88a8e1715e901ca8": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-88a8e1715e901ca8",
+      "name": "重弩突袭者"
+    },
+    "prts-enemy-8baa1c4c67011fdd": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-8baa1c4c67011fdd",
+      "name": "隐形弩手组长"
+    },
+    "prts-enemy-8c69262092a71e0c": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-8c69262092a71e0c",
+      "name": "步兵"
+    },
+    "prts-enemy-8ce22c15477d664f": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-8ce22c15477d664f",
+      "name": "访问团强攻冠军"
+    },
+    "prts-enemy-8e4cafad5f422604": {
+      "attributes": {
+        "敌人": "假想敌：管",
+        "标准模拟": "302,400 317,520",
+        "终极模拟": "4,200,000 6,615,0007,220,000 14,079,000",
+        "绝境模拟": "2,520,000 2,646,0004,332,000 5,631,600",
+        "险境模拟": "1,008,000 1,058,4001,732,800 2,252,640"
+      },
+      "category": "leader",
+      "id": "prts-enemy-8e4cafad5f422604",
+      "name": "假想敌：管"
+    },
+    "prts-enemy-91bcba6f77c3c144": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-91bcba6f77c3c144",
+      "name": "节日爵士乐手"
+    },
+    "prts-enemy-96b82906984781aa": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-96b82906984781aa",
+      "name": "Dor-β号复制体"
+    },
+    "prts-enemy-9785cddd763f0a7c": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-9785cddd763f0a7c",
+      "name": "变异巨岩蛛"
+    },
+    "prts-enemy-9b7f5acb59739fbe": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-9b7f5acb59739fbe",
+      "name": "变异巨岩蛛α"
+    },
+    "prts-enemy-9c83f400b552e5f5": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-9c83f400b552e5f5",
+      "name": "强壮囚犯"
+    },
+    "prts-enemy-9fd0fc5654d42f44": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-9fd0fc5654d42f44",
+      "name": "假想敌：镜眼"
+    },
+    "prts-enemy-a1e82c4ce708cbba": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-a1e82c4ce708cbba",
+      "name": "蕴核饲育者"
+    },
+    "prts-enemy-a397fffb79c4d42e": {
+      "attributes": {
+        "敌人": "假想敌：铳",
+        "标准模拟": "162,000 145,800",
+        "终极模拟": "2,250,000 3,037,5005,980,000 8,073,000",
+        "绝境模拟": "1,350,000 1,215,0003,588,000 3,229,200",
+        "险境模拟": "540,000 486,0001,435,200 1,291,680"
+      },
+      "category": "leader",
+      "id": "prts-enemy-a397fffb79c4d42e",
+      "name": "假想敌：铳"
+    },
+    "prts-enemy-a41308a844839332": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-a41308a844839332",
+      "name": "灼热源石虫"
+    },
+    "prts-enemy-a422fbfa537c2488": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-a422fbfa537c2488",
+      "name": "测试用动力装甲"
+    },
+    "prts-enemy-a42491f89477fccd": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-a42491f89477fccd",
+      "name": "弧光镜卫"
+    },
+    "prts-enemy-a42a2a2d9a1f20a7": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-a42a2a2d9a1f20a7",
+      "name": "萨卡兹枯朽战车"
+    },
+    "prts-enemy-a46e4b63298bf802": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-a46e4b63298bf802",
+      "name": "变异岩蛛"
+    },
+    "prts-enemy-a4c2f9f64932061a": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-a4c2f9f64932061a",
+      "name": "萨卡兹子裔工匠"
+    },
+    "prts-enemy-a4ce0aabc2d23bc5": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-a4ce0aabc2d23bc5",
+      "name": "假想敌：镜波"
+    },
+    "prts-enemy-a502f74a4cf4ecc9": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-a502f74a4cf4ecc9",
+      "name": "变异沙地兽"
+    },
+    "prts-enemy-a587e184d69d2b7d": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-a587e184d69d2b7d",
+      "name": "冰原卫法者"
+    },
+    "prts-enemy-a6ed66a65f1477cc": {
+      "attributes": {
+        "敌人": "“萨米的意志”",
+        "标准模拟": "290,880 319,968",
+        "终极模拟": "4,040,000 6,666,000",
+        "绝境模拟": "2,424,000 2,666,400",
+        "险境模拟": "969,600 1,066,560"
+      },
+      "category": "leader",
+      "id": "prts-enemy-a6ed66a65f1477cc",
+      "name": "“萨米的意志”"
+    },
+    "prts-enemy-a7cbc77a8563879d": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-a7cbc77a8563879d",
+      "name": "狂暴凶豕兽"
+    },
+    "prts-enemy-a97fdccaf93c1a98": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-a97fdccaf93c1a98",
+      "name": "粉碎攻坚组长"
+    },
+    "prts-enemy-aa399aac40ef6838": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-aa399aac40ef6838",
+      "name": "集团军中坚盾卫"
+    },
+    "prts-enemy-ad52074e2e4ad54c": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-ad52074e2e4ad54c",
+      "name": "逐腐兽"
+    },
+    "prts-enemy-ae1b4537a81f8e74": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-ae1b4537a81f8e74",
+      "name": "富营养的滑动者"
+    },
+    "prts-enemy-b11fc462e9afa58d": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-b11fc462e9afa58d",
+      "name": "深池伙友影刃精英"
+    },
+    "prts-enemy-b45324ef20097094": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-b45324ef20097094",
+      "name": "宿主士兵"
+    },
+    "prts-enemy-b533a33811734f63": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-b533a33811734f63",
+      "name": "Dor-1号失败品"
+    },
+    "prts-enemy-b595dfde8f54a1cf": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-b595dfde8f54a1cf",
+      "name": "残党乐团管乐家"
+    },
+    "prts-enemy-b6850cfa6dd75b74": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-b6850cfa6dd75b74",
+      "name": "深池方阵指挥官"
+    },
+    "prts-enemy-b6cb3b8637bb36da": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-b6cb3b8637bb36da",
+      "name": "深溟巢涌者"
+    },
+    "prts-enemy-b98d652bc6484d4d": {
+      "attributes": {
+        "敌人": "阿利斯泰尔，帝国余晖",
+        "标准模拟": "266,400 279,720",
+        "终极模拟": "3,700,000 5,827,500",
+        "绝境模拟": "2,220,000 2,331,000",
+        "险境模拟": "888,000 932,400"
+      },
+      "category": "leader",
+      "id": "prts-enemy-b98d652bc6484d4d",
+      "name": "阿利斯泰尔，帝国余晖"
+    },
+    "prts-enemy-ba56db0ce2a95b97": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-ba56db0ce2a95b97",
+      "name": "拳师囚犯"
+    },
+    "prts-enemy-ba594964f9b9990d": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-ba594964f9b9990d",
+      "name": "萨卡兹子裔链术师"
+    },
+    "prts-enemy-bc360f9b559d4da6": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-bc360f9b559d4da6",
+      "name": "萨卡兹悖谬暴虐兵长"
+    },
+    "prts-enemy-bcfce8dfe8a55933": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-bcfce8dfe8a55933",
+      "name": "山海众头目"
+    },
+    "prts-enemy-c2d536aa6149b06d": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-c2d536aa6149b06d",
+      "name": "磨砻"
+    },
+    "prts-enemy-c5ad3cb851a08363": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-c5ad3cb851a08363",
+      "name": "卷心籽"
+    },
+    "prts-enemy-c99b598f2ccae6c4": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-c99b598f2ccae6c4",
+      "name": "雅气"
+    },
+    "prts-enemy-ca05b3e43e78d2f6": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-ca05b3e43e78d2f6",
+      "name": "重犯"
+    },
+    "prts-enemy-cbecc0b4c1505a4c": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-cbecc0b4c1505a4c",
+      "name": "萨卡兹骸骨卫士长"
+    },
+    "prts-enemy-ce87e8d629a52f60": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-ce87e8d629a52f60",
+      "name": "寻险水手"
+    },
+    "prts-enemy-ceb402cf9f999a7b": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-ceb402cf9f999a7b",
+      "name": "弧光镜卫长"
+    },
+    "prts-enemy-cf29660e173c14e9": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-cf29660e173c14e9",
+      "name": "萨卡兹子裔链术师组长"
+    },
+    "prts-enemy-d0a08d7e224afffe": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-d0a08d7e224afffe",
+      "name": "冰原御法者"
+    },
+    "prts-enemy-d15c9b5eb5ba7aa2": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-d15c9b5eb5ba7aa2",
+      "name": "妖怪"
+    },
+    "prts-enemy-d386af950ece5565": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-d386af950ece5565",
+      "name": "萨卡兹子裔集怒者"
+    },
+    "prts-enemy-d44301de08922b84": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-d44301de08922b84",
+      "name": "深池逐火护卫"
+    },
+    "prts-enemy-d8377585d35a2608": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-d8377585d35a2608",
+      "name": "马特奥的近卫"
+    },
+    "prts-enemy-d95dde42a63e6f49": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-d95dde42a63e6f49",
+      "name": "护障·P"
+    },
+    "prts-enemy-d9b4f5208d00827d": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-d9b4f5208d00827d",
+      "name": "炽焰源石虫"
+    },
+    "prts-enemy-db60612b0e73b14c": {
+      "attributes": {
+        "敌人": "假想敌：械",
+        "标准模拟": "239,400 191,520",
+        "终极模拟": "3,325,000 3,990,0005,225,000 8,229,375",
+        "绝境模拟": "1,995,000 1,596,0003,135,000 3,291,750",
+        "险境模拟": "798,000 638,4001,254,000 1,316,700"
+      },
+      "category": "leader",
+      "id": "prts-enemy-db60612b0e73b14c",
+      "name": "假想敌：械"
+    },
+    "prts-enemy-dc961ac3ff516982": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-dc961ac3ff516982",
+      "name": "寻路者狙击手"
+    },
+    "prts-enemy-dcd5228a8fcbf162": {
+      "attributes": {},
+      "category": "此类敌人首次被击倒后会重生复苏",
+      "id": "prts-enemy-dcd5228a8fcbf162",
+      "name": "变异沙地兽α"
+    },
+    "prts-enemy-dd6f5a5cb15ea36c": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-dd6f5a5cb15ea36c",
+      "name": "猎狗pro"
+    },
+    "prts-enemy-dee68fd566d6a85f": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-dee68fd566d6a85f",
+      "name": "扶桥老手"
+    },
+    "prts-enemy-df3b9829aa9af6c1": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-df3b9829aa9af6c1",
+      "name": "萨卡兹王庭军精锐术师"
+    },
+    "prts-enemy-e2172d08c1c69efd": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-e2172d08c1c69efd",
+      "name": "守墓石像"
+    },
+    "prts-enemy-e2952e2451ff5240": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-e2952e2451ff5240",
+      "name": "萨卡兹刀兵"
+    },
+    "prts-enemy-e379e528261a15b5": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-e379e528261a15b5",
+      "name": "妖怪MKII"
+    },
+    "prts-enemy-e61a661133c37ecf": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-e61a661133c37ecf",
+      "name": "深池重甲卫士队长"
+    },
+    "prts-enemy-e624ab58e2766998": {
+      "attributes": {},
+      "category": "此类敌人需要一定攻击次数击破频次",
+      "id": "prts-enemy-e624ab58e2766998",
+      "name": "深池逐火战士"
+    },
+    "prts-enemy-e8102afda216d15c": {
+      "attributes": {},
+      "category": "此类敌人拥有隐匿隐匿",
+      "id": "prts-enemy-e8102afda216d15c",
+      "name": "山海众秘使"
+    },
+    "prts-enemy-eab46261062d4010": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-eab46261062d4010",
+      "name": "残党乐团鼓手"
+    },
+    "prts-enemy-ebe524402c217c8e": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-ebe524402c217c8e",
+      "name": "底海滑动者"
+    },
+    "prts-enemy-ecb04ed94386d3d8": {
+      "attributes": {},
+      "category": "此类敌人拥有折射折射",
+      "id": "prts-enemy-ecb04ed94386d3d8",
+      "name": "假想敌：镜膜"
+    },
+    "prts-enemy-ed5427fa70b17395": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-ed5427fa70b17395",
+      "name": "粉碎攻坚手"
+    },
+    "prts-enemy-eda86e9c8099eded": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-eda86e9c8099eded",
+      "name": "码头水手长"
+    },
+    "prts-enemy-f25d16e49285aa41": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-f25d16e49285aa41",
+      "name": "“喷爆罐”"
+    },
+    "prts-enemy-f39ea3e87e2e167d": {
+      "attributes": {},
+      "category": "此类敌人擅长造成持续性伤害持续",
+      "id": "prts-enemy-f39ea3e87e2e167d",
+      "name": "富营养的巢涌者"
+    },
+    "prts-enemy-f45a375cf57e0713": {
+      "attributes": {},
+      "category": "此类敌人拥有造成元素损伤的能力元素",
+      "id": "prts-enemy-f45a375cf57e0713",
+      "name": "码头水手"
+    },
+    "prts-enemy-f4ab28e335784258": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-f4ab28e335784258",
+      "name": "护障"
+    },
+    "prts-enemy-f57ff1535ef08761": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-f57ff1535ef08761",
+      "name": "传奇重犯"
+    },
+    "prts-enemy-f5c6c800a7e12144": {
+      "attributes": {},
+      "category": "此类敌人包含大量空中单位飞行",
+      "id": "prts-enemy-f5c6c800a7e12144",
+      "name": "法术大师A1"
+    },
+    "prts-enemy-faeac54203b1cd0e": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-faeac54203b1cd0e",
+      "name": "渎罪奇美拉"
+    },
+    "prts-enemy-fb3998c8eb40f9f4": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-fb3998c8eb40f9f4",
+      "name": "棱镜魂灵残迹"
+    },
+    "prts-enemy-fe89c6fa755dc14e": {
+      "attributes": {},
+      "category": "此类敌人拥有优秀的造成伤害和承受伤害能力特异",
+      "id": "prts-enemy-fe89c6fa755dc14e",
+      "name": "萨卡兹大剑手"
+    },
+    "prts-enemy-fef790861b67ed61": {
+      "attributes": {},
+      "category": "此类敌人在特定条件下造成高额伤害致命",
+      "id": "prts-enemy-fef790861b67ed61",
+      "name": "冰爆源石虫·α"
+    }
+  },
+  "schemaVersion": 1,
+  "sourceRevid": 456789
+}

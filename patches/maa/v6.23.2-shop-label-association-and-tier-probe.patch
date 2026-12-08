@@ -1,0 +1,91 @@
+From a6f826b9a2a2fb0a995648991e86c666d0785778 Mon Sep 17 00:00:00 2001
+From: Ayou05 <Ayou05@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 02:04:42 +0800
+Subject: [PATCH] fix(stronghold): pair theme labels and inspect unknown tiers
+
+---
+ .../StrongholdProtocol/StrongholdProtocol.json |  4 ++--
+ .../StrongholdProtocolTaskPlugin.cpp           | 18 +++++++++++++-----
+ 2 files changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+index afee41f..04f88a2 100644
+--- a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
++++ b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+@@ -559,12 +559,12 @@
+         "roi": [0, 681, 1, 1]
+     },
+     "StrongholdProtocol@Roi@ShopTierFrame": {
+-        "doc": "商店卡牌左上角的完整等阶方牌。x 相对卡牌中心。参数依次为合并卡位中心的距离、卡面文字与中心的最大水平距离、复核同名卡左边缘的位置容差，单位为像素。",
++        "doc": "商店卡牌左上角的完整等阶方牌。x 相对卡牌中心。参数依次为合并卡位中心的距离、卡面文字与中心的最大水平距离、复核同名卡左边缘的位置容差、盟约与姓名标签相对中心的左限和右限，单位为像素。",
+         "algorithm": "OcrDetect",
+         "text": [],
+         "action": "DoNothing",
+         "roi": [-71, 529, 26, 26],
+-        "specialParams": [12, 60, 8]
++        "specialParams": [12, 60, 8, 110, 30]
+     },
+     "StrongholdProtocol@Roi@ShopCostReread": {
+         "doc": "漏读卡牌费用时单独识别费用徽章。横坐标相对卡牌中心，纵坐标和区域大小固定。",
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index de3fb6a..cae509a 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1112,13 +1112,15 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+         return std::nullopt;
+     };
+     const auto frame_task = Task.get("StrongholdProtocol@Roi@ShopTierFrame");
+-    if (!frame_task || frame_task->special_params.size() != 3) {
++    if (!frame_task || frame_task->special_params.size() != 5) {
+         return {};
+     }
+     const auto& tier_frame = frame_task->roi;
+     const int merge_distance = frame_task->special_params[0];
+     const int text_distance = frame_task->special_params[1];
+     const int name_distance = frame_task->special_params[2];
++    const int label_left = frame_task->special_params[3];
++    const int label_right = frame_task->special_params[4];
+     const auto cost_roi = task_roi("StrongholdProtocol@Roi@ShopCostY");
+     std::vector<ShopCard> cards;
+     auto center = [](const Rect& r) {
+@@ -1203,7 +1205,9 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+         for (const auto& tr : results) {
+             const int cx = center(tr.rect);
+             const int cy = center_y(tr.rect);
+-            if (std::abs(cx - x) > text_distance) {
++            const bool label_row = (cy >= pact_lo && cy <= pact_hi) || (cy >= name_lo2 && cy <= name_hi2);
++            const bool label_belongs_to_card = cx >= x - label_left && cx <= x + label_right;
++            if (label_row ? !label_belongs_to_card : std::abs(cx - x) > text_distance) {
+                 continue;
+             }
+             LogTrace << "shop tr card" << x << "text" << tr.text << "cx" << cx << "cy" << cy;
+@@ -1481,11 +1485,13 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     std::tuple<bool, bool, std::pair<Group, int>, bool, int> best_score;
+     for (const auto& card : cards) {
+         const bool free = card.cost == 0;
+-        if (!card.is_oper || card.empty || card.cost < 0 || card.cost > gold || (!free && card.tier < 5)) {
++        // 其他主题的卡面等阶可能未读出；先点开详情，再由购买前校验确认等阶。
++        if (!card.is_oper || card.empty || card.cost < 0 || card.cost > gold ||
++            (!free && card.tier > 0 && card.tier < 5)) {
+             continue;
+         }
+         const bool suitable = can_buy_card(board, card, ShopPhase::Maxed, slots);
+-        if (!free && !card.name.empty() && !suitable) {
++        if (!free && card.tier > 0 && !card.name.empty() && !suitable) {
+             continue;
+         }
+         const auto copies = board.purchases.find(card.name);
+@@ -1576,7 +1582,9 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+ {
+     const bool reward = phase == ShopPhase::PromotionReward;
+     const int slots = card.cost > 0 && phase != ShopPhase::Opening ? slots_left(before).value_or(-1) : -1;
+-    if ((phase == ShopPhase::FillVacancy || !card.name.empty()) && !can_buy_card(board, card, phase, slots)) {
++    const bool inspect_unknown_tier = phase == ShopPhase::Maxed && card.tier == 0;
++    if ((phase == ShopPhase::FillVacancy || (!card.name.empty() && !inspect_unknown_tier)) &&
++        !can_buy_card(board, card, phase, slots)) {
+         return PurchaseResult::Skipped;
+     }
+     const auto gold0 = card.cost == 0 ? std::nullopt : read_gold(before);
+-- 
+2.54.0 (Apple Git-156)
+

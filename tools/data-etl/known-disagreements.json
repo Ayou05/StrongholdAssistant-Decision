@@ -1,0 +1,182 @@
+{
+  "description": "仅用于区分重复审核项；所有未解决冲突仍阻止计算发布。",
+  "sourceReleaseId": "prts-r456456-r456469-t80.0.0-s9d837195281e",
+  "sourceDisagreements": {
+    "operators": [
+      {
+        "covenantPageOnly": [
+          "不屈"
+        ],
+        "name": "幽灵鲨",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "灵巧"
+        ],
+        "name": "卡达",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "坚守"
+        ],
+        "name": "拜松",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "灵巧"
+        ],
+        "name": "陨星",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "独行"
+        ],
+        "name": "拉普兰德",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "精准"
+        ],
+        "name": "折光",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [],
+        "name": "矩",
+        "operatorPageOnly": [
+          "炎"
+        ]
+      },
+      {
+        "covenantPageOnly": [
+          "奥术"
+        ],
+        "name": "真理",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "奇迹"
+        ],
+        "name": "星源",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "灵巧"
+        ],
+        "name": "海沫",
+        "operatorPageOnly": [
+          "不屈"
+        ]
+      },
+      {
+        "covenantPageOnly": [
+          "迅捷"
+        ],
+        "name": "初雪",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [],
+        "name": "乌有",
+        "operatorPageOnly": [
+          "炎"
+        ]
+      },
+      {
+        "covenantPageOnly": [],
+        "name": "黑键",
+        "operatorPageOnly": [
+          "精准"
+        ]
+      },
+      {
+        "covenantPageOnly": [],
+        "name": "维伊",
+        "operatorPageOnly": [
+          "奥术"
+        ]
+      },
+      {
+        "covenantPageOnly": [],
+        "name": "余",
+        "operatorPageOnly": [
+          "坚守"
+        ]
+      },
+      {
+        "covenantPageOnly": [],
+        "name": "灵知",
+        "operatorPageOnly": [
+          "迅捷"
+        ]
+      },
+      {
+        "covenantPageOnly": [],
+        "name": "归溟幽灵鲨",
+        "operatorPageOnly": [
+          "不屈"
+        ]
+      },
+      {
+        "covenantPageOnly": [
+          "独行"
+        ],
+        "name": "艾丽妮",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "聚合"
+        ],
+        "name": "铃兰",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "迅捷"
+        ],
+        "name": "溯光星源",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "奥术"
+        ],
+        "name": "荒芜拉普兰德",
+        "operatorPageOnly": []
+      },
+      {
+        "covenantPageOnly": [
+          "迅捷"
+        ],
+        "name": "蕾缪安",
+        "operatorPageOnly": []
+      }
+    ],
+    "unlistedMembers": [
+      {
+        "covenant": "协防干员",
+        "name": "镜匠"
+      },
+      {
+        "covenant": "炎",
+        "name": "截云"
+      },
+      {
+        "covenant": "炎",
+        "name": "诗怀雅"
+      },
+      {
+        "covenant": "精准",
+        "name": "截云"
+      }
+    ]
+  }
+}

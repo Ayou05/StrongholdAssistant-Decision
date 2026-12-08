@@ -1,0 +1,27 @@
+From a38d61ded25cda9e0e361622595b2fb837843c0a Mon Sep 17 00:00:00 2001
+From: Ayou05 <Ayou05@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 20:17:26 +0800
+Subject: [PATCH] fix: treat closed shop card with unreadable name as skipped
+
+---
+ src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 9efd36e..d0fc3c5 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1647,7 +1647,9 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+         }
+         const auto cards = read_shop_cards(shop);
+         const auto still_on_shelf = std::ranges::any_of(cards, [&](const ShopCard& c) {
+-            return c.is_oper && !c.empty && std::abs(c.x - card.x) < 30 && c.cost == card.cost &&
++            // The selected card may lose its name/role OCR immediately after closing the panel.
++            // The unchanged slot badge, price and balance still prove no purchase happened.
++            return !c.empty && std::abs(c.x - card.x) < 30 && c.cost == card.cost &&
+                    (c.name.empty() || c.name == selected_name || c.name == card.name);
+         });
+         return still_on_shelf ? PurchaseResult::Skipped : PurchaseResult::Failed;
+-- 
+2.54.0 (Apple Git-156)
+

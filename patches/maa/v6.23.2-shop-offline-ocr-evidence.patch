@@ -1,0 +1,52 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 9c5743c..d3871c0 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1568,7 +1568,18 @@ json::object StrongholdProtocolTaskPlugin::debug_shop_cards(
+     auto observation = make_shop_observation(image, shop, BoardState {}, 0, true,
+                                              cards, "debug", std::nullopt, "unknown");
+     json::array serialized;
++    json::array unread;
+     for (const auto& card : cards) {
++        std::string unread_reason;
++        if (!card.empty && !card.is_oper && card.equipment_name.empty()) {
++            unread_reason = "牌面已定位，但名称没有匹配到干员或装备目录";
++        }
++        else if (card.cost < 0) {
++            unread_reason = "费用未读出";
++        }
++        else if (!card.empty && card.tier == 0) {
++            unread_reason = "等阶徽记无法确认";
++        }
+         serialized.emplace_back(json::object { { "x", card.x },
+                                                { "cost", card.cost },
+                                                { "tier", card.tier },
+@@ -1576,13 +1587,27 @@ json::object StrongholdProtocolTaskPlugin::debug_shop_cards(
+                                                { "isOper", card.is_oper },
+                                                { "name", card.name },
+                                                { "equipmentName", card.equipment_name },
+-                                               { "nameLeft", card.name_left } });
++                                               { "nameLeft", card.name_left },
++                                               { "unreadReason", unread_reason } });
++    }
++    // Preserve the exact OCR output for offline diagnosis of a failed name/tier
++    // join. This is diagnostic evidence only; it is not fed back into selection.
++    for (const auto* task_name : { "StrongholdProtocol@ShopCardsOcr", "StrongholdProtocol@ShopCardNamesOcr" }) {
++        OCRer ocr(image);
++        ocr.set_task_info(task_name);
++        if (auto rows = ocr.analyze()) {
++            for (const auto& row : *rows) {
++                unread.emplace_back(json::object { { "task", task_name }, { "text", row.text },
++                                                   { "score", row.score }, { "rect", (json::value)row.rect } });
++            }
++        }
+     }
+     return json::object { { "upgradeX", m_upgrade_x.value_or(-1) },
+                           { "openingPickAtGold4", opening ? opening->name : "" },
+                           { "openingPickAtGold4X", opening ? opening->x : -1 },
+                           { "preUpgradePromotion", pre_upgrade ? pre_upgrade->name : "" },
+                           { "preUpgradePromotionX", pre_upgrade ? pre_upgrade->x : -1 },
++                          { "ocrEvidence", std::move(unread) },
+                           { "observation", observation["details"] },
+                           { "cards", std::move(serialized) } };
+ }

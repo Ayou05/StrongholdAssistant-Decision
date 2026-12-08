@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="FluentAssertions" Version="8.9.0" />
+    <Content Include="TestData/*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../docs/testing/evidence/maa-closure-level12-20261203-first-shop.png" Condition="Exists('../../docs/testing/evidence/maa-closure-level12-20261203-first-shop.png')" Link="TestData/shop-closure-level12-20261203-first-shop.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../docs/testing/evidence/maa-closure-speedy-20261203-first-shop.png" Condition="Exists('../../docs/testing/evidence/maa-closure-speedy-20261203-first-shop.png')" Link="TestData/shop-closure-speedy-20261203-first-shop.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../docs/testing/evidence/speedy-paired-20261202-opening.png" Condition="Exists('../../docs/testing/evidence/speedy-paired-20261202-opening.png')" Link="TestData/speedy-paired-20261202-opening.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="TestData/live398/*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="TestData/*.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="TestData/sprite-templates-v1.bin.gz" Condition="Exists('TestData/sprite-templates-v1.bin.gz')" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="TestData/skland-guide-list.json" Condition="Exists('TestData/skland-guide-list.json')" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="TestData/shop-policy.json" Condition="Exists('TestData/shop-policy.json')" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="TestData/board-*.bmp" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <ProjectReference Include="../StrongholdAssistant.Host/StrongholdAssistant.Host.csproj" />
+    <ProjectReference Include="../StrongholdAssistant.Cli/StrongholdAssistant.Cli.csproj" />
+    <Content Include="../../data/**/*" Link="data/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

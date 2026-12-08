@@ -1,0 +1,53 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index bf5ecb7..0c2eacd 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2612,15 +2612,43 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             if (visible_level == 5 && shop.gold && *shop.gold > 0) {
+                 const auto cards = read_shop_cards(image);
+                 if (const auto third = pre_upgrade_promotion_pick(cards, board, visible_level, *shop.gold)) {
++                    const bool named_shelf = cards.size() == 5 && !cards.front().empty &&
++                        !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
++                        std::ranges::all_of(cards.begin() + 1, cards.end(), [](const ShopCard& card) {
++                            return card.is_oper && !card.empty && !card.name.empty() && card.cost >= 0;
++                        });
++                    const int decision_request = m_external_shop_decisions && named_shelf && shop.upgrade_cost
++                        ? ++m_shop_decision_request : 0;
+                     publish_shop_observation(image, shop, board, round, round_inferred, cards,
+-                                             "beforePromotion", shop.gold, "shopReaderMayRetry");
++                                             "beforePromotion", shop.gold, "shopReaderMayRetry", false, decision_request);
++                    auto selected = *third;
++                    bool external_selected = false;
++                    const auto external = decision_request ? wait_external_shop_decision(decision_request) : std::nullopt;
++                    if (external && external->get("kind", std::string {}) == "buy" &&
++                        external->get("money", -1) == *shop.gold) {
++                        const int slot = external->get("shopSlot", -1);
++                        const int cost = external->get("cost", -1);
++                        const auto name = external->get("operator", std::string {});
++                        if (slot > 0 && slot < static_cast<int>(cards.size()) && cards[slot].is_oper &&
++                            !cards[slot].empty && cards[slot].name == name && cards[slot].cost == cost &&
++                            cost > 0 && cost <= *shop.gold &&
++                            board.purchases.contains(name) && board.purchases.at(name).unmerged == 2 &&
++                            can_buy_card(board, cards[slot], ShopPhase::Early, -1)) {
++                            selected = cards[slot];
++                            external_selected = true;
++                            LogInfo << "external before-promotion buy" << decision_request << name << cost;
++                        }
++                    }
++                    if (decision_request && !external_selected) {
++                        LogInfo << "external before-promotion decision declined; use MAA picker" << decision_request;
++                    }
+                     auto event = basic_info_with_what("StrongholdPreUpgradePromotion");
+-                    event["details"] = json::object { { "round", round }, { "operator", third->name },
+-                                                       { "shopX", third->x }, { "cost", third->cost },
++                    event["details"] = json::object { { "round", round }, { "operator", selected.name },
++                                                       { "shopX", selected.x }, { "cost", selected.cost },
+                                                        { "money", *shop.gold }, { "level", visible_level } };
+                     callback(AsstMsg::SubTaskExtraInfo, event);
+-                    if (buy_and_deploy(board, *third, ShopPhase::Early) != PurchaseResult::Bought) {
+-                        LogWarn << "pre-upgrade promotion purchase failed; stop before losing third copy" << third->name;
++                    if (buy_and_deploy(board, selected, ShopPhase::Early) != PurchaseResult::Bought) {
++                        LogWarn << "pre-upgrade promotion purchase failed; stop before losing third copy" << selected.name;
+                         return false;
+                     }
+                     image = ctrler()->get_image();

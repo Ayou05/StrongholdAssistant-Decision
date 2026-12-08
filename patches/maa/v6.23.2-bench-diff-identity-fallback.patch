@@ -1,0 +1,25 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 3472fdf..7fdf329 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -3387,6 +3387,20 @@ std::optional<Point> StrongholdProtocolTaskPlugin::new_bench_slot(const cv::Mat&
+             LogTrace << "new bench slot" << *badge << "press" << pt;
+             return pt;
+         }
++        // 部分主题的高阶方牌边缘不是规则深色方框，差分能看到新牌，轮廓定位却会漏掉。
++        // 后续部署必须先点开详情核对刚买入的名字；仅凭这个坐标绝不直接拖人。
++        const auto bench = Task.get("StrongholdProtocol@Roi@BenchScan");
++        if (bench && bench->special_params.size() == 3) {
++            const int width = bench->special_params[0], height = bench->special_params[1];
++            const Rect estimated { center.x - width / 2, center.y - height / 2, width, height };
++            if (scan.contains(cv::Point(estimated.x, estimated.y)) &&
++                scan.contains(cv::Point(estimated.x + width - 1, estimated.y + height - 1))) {
++                const auto press = task_roi("StrongholdProtocol@Roi@BenchPressOffset");
++                const Point pt { estimated.x + press.x, estimated.y + press.y };
++                LogInfo << "new bench slot from verified diff, awaiting identity" << estimated << "press" << pt;
++                return pt;
++            }
++        }
+     }
+ 
+     cv::Mat diff_vis;

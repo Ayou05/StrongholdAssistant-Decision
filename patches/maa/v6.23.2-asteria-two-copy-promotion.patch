@@ -1,0 +1,54 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index fd5b1d1..dc767ee 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -26,6 +26,12 @@
+ 
+ namespace asst
+ {
++// PRTS regulation operator database rev.456741: Asteria needs only two normal copies.
++static int promotion_material_count(const std::string& name)
++{
++    return name == "星极" ? 2 : 3;
++}
++
+ // 缺少局部区域时返回空框，调用方跳过该次识别。
+ static Rect task_roi(const std::string& task_name)
+ {
+@@ -1203,7 +1209,7 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     for (const auto& card : cards) {
+         if (!card.is_oper || card.empty || card.name.empty() || card.cost <= 0 || card.cost > money) continue;
+         const auto held = board.purchases.find(card.name);
+-        if (held == board.purchases.end() || held->second.unmerged != 2) continue;
++        if (held == board.purchases.end() || held->second.unmerged != promotion_material_count(card.name) - 1) continue;
+         // Both candidates guarantee one promotion reward. Preserve more cash;
+         // name and deployment value still need a future strategy-aware planner.
+         if (!best || card.cost < best->cost || (card.cost == best->cost && card.x < best->x)) best = card;
+@@ -1758,7 +1764,7 @@ bool StrongholdProtocolTaskPlugin::can_buy_card(
+     }
+     if (card.cost > 0) {
+         const auto copies = board.purchases.find(card.name);
+-        if (copies != board.purchases.end() && copies->second.unmerged == 2) {
++        if (copies != board.purchases.end() && copies->second.unmerged == promotion_material_count(card.name) - 1) {
+             return true;
+         }
+     }
+@@ -1805,7 +1811,7 @@ void StrongholdProtocolTaskPlugin::record_promotion(
+     const bool previous_elites_located = !may_have_bench_elite(board, card.name);
+     auto& copies = board.purchases.at(card.name);
+     ++copies.promotions;
+-    copies.unmerged = std::max(0, copies.unmerged - 3);
++    copies.unmerged = std::max(0, copies.unmerged - promotion_material_count(card.name));
+     std::vector<std::string> materials;
+     for (const auto& [key, occupant] : board.occ) {
+         if (occupant.first == card.name && !board.elite_tiles.contains(key)) {
+@@ -2726,7 +2732,8 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                         if (slot > 0 && slot < static_cast<int>(cards.size()) && cards[slot].is_oper &&
+                             !cards[slot].empty && cards[slot].name == name && cards[slot].cost == cost &&
+                             cost > 0 && cost <= *shop.gold &&
+-                            board.purchases.contains(name) && board.purchases.at(name).unmerged == 2 &&
++                            board.purchases.contains(name) &&
++                            board.purchases.at(name).unmerged == promotion_material_count(name) - 1 &&
+                             can_buy_card(board, cards[slot], ShopPhase::Early, -1)) {
+                             selected = cards[slot];
+                             external_selected = true;

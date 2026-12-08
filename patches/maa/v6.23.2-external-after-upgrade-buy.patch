@@ -1,0 +1,79 @@
+From 4dd2c224d1740f8b2574b63a1724ebae8924431d Mon Sep 17 00:00:00 2001
+From: Ayou05 <Ayou05@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 07:23:21 +0800
+Subject: [PATCH] Request reviewed first remaining-funds buy after upgrade
+
+---
+ .../StrongholdProtocolTaskPlugin.cpp          | 55 ++++++++++++++++++-
+ 1 file changed, 53 insertions(+), 2 deletions(-)
+
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 0c2eacd..6b951ac 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2702,9 +2702,60 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         }
+         if (!shop.maxed && !upgrade_pending && shop.gold != 0) {
+             // 剩余资金买干员（资金不跨回合，不买装备）
+-            const auto cards = read_shop_cards(image);
++            auto cards = read_shop_cards(image);
++            const int observed_level = shop.upgrade_x
++                ? read_shop_level(image, *shop.upgrade_x).value_or(0) : 0;
++            const bool named_shelf = observed_level >= 3 && observed_level <= 5 && cards.size() == 5 &&
++                !cards.front().empty && !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
++                std::ranges::all_of(cards.begin() + 1, cards.end(), [](const ShopCard& card) {
++                    return card.is_oper && !card.empty && !card.name.empty() && card.cost > 0;
++                });
++            const int decision_request = m_external_shop_decisions && shop.gold && *shop.gold > 0 &&
++                shop.upgrade_cost && named_shelf ? ++m_shop_decision_request : 0;
+             publish_shop_observation(image, shop, board, round, round_inferred, cards, "afterUpgrade", shop.gold,
+-                                     "shopReaderMayRetry");
++                                     "shopReaderMayRetry", false, decision_request);
++            const auto external = decision_request ? wait_external_shop_decision(decision_request) : std::nullopt;
++            bool same_shelf = false;
++            if (decision_request) {
++                // The player or the game may change the shop during the reply
++                // wait. Compare the whole rack, not just the selected slot.
++                image = ctrler()->get_image();
++                const auto current_gold = read_gold(image);
++                const auto current_cards = read_shop_cards(image);
++                same_shelf = current_gold == shop.gold && current_cards.size() == cards.size() &&
++                    std::ranges::equal(current_cards, cards, [](const ShopCard& now, const ShopCard& before) {
++                        return now.empty == before.empty && now.is_oper == before.is_oper &&
++                            now.name == before.name && now.equipment_name == before.equipment_name &&
++                            now.cost == before.cost && std::abs(now.x - before.x) < 30;
++                    });
++                if (!current_cards.empty()) cards = current_cards;
++                if (current_gold) shop.gold = current_gold;
++            }
++            bool external_bought = false;
++            if (same_shelf && external && shop.gold && external->get("kind", std::string {}) == "buy" &&
++                external->get("money", -1) == *shop.gold) {
++                const int slot = external->get("shopSlot", -1);
++                const int cost = external->get("cost", -1);
++                const auto name = external->get("operator", std::string {});
++                const int available = slots_left(image).value_or(-1);
++                if (slot > 0 && slot < static_cast<int>(cards.size()) &&
++                    cards[slot].is_oper && !cards[slot].empty && cards[slot].name == name &&
++                    cards[slot].cost == cost && cost > 0 && cost <= *shop.gold &&
++                    can_buy_card(board, cards[slot], ShopPhase::Early, available)) {
++                    LogInfo << "external after-upgrade buy" << decision_request << name << cost;
++                    if (buy_and_deploy(board, cards[slot], ShopPhase::Early) != PurchaseResult::Bought ||
++                        m_bench_shop_unconfirmed) {
++                        LogWarn << "external after-upgrade purchase not confirmed; leave preparation to player";
++                        return false;
++                    }
++                    external_bought = true;
++                    image = ctrler()->get_image();
++                    cards = read_shop_cards(image);
++                }
++            }
++            if (decision_request && !external_bought) {
++                LogInfo << "external after-upgrade decision declined; use MAA picker" << decision_request;
++            }
+             for (const auto& card : cards) {
+                 image = ctrler()->get_image();
+                 const auto gold = read_gold(image);
+-- 
+2.54.0 (Apple Git-156)
+

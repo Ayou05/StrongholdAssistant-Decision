@@ -1,0 +1,87 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 098a867..7d40b69 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -117,16 +117,9 @@ bool StrongholdProtocolTaskPlugin::_run()
+             continue;
+         }
+         Scene scene = detect_scene(image);
+-        // Battle 只会在 SimulationHud 的“极速模拟”OCR 命中后返回。
+-        // 向外报告实读证据，避免把请求进入的模式当成已核对的结果。
+         const int attempt = m_attempted + 1;
+-        if (scene == Scene::Battle && m_mode_observed_attempt != attempt) {
+-            auto info = basic_info_with_what("StrongholdModeObserved");
+-            info["details"]["attempt"] = attempt;
+-            info["details"]["modeId"] = "mode_single_funny";
+-            info["details"]["source"] = "SimulationHud";
+-            callback(AsstMsg::SubTaskExtraInfo, info);
+-            m_mode_observed_attempt = attempt;
++        if (scene == Scene::Battle || scene == Scene::RoundPrepare) {
++            observe_quick_mode(image, attempt, scene == Scene::Battle);
+         }
+         if (scene != Scene::Unknown) {
+             last_in_garrison = std::chrono::steady_clock::now();
+@@ -282,6 +275,25 @@ StrongholdProtocolTaskPlugin::Scene StrongholdProtocolTaskPlugin::detect_scene(c
+     return has("SimulationLoading") ? Scene::Transition : Scene::Unknown;
+ }
+ 
++void StrongholdProtocolTaskPlugin::observe_quick_mode(
++    const cv::Mat& image, int attempt, bool scene_confirms_hud)
++{
++    if (image.empty() || m_mode_observed_attempt == attempt) return;
++    // RoundPrepare is recognized before SimulationHud, so read the mode on the
++    // first shop frame too. Never infer it from the mode requested at startup.
++    if (!scene_confirms_hud) {
++        PipelineAnalyzer analyzer(image);
++        analyzer.set_tasks({ "StrongholdProtocol@SimulationHud" });
++        if (!analyzer.analyze()) return;
++    }
++    auto info = basic_info_with_what("StrongholdModeObserved");
++    info["details"]["attempt"] = attempt;
++    info["details"]["modeId"] = "mode_single_funny";
++    info["details"]["source"] = "SimulationHud";
++    callback(AsstMsg::SubTaskExtraInfo, info);
++    m_mode_observed_attempt = attempt;
++}
++
+ bool StrongholdProtocolTaskPlugin::click_template(const std::string& task_name)
+ {
+     Matcher matcher(ctrler()->get_image());
+@@ -1206,6 +1218,7 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+     std::optional<int> money, const char* money_source, bool used_previous, int request_id,
+     bool confirmed_opening_vacancy, bool confirmed_after_upgrade_vacancies)
+ {
++    observe_quick_mode(image, m_attempted + 1);
+     // This is an observation for later decision replay, not six confirmed shop slots.
+     // The card reader returns only detected x positions, and a missing detection is unknown.
+     auto info = basic_info_with_what("StrongholdShopObservation");
+@@ -1241,7 +1254,7 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+     details["completeShelf"] = complete_shelf;
+     if (opening_vacancy) details["confirmedOpeningVacancy"] = true;
+     if (after_upgrade_vacancies) details["confirmedAfterUpgradeVacancies"] = true;
+-    details["shopMode"] = "speedy";
++    details["shopMode"] = m_mode_observed_attempt == m_attempted + 1 ? "speedy" : "unverified";
+     if (expected_cards) details["expectedCards"] = static_cast<int>(expected_cards);
+     details["cardSource"] = opening_vacancy || after_upgrade_vacancies ? "frameWithConfirmedVacancy"
+         : used_previous ? "frameWithPrevious" : "frame";
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index d579c85..e132e4d 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -131,6 +131,7 @@ private:
+     };
+ 
+     static Scene detect_scene(const cv::Mat& image);
++    void observe_quick_mode(const cv::Mat& image, int attempt, bool scene_confirms_hud = false);
+     // 模板命中后直接点击其矩形；不借 ProcessTask，避免任务 next 链把流程带走
+     bool click_template(const std::string& task_name);
+     enum class StrategyResult
+@@ -310,7 +311,7 @@ private:
+     int m_cleared = 0;
+     int m_attempted = 0;
+     int m_opening_frame_attempt = -1; // 每局确认信息页只保存一张，供外部读取禁用盟约。
+-    int m_mode_observed_attempt = -1;  // 每局只报告一次战斗 HUD 实读的极速模式。
++    int m_mode_observed_attempt = -1;  // 每局只报告一次画面实读的极速模式。
+     std::string m_current_strategy;
+     bool m_bench_shop_unconfirmed = false; // 点选备战席后，商店恢复前不能按原布局操作。
+     std::optional<Point> m_last_tile;      // 最近部署的格子，朝向设置卡住时补设用

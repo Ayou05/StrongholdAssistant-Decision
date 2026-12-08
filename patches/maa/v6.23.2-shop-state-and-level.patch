@@ -1,0 +1,590 @@
+diff --git a/src/MaaCore/Task/Interface/DebugTask.cpp b/src/MaaCore/Task/Interface/DebugTask.cpp
+index 2270497..b82ac8d 100644
+--- a/src/MaaCore/Task/Interface/DebugTask.cpp
++++ b/src/MaaCore/Task/Interface/DebugTask.cpp
+@@ -23,6 +23,7 @@
+ #include "Vision/MultiMatcher.h"
+ #include "Vision/OCRer.h"
+ #include "Vision/RegionOCRer.h"
++#include "Task/Stronghold/StrongholdProtocolTaskPlugin.h"
+ 
+ asst::DebugTask::DebugTask(const AsstCallback& callback, Assistant* inst) :
+     InterfaceTask(callback, inst, TaskType)
+@@ -46,6 +47,9 @@ bool asst::DebugTask::run()
+     if (m_image_test_mode == "templ") {
+         return image_test_templ();
+     }
++    if (m_image_test_mode == "stronghold_shop") {
++        return image_test_stronghold_shop();
++    }
+     return true;
+ }
+ 
+@@ -150,6 +154,8 @@ bool asst::DebugTask::set_params_impl(const json::value& params)
+     std::vector<std::string> tasks;
+     std::vector<std::string> templates;
+     std::string templ_task;
++    std::string shop_held_name;
++    int shop_money = 4;
+     Rect roi;
+     double threshold = TemplThresholdDefault;
+     std::optional<std::pair<int, int>> resize;
+@@ -221,6 +227,13 @@ bool asst::DebugTask::set_params_impl(const json::value& params)
+             }
+         }
+     }
++    else if (mode == "stronghold_shop") {
++        // Optional synthetic holdings exercise the pre-upgrade choice against
++        // a real saved frame. They do not assert what was held in that run.
++        shop_held_name = params.get("heldName", std::string {});
++        shop_money = params.get("money", 4);
++        if (shop_money < 0) return false;
++    }
+     else {
+         LogError << __FUNCTION__ << "failed, unknown mode:" << mode;
+         return false;
+@@ -231,6 +244,8 @@ bool asst::DebugTask::set_params_impl(const json::value& params)
+     m_eval_tasks = std::move(tasks);
+     m_eval_templates = std::move(templates);
+     m_eval_templ_task = std::move(templ_task);
++    m_eval_shop_held_name = std::move(shop_held_name);
++    m_eval_shop_money = shop_money;
+     m_eval_roi = roi;
+     m_eval_threshold = threshold;
+     m_eval_resize = resize;
+@@ -376,6 +391,33 @@ bool asst::DebugTask::image_test_ocr()
+     return all_ok;
+ }
+ 
++bool asst::DebugTask::image_test_stronghold_shop()
++{
++    bool all_ok = true;
++    auto plugin = register_plugin<StrongholdProtocolTaskPlugin>();
++    for (const auto& image_path : m_eval_images) {
++        try {
++            auto image_opt = load_eval_image(image_path);
++            if (!image_opt) {
++                all_ok = false;
++                emit_eval_error("stronghold_shop", image_path, "failed to load image");
++                continue;
++            }
++            json::object detail = plugin->debug_shop_cards(*image_opt, m_eval_shop_held_name, m_eval_shop_money);
++            detail["mode"] = "stronghold_shop";
++            detail["image"] = image_path;
++            LogInfo << __FUNCTION__ << image_path << detail.dumps();
++            callback(AsstMsg::SubTaskExtraInfo,
++                     json::object { { "what", "DebugImageTest" }, { "details", std::move(detail) } });
++        }
++        catch (const std::exception& e) {
++            all_ok = false;
++            emit_eval_error("stronghold_shop", image_path, e.what());
++        }
++    }
++    return all_ok;
++}
++
+ bool asst::DebugTask::image_test_templ()
+ {
+     bool all_ok = true;
+diff --git a/src/MaaCore/Task/Interface/DebugTask.h b/src/MaaCore/Task/Interface/DebugTask.h
+index 4f66fe7..10c6b32 100644
+--- a/src/MaaCore/Task/Interface/DebugTask.h
++++ b/src/MaaCore/Task/Interface/DebugTask.h
+@@ -31,6 +31,7 @@ private:
+     bool image_test_pipeline(); // 每张图按任务列表跑一次首命中，附带命中任务的 next 列表
+     bool image_test_ocr();      // 返回 OCR 原始识别文本（不套任务的 ocrReplace 与 expected 过滤）
+     bool image_test_templ();    // 每张图 × 裸模板文件匹配（物品图标等非任务模板），报最佳得分
++    bool image_test_stronghold_shop(); // 保存的卫戍商店图调用线上同一读卡器，不操作设备
+ 
+     // image_test_* 的共享工具（读图归一、尺度预处理、结果序列化）
+     static std::optional<cv::Mat> load_eval_image(const std::string& utf8_path);
+@@ -42,6 +43,8 @@ private:
+     std::vector<std::string> m_eval_tasks;
+     std::vector<std::string> m_eval_templates;
+     std::string m_eval_templ_task; // templ 模式的 Matcher 配置来源任务名（mask/method/roi 等取自它）
++    std::string m_eval_shop_held_name; // 商店离线回放：假设已持有两张普通同名干员
++    int m_eval_shop_money = 4;
+     Rect m_eval_roi;
+     double m_eval_threshold = TemplThresholdDefault;
+     std::optional<std::pair<int, int>> m_eval_resize; // 1280x720 归一后的二级缩放尺寸（templ 模式）
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 011a208..9c5743c 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -965,6 +965,134 @@ std::optional<int> StrongholdProtocolTaskPlugin::read_gold(const cv::Mat& image)
+     return std::nullopt;
+ }
+ 
++std::optional<int> StrongholdProtocolTaskPlugin::read_shop_level(const cv::Mat& image, int button_x) const
++{
++    const auto task = Task.get<OcrTaskInfo>("StrongholdProtocol@ShopLevelOcr");
++    if (!task || task->roi.empty()) return std::nullopt;
++    auto roi = task->roi;
++    roi.x += button_x;
++    OCRer ocr(image);
++    ocr.set_task_info(task);
++    ocr.set_roi(roi);
++    const auto rows = ocr.analyze();
++    int value = 0;
++    if (rows && rows->front().score >= 0.75 &&
++        utils::chars_to_number<int, true>(rows->front().text, value) && value >= 1 && value <= 6) {
++        return value;
++    }
++    // The card prints LEVEL as a stylized Roman numeral. The generic OCR often
++    // misses it, so read the shape only when all strokes are unambiguous. The
++    // two V strokes converge; I strokes stay vertical. An unreadable card must
++    // remain unknown, because a wrong level changes upgrade and shop decisions.
++    constexpr int HalfWidth = 25;
++    const int left = button_x - HalfWidth;
++    const int top = task->roi.y;
++    if (image.type() != CV_8UC3 || left < 0 || left + 2 * HalfWidth >= image.cols ||
++        top < 0 || top + 11 >= image.rows) {
++        return std::nullopt;
++    }
++    const auto strokes = [&](int y) {
++        std::vector<std::pair<int, int>> found;
++        int start = -1;
++        for (int x = 0; x <= 2 * HalfWidth + 1; ++x) {
++            bool dark = false;
++            if (x <= 2 * HalfWidth) {
++                int count = 0;
++                for (int dy = 0; dy < 3; ++dy) {
++                    const auto pixel = image.at<cv::Vec3b>(top + y + dy, left + x);
++                    count += (static_cast<int>(pixel[0]) + pixel[1] + pixel[2]) < 240;
++                }
++                dark = count >= 2;
++            }
++            if (dark && start < 0) start = x;
++            if (!dark && start >= 0) {
++                if (x - start >= 3) found.emplace_back(start, x - 1);
++                start = -1;
++            }
++        }
++        return found;
++    };
++    const auto dark_level = [&]() -> std::optional<int> {
++        const auto upper = strokes(0);
++        const auto lower = strokes(8);
++        if (upper.empty() || upper.size() > 3 || upper.size() != lower.size()) return std::nullopt;
++        std::vector<int> shifts;
++        for (size_t i = 0; i < upper.size(); ++i) {
++            if (upper[i].second - upper[i].first > 9 || lower[i].second - lower[i].first > 9) {
++                return std::nullopt;
++            }
++            shifts.push_back((lower[i].first + lower[i].second) - (upper[i].first + upper[i].second));
++        }
++        const auto straight = [](int shift) { return std::abs(shift) <= 2; };
++        const auto slopes_right = [](int shift) { return shift >= 4 && shift <= 8; };
++        const auto slopes_left = [](int shift) { return shift <= -4 && shift >= -8; };
++        if (shifts.size() == 1 && straight(shifts[0])) return 1;
++        if (shifts.size() == 2) {
++            if (straight(shifts[0]) && straight(shifts[1])) return 2;
++            if (slopes_right(shifts[0]) && slopes_left(shifts[1])) return 5;
++        }
++        if (shifts.size() == 3) {
++            if (std::ranges::all_of(shifts, straight)) return 3;
++            if (straight(shifts[0]) && slopes_right(shifts[1]) && slopes_left(shifts[2])) return 4;
++            if (slopes_right(shifts[0]) && slopes_left(shifts[1]) && straight(shifts[2])) return 6;
++        }
++        return std::nullopt;
++    }();
++    if (dark_level) return dark_level;
++
++    // The other game theme draws pale slanted numerals on a dark card, lower
++    // than the black numerals above. Read its three upper strokes separately.
++    constexpr int PaleHalfWidth = 30;
++    if (button_x - PaleHalfWidth < 0 || button_x + PaleHalfWidth >= image.cols || top + 23 >= image.rows) {
++        return std::nullopt;
++    }
++    const auto pale_strokes = [&](int y) {
++        std::vector<std::pair<int, int>> found;
++        int start = -1;
++        for (int x = 0; x <= 2 * PaleHalfWidth + 1; ++x) {
++            bool pale = false;
++            if (x <= 2 * PaleHalfWidth) {
++                int count = 0;
++                for (int dy = 0; dy < 3; ++dy) {
++                    const auto pixel = image.at<cv::Vec3b>(top + y + dy, button_x - PaleHalfWidth + x);
++                    count += (static_cast<int>(pixel[0]) + pixel[1] + pixel[2]) > 390;
++                }
++                pale = count >= 2;
++            }
++            if (pale && start < 0) start = x;
++            if (!pale && start >= 0) {
++                if (x - start >= 3) found.emplace_back(start, x - 1);
++                start = -1;
++            }
++        }
++        return found;
++    };
++    const auto upper = pale_strokes(8);
++    const auto lower = pale_strokes(20);
++    if (upper.empty() || upper.size() > 3 || upper.size() != lower.size()) return std::nullopt;
++    std::vector<int> shifts;
++    for (size_t i = 0; i < upper.size(); ++i) {
++        if (upper[i].second - upper[i].first > 19 || lower[i].second - lower[i].first > 19) {
++            return std::nullopt;
++        }
++        shifts.push_back((lower[i].first + lower[i].second) - (upper[i].first + upper[i].second));
++    }
++    const auto slants_left = [](int shift) { return shift <= -3 && shift >= -7; };
++    const auto slopes_right = [](int shift) { return shift >= 4 && shift <= 10; };
++    const auto slopes_left = [](int shift) { return shift <= -10 && shift >= -18; };
++    if (shifts.size() == 1 && slants_left(shifts[0])) return 1;
++    if (shifts.size() == 2) {
++        if (slants_left(shifts[0]) && slants_left(shifts[1])) return 2;
++        if (slopes_right(shifts[0]) && slopes_left(shifts[1])) return 5;
++    }
++    if (shifts.size() == 3) {
++        if (std::ranges::all_of(shifts, slants_left)) return 3;
++        if (slants_left(shifts[0]) && slopes_right(shifts[1]) && slopes_left(shifts[2])) return 4;
++        if (slopes_right(shifts[0]) && slopes_left(shifts[1]) && slants_left(shifts[2])) return 6;
++    }
++    return std::nullopt;
++}
++
+ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(const cv::Mat& image, BoardState& board)
+ {
+     ShopInfo info;
+@@ -1009,8 +1137,35 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
+     return info;
+ }
+ 
+-void StrongholdProtocolTaskPlugin::publish_shop_observation(
+-    const ShopInfo& shop, int round, bool round_inferred,
++bool StrongholdProtocolTaskPlugin::tracked_identities_complete(const BoardState& board)
++{
++    return !board.unknown_displaced && board.displaced.empty() && board.unconfirmed_tiles.empty() &&
++           board.promotion_tiles.empty() && board.unread_level_tiles.empty() &&
++           std::ranges::all_of(board.bench_roster, [](const BenchSlot& slot) {
++               return slot.name && slot.rank;
++           });
++}
++
++std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlugin::pre_upgrade_promotion_pick(
++    const std::vector<ShopCard>& cards, const BoardState& board, int level, int money)
++{
++    if (level != 5 || money <= 0 || !board.opening_finished || board.pending_deploy ||
++        !tracked_identities_complete(board)) return std::nullopt;
++    std::optional<ShopCard> best;
++    for (const auto& card : cards) {
++        if (!card.is_oper || card.empty || card.name.empty() || card.cost <= 0 || card.cost > money) continue;
++        const auto held = board.purchases.find(card.name);
++        if (held == board.purchases.end() || held->second.unmerged != 2) continue;
++        // Both candidates guarantee one promotion reward. Preserve more cash;
++        // name and deployment value still need a future strategy-aware planner.
++        if (!best || card.cost < best->cost || (card.cost == best->cost && card.x < best->x)) best = card;
++    }
++    return best;
++}
++
++json::value StrongholdProtocolTaskPlugin::make_shop_observation(
++    const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
++    int round, bool round_inferred,
+     const std::vector<ShopCard>& cards, const char* stage,
+     std::optional<int> money, const char* money_source, bool used_previous)
+ {
+@@ -1018,7 +1173,7 @@ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+     // The card reader returns only detected x positions, and a missing detection is unknown.
+     auto info = basic_info_with_what("StrongholdShopObservation");
+     auto& details = info["details"];
+-    details["schemaVersion"] = 1;
++    details["schemaVersion"] = 2;
+     details["stage"] = stage;
+     details["round"] = round;
+     details["roundSource"] = round_inferred ? "ledger" : "frame";
+@@ -1039,6 +1194,46 @@ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+     if (money_readable) details["money"] = *money;
+     if (shop.upgrade_cost) details["upgradeCost"] = *shop.upgrade_cost;
+     details["maxed"] = shop.maxed;
++    if (shop.maxed) details["level"] = 6;
++    else if (shop.upgrade_x) {
++        if (const auto level = read_shop_level(image, *shop.upgrade_x)) details["level"] = *level;
++    }
++    if (!m_current_strategy.empty()) details["strategy"] = m_current_strategy;
++
++    // BoardState is the plugin's confirmed tracker, not a fresh OCR of every
++    // unit in this shop frame. Preserve unknowns so a later advisor can refuse
++    // a purchase instead of treating an incomplete roster as empty.
++    json::object board_info { { "source", "maaTracker" },
++                              { "identitiesComplete", (round == 1 || board.opening_finished) &&
++                                    tracked_identities_complete(board) },
++                              { "openingFinished", board.opening_finished },
++                              { "roundDone", board.round_done },
++                              { "pendingDeploy", board.pending_deploy } };
++    json::array field;
++    for (const auto& [tile, occupant] : board.occ) {
++        field.emplace_back(json::object { { "tile", tile }, { "operator", occupant.first },
++                                          { "tier", occupant.second }, { "elite", board.elite_tiles.contains(tile) } });
++    }
++    board_info["field"] = std::move(field);
++    json::array bench;
++    for (const auto& slot : board.bench_roster) {
++        json::object item { { "x", slot.point.x }, { "y", slot.point.y } };
++        if (slot.name) item["operator"] = *slot.name;
++        if (slot.rank) {
++            item["tier"] = slot.rank->tier;
++            item["elite"] = slot.rank->elite;
++        }
++        bench.emplace_back(std::move(item));
++    }
++    board_info["bench"] = std::move(bench);
++    std::map<std::string, PurchaseCount> sorted_purchases(board.purchases.begin(), board.purchases.end());
++    json::array purchases;
++    for (const auto& [name, count] : sorted_purchases) {
++        purchases.emplace_back(json::object { { "operator", name }, { "total", count.total },
++                                              { "unmerged", count.unmerged }, { "promotions", count.promotions } });
++    }
++    board_info["purchases"] = std::move(purchases);
++    details["board"] = std::move(board_info);
+ 
+     json::array observed;
+     for (size_t slot = 0; slot < cards.size(); ++slot) {
+@@ -1054,7 +1249,16 @@ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+         observed.emplace_back(std::move(item));
+     }
+     details["observedCards"] = std::move(observed);
+-    callback(AsstMsg::SubTaskExtraInfo, info);
++    return info;
++}
++
++void StrongholdProtocolTaskPlugin::publish_shop_observation(
++    const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
++    int round, bool round_inferred, const std::vector<ShopCard>& cards,
++    const char* stage, std::optional<int> money, const char* money_source, bool used_previous)
++{
++    callback(AsstMsg::SubTaskExtraInfo, make_shop_observation(
++        image, shop, board, round, round_inferred, cards, stage, money, money_source, used_previous));
+ }
+ 
+ static std::vector<Rect> locate_tier_badges(const cv::Mat& image, const Rect& scan, int width, int height)
+@@ -1200,21 +1404,29 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+     const auto shelf = task_roi("StrongholdProtocol@ShopCardsOcr");
+     const Rect strip { shelf.x, tier_frame.y, shelf.width, tier_frame.height };
+     std::vector<int> card_xs;
+-    for (const auto& frame : locate_tier_badges(image, strip, tier_frame.width, tier_frame.height)) {
+-        card_xs.emplace_back(frame.x - tier_frame.x);
+-    }
+-    for (int x : locate_shop_cost_badges(image)) {
++    const auto tier_badges = locate_tier_badges(image, strip, tier_frame.width, tier_frame.height);
++    for (const auto& frame : tier_badges) {
++        const int x = frame.x - tier_frame.x;
++        card_xs.emplace_back(x);
++        LogTrace << "shop anchor tier" << x;
++    }
++    const auto cost_badges = locate_shop_cost_badges(image);
++    for (int x : cost_badges) {
+         if (std::ranges::none_of(card_xs, [&](int current) { return std::abs(current - x) <= merge_distance; })) {
+             card_xs.emplace_back(x);
++            LogTrace << "shop anchor costBadge" << x;
+         }
+     }
+     // 费用徽章在卡槽中央，可补全等阶方牌被遮住的卡位。
++    int ocr_cost_candidates = 0;
+     for (const auto& row : results) {
+         const int x = center(row.rect);
+         const int y = center_y(row.rect);
+-        if (y >= cost_lo && y <= cost_hi &&
++        if (y >= cost_lo && y <= cost_hi && parse_cost(row.text) &&
+             std::ranges::none_of(card_xs, [&](int current) { return std::abs(current - x) <= merge_distance; })) {
+             card_xs.emplace_back(x);
++            ++ocr_cost_candidates;
++            LogTrace << "shop anchor costOCR" << x << row.text << y;
+         }
+     }
+     const int empty_lo = empty_roi.y, empty_hi = empty_roi.y + empty_roi.height;
+@@ -1245,10 +1457,14 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+         }
+     }
+     std::ranges::sort(card_xs);
++    const auto anchors_before_upgrade = card_xs.size();
+     if (m_upgrade_x) {
+         const int span = task_roi("StrongholdProtocol@Roi@ShopUpgradeButtonSpan").width;
+         std::erase_if(card_xs, [&](int x) { return x <= *m_upgrade_x + span; });
+     }
++    LogTrace << "shop anchor sources tier" << tier_badges.size() << "costBadge" << cost_badges.size()
++             << "costOCR" << ocr_cost_candidates << "beforeUpgradeFilter" << anchors_before_upgrade
++             << "afterUpgradeFilter" << card_xs.size() << "upgradeX" << m_upgrade_x.value_or(-1);
+     for (int x : card_xs) {
+         ShopCard card;
+         card.x = x;
+@@ -1321,6 +1537,56 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+     return cards;
+ }
+ 
++json::object StrongholdProtocolTaskPlugin::debug_shop_cards(
++    const cv::Mat& image, const std::string& held_name, int money)
++{
++    // read_shop() also reads money and may request a fresh device frame on a
++    // miss. Reproduce only its button-location step so this path stays offline.
++    m_upgrade_x.reset();
++    ShopInfo shop;
++    OCRer bottom(image);
++    bottom.set_task_info("StrongholdProtocol@ShopBottomOcr");
++    if (auto results = bottom.analyze(); results && !results->empty()) {
++        m_upgrade_x = results->front().rect.x + results->front().rect.width / 2;
++        for (const auto& row : *results) {
++            if (row.text == "maxed") {
++                m_upgrade_x = row.rect.x + row.rect.width / 2;
++                shop.maxed = true;
++                break;
++            }
++        }
++    }
++    shop.upgrade_x = m_upgrade_x;
++    const auto cards = read_shop_cards(image);
++    const auto opening = opening_pick(cards, 4, 2, BoardState {});
++    BoardState synthetic;
++    synthetic.opening_finished = true;
++    if (!held_name.empty()) synthetic.purchases[held_name].unmerged = 2;
++    const auto level = shop.maxed ? std::optional { 6 } :
++        shop.upgrade_x ? read_shop_level(image, *shop.upgrade_x) : std::nullopt;
++    const auto pre_upgrade = level ? pre_upgrade_promotion_pick(cards, synthetic, *level, money) : std::nullopt;
++    auto observation = make_shop_observation(image, shop, BoardState {}, 0, true,
++                                             cards, "debug", std::nullopt, "unknown");
++    json::array serialized;
++    for (const auto& card : cards) {
++        serialized.emplace_back(json::object { { "x", card.x },
++                                               { "cost", card.cost },
++                                               { "tier", card.tier },
++                                               { "empty", card.empty },
++                                               { "isOper", card.is_oper },
++                                               { "name", card.name },
++                                               { "equipmentName", card.equipment_name },
++                                               { "nameLeft", card.name_left } });
++    }
++    return json::object { { "upgradeX", m_upgrade_x.value_or(-1) },
++                          { "openingPickAtGold4", opening ? opening->name : "" },
++                          { "openingPickAtGold4X", opening ? opening->x : -1 },
++                          { "preUpgradePromotion", pre_upgrade ? pre_upgrade->name : "" },
++                          { "preUpgradePromotionX", pre_upgrade ? pre_upgrade->x : -1 },
++                          { "observation", observation["details"] },
++                          { "cards", std::move(serialized) } };
++}
++
+ std::optional<int> StrongholdProtocolTaskPlugin::field_medic_tier(const BoardState& board)
+ {
+     if (std::ranges::any_of(board.unconfirmed_tiles, [](const auto& entry) { return is_medic(entry.second); })) {
+@@ -2042,7 +2308,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         while (opening.size() < 2 && !need_exit()) {
+             const int remaining = 2 - static_cast<int>(opening.size());
+             auto cards = read_shop_cards(image, previous);
+-            publish_shop_observation(shop, round, round_inferred, cards, "opening",
++            publish_shop_observation(image, shop, board, round, round_inferred, cards, "opening",
+                                      budget >= 0 ? std::optional(budget) : std::nullopt,
+                                      previous.empty() ? "shopReaderMayRetry" : "postActionReadMayRetry", !previous.empty());
+             const bool reward_shop = is_reward_shop(cards);
+@@ -2128,33 +2394,40 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             return std::nullopt;
+         };
+         const auto level = [&](const TextRect& button) {
+-            const auto task = Task.get<OcrTaskInfo>("StrongholdProtocol@ShopLevelOcr");
+-            if (!task || task->roi.empty()) {
+-                return 0;
+-            }
+-            auto roi = task->roi;
+-            roi.x += button.rect.x + button.rect.width / 2;
+-            OCRer ocr(image);
+-            ocr.set_task_info(task);
+-            ocr.set_roi(roi);
+-            const auto rows = ocr.analyze();
+-            if (rows && rows->front().score >= 0.75) {
+-                int value = 0;
+-                if (utils::chars_to_number<int, true>(rows->front().text, value)) {
+-                    return value;
+-                }
+-            }
+-            return 0;
++            return read_shop_level(image, button.rect.x + button.rect.width / 2).value_or(0);
+         };
+         bool upgrade_pending = false;
+         auto button = settled_button(false);
+         shop = read_shop(image, board);
+         for (int i = 0; i < 8 && button && !shop.maxed && !need_exit(); ++i) {
++            const int visible_level = level(*button);
++            if (visible_level == 5 && shop.gold && *shop.gold > 0) {
++                const auto cards = read_shop_cards(image);
++                if (const auto third = pre_upgrade_promotion_pick(cards, board, visible_level, *shop.gold)) {
++                    publish_shop_observation(image, shop, board, round, round_inferred, cards,
++                                             "beforePromotion", shop.gold, "shopReaderMayRetry");
++                    auto event = basic_info_with_what("StrongholdPreUpgradePromotion");
++                    event["details"] = json::object { { "round", round }, { "operator", third->name },
++                                                       { "shopX", third->x }, { "cost", third->cost },
++                                                       { "money", *shop.gold }, { "level", visible_level } };
++                    callback(AsstMsg::SubTaskExtraInfo, event);
++                    if (buy_and_deploy(board, *third, ShopPhase::Early) != PurchaseResult::Bought) {
++                        LogWarn << "pre-upgrade promotion purchase failed; stop before losing third copy" << third->name;
++                        return false;
++                    }
++                    image = ctrler()->get_image();
++                    update_bench_roster(board, detect_bench_opers(image));
++                    reconcile_bench_copies(board);
++                    button = settled_button(false);
++                    shop = read_shop(image, board);
++                    continue;
++                }
++            }
+             if (shop.gold && shop.upgrade_cost && *shop.gold < *shop.upgrade_cost) {
+                 break;
+             }
+             const ShopInfo before = shop;
+-            const int old_level = level(*button);
++            const int old_level = visible_level;
+             ProcessTask confirm(*this, { "StrongholdProtocol@UpgradeConfirmClick" });
+             if (button->text == "confirm") {
+                 confirm.set_reusable_image(image);
+@@ -2194,7 +2467,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         if (!shop.maxed && !upgrade_pending && shop.gold != 0) {
+             // 剩余资金买干员（资金不跨回合，不买装备）
+             const auto cards = read_shop_cards(image);
+-            publish_shop_observation(shop, round, round_inferred, cards, "afterUpgrade", shop.gold,
++            publish_shop_observation(image, shop, board, round, round_inferred, cards, "afterUpgrade", shop.gold,
+                                      "shopReaderMayRetry");
+             for (const auto& card : cards) {
+                 image = ctrler()->get_image();
+@@ -2231,7 +2504,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             image = ctrler()->get_image();
+             const auto gold = read_gold(image);
+             auto cards = read_shop_cards(image);
+-            publish_shop_observation(shop, round, round_inferred, cards, "maxed", gold,
++            publish_shop_observation(image, shop, board, round, round_inferred, cards, "maxed", gold,
+                                      "shopReaderMayRetry");
+             std::string signature;
+             for (const auto& card : cards) {
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index da1b8b1..69f4664 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -26,6 +26,10 @@ public:
+     StrongholdProtocolTaskPlugin& set_runs(int runs) noexcept;
+     StrongholdProtocolTaskPlugin& set_attempts(int attempts) noexcept;
+ 
++    // DebugTask only: replay the production shop card reader on a saved frame.
++    // This does not capture a frame or issue any game action.
++    json::object debug_shop_cards(const cv::Mat& image, const std::string& held_name = {}, int money = 4);
++
+ protected:
+     virtual bool _run() override;
+ 
+@@ -154,11 +158,20 @@ private:
+         const cv::Mat& image,
+         const std::string& task_name,
+         const std::optional<Rect>& roi = std::nullopt) const;
++    std::optional<int> read_shop_level(const cv::Mat& image, int button_x) const;
+     // 资金读取：失败时换新截图重试并用加宽识别框兜底，仍失败返回 nullopt
+     std::optional<int> read_gold(const cv::Mat& image);
+     ShopInfo read_shop(const cv::Mat& image, BoardState& board);
+     std::vector<ShopCard> read_shop_cards(const cv::Mat& image, const std::vector<ShopCard>& previous = {}) const;
+-    void publish_shop_observation(const ShopInfo& shop, int round, bool round_inferred,
++    static bool tracked_identities_complete(const BoardState& board);
++    static std::optional<ShopCard> pre_upgrade_promotion_pick(
++        const std::vector<ShopCard>& cards, const BoardState& board, int level, int money);
++    json::value make_shop_observation(const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
++                                      int round, bool round_inferred, const std::vector<ShopCard>& cards,
++                                      const char* stage, std::optional<int> money,
++                                      const char* money_source, bool used_previous = false);
++    void publish_shop_observation(const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
++                                  int round, bool round_inferred,
+                                   const std::vector<ShopCard>& cards, const char* stage,
+                                   std::optional<int> money, const char* money_source, bool used_previous = false);
+     static bool is_reward_shop(const std::vector<ShopCard>& cards);

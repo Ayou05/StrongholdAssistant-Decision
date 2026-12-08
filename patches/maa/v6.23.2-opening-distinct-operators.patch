@@ -1,0 +1,27 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 7fdf329..9efd36e 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1704,7 +1704,7 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     const BoardState& board)
+ {
+     std::optional<ShopCard> best;
+-    std::tuple<int, int, int, int> best_score {};
++    std::tuple<int, int, bool, int, int, int> best_score {};
+     const auto eligible = [&](const ShopCard& c) {
+         return c.is_oper && !c.empty && c.cost > 0 &&
+                (c.name.empty() || can_buy_card(board, c, ShopPhase::Opening, -1));
+@@ -1724,7 +1724,12 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+                 (opening_front_priority(first.name) > 0) + (second && opening_front_priority(second->name) > 0);
+             // 匿名卡可能在详情面板被限购，优先采用两名都已确认的组合。评分相同保留商店顺序。
+             const int known = !first.name.empty() + (second && !second->name.empty());
+-            const auto score = std::tuple { second ? 2 : 1, known, gold < 0 ? -cost : 0, melee };
++            // 同名副本不增加盟约人数。确保至少有一名前排后，优先买尚未拥有的不同干员。
++            const int new_names = (!first.name.empty() && !board.purchases.contains(first.name)) +
++                                  (second && !second->name.empty() && second->name != first.name &&
++                                   !board.purchases.contains(second->name));
++            const auto score = std::tuple { second ? 2 : 1, known, melee > 0, new_names,
++                                            gold < 0 ? -cost : 0, melee };
+             if (!best || score > best_score) {
+                 best = first;
+                 best_score = score;

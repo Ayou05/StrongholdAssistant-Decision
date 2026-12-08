@@ -1,0 +1,32 @@
+name: Build public source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: src/ui/package-lock.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check and build interface
+        run: |
+          npm ci --prefix src/ui
+          npm run check --prefix src/ui
+          npm run build --prefix src/ui
+      - name: Compile desktop source
+        run: dotnet build StrongholdAssistant.sln -c Release
+      - name: Compile badge runner and opening recognizer
+        run: |
+          dotnet build src/StrongholdAssistant.BadgeNight/StrongholdAssistant.BadgeNight.csproj -c Release
+          dotnet build src/StrongholdAssistant.OpeningRecognizer/StrongholdAssistant.OpeningRecognizer.csproj -c Release

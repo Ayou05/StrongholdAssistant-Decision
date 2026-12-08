@@ -1,0 +1,41 @@
+{
+  "baseTag": "v6.23.2",
+  "active": [
+    "v6.23.2-stronghold-cumulative.patch",
+    "v6.23.2-badge-unreadable-count.patch",
+    "v6.23.2-equipment-observation.patch",
+    "v6.23.2-shop-state-and-level.patch",
+    "v6.23.2-speedy-shop-shelf-observation.patch",
+    "v6.23.2-opening-frame-observation.patch",
+    "v6.23.2-shop-offline-ocr-evidence.patch",
+    "v6.23.2-external-shop-decision.patch",
+    "v6.23.2-external-opening-first-buy.patch",
+    "v6.23.2-external-opening-second-buy.patch",
+    "v6.23.2-external-opening-stale-shelf.patch",
+    "v6.23.2-external-before-promotion-buy.patch",
+    "v6.23.2-external-after-upgrade-buy.patch",
+    "v6.23.2-carry-interest-handoff.patch",
+    "v6.23.2-carry-before-upgrade.patch",
+    "v6.23.2-mode-hud-evidence.patch",
+    "v6.23.2-external-shop-outcome.patch",
+    "v6.23.2-closure-tier-badge-alignment.patch",
+    "v6.23.2-three-theme-tier-reading.patch",
+    "v6.23.2-external-after-upgrade-sequence.patch",
+    "v6.23.2-shop-mode-readback.patch",
+    "v6.23.2-opening-attempt-no-shadow.patch",
+    "v6.23.2-chained-reward-accounting.patch",
+    "v6.23.2-asteria-two-copy-promotion.patch",
+    "v6.23.2-external-refresh-handoff.patch",
+    "v6.23.2-refresh-action-evidence.patch"
+  ],
+  "absorbedIntoCumulative": [
+    "v6.23.2-bench-diff-identity-fallback.patch",
+    "v6.23.2-cancelled-buy-unreadable-card.patch",
+    "v6.23.2-maxed-shop-time-budget.patch",
+    "v6.23.2-opening-distinct-operators.patch",
+    "v6.23.2-round-ocr-regression.patch",
+    "v6.23.2-shop-cost-badge-locator.patch",
+    "v6.23.2-shop-label-association-and-tier-probe.patch",
+    "v6.23.2-upgrade-fallback.patch"
+  ]
+}

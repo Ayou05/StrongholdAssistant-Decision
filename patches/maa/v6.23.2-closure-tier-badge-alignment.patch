@@ -1,0 +1,32 @@
+diff --git a/resource/stronghold_protocol/regulation/tier_badges.json b/resource/stronghold_protocol/regulation/tier_badges.json
+index 19de028..b0e4d73 100644
+--- a/resource/stronghold_protocol/regulation/tier_badges.json
++++ b/resource/stronghold_protocol/regulation/tier_badges.json
+@@ -28,12 +28,12 @@
+     ],
+     "inset": [0.14, 0.2],
+     "glyph_height": [0.28, 0.68],
+-    "stroke_rows": [0.2, 0.8],
++    "stroke_rows": [0.2, 0.6],
+     "foreground_fraction": [0.02, 0.48],
+     "max_center_offset": 0.105,
+     "max_stroke_width": 0.2,
+     "max_stroke_drift": 0.08,
+-    "min_convergence": 0.04,
++    "min_convergence": 0.02,
+     "min_color_fraction": 0.85,
+     "min_contrast": 16,
+     "max_background_value": 105
+diff --git a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+index 04f88a2..cbe48df 100644
+--- a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
++++ b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+@@ -563,7 +563,7 @@
+         "algorithm": "OcrDetect",
+         "text": [],
+         "action": "DoNothing",
+-        "roi": [-71, 529, 26, 26],
++        "roi": [-107, 526, 42, 34],
+         "specialParams": [12, 60, 8, 110, 30]
+     },
+     "StrongholdProtocol@Roi@ShopCostReread": {

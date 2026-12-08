@@ -1,0 +1,266 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 9f8bbaa..b91b7c0 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1205,7 +1205,7 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+     int round, bool round_inferred,
+     const std::vector<ShopCard>& cards, const char* stage,
+     std::optional<int> money, const char* money_source, bool used_previous, int request_id,
+-    bool confirmed_opening_vacancy)
++    bool confirmed_opening_vacancy, bool confirmed_after_upgrade_vacancies)
+ {
+     // This is an observation for later decision replay, not six confirmed shop slots.
+     // The card reader returns only detected x positions, and a missing detection is unknown.
+@@ -1230,16 +1230,22 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+     }
+     const bool opening_vacancy = confirmed_opening_vacancy && round == 1 &&
+         std::ranges::count_if(cards, [](const ShopCard& card) { return card.empty; }) == 1;
++    const bool after_upgrade_vacancies = confirmed_after_upgrade_vacancies &&
++        std::string_view(stage) == "afterUpgrade" &&
++        std::ranges::count_if(cards, [](const ShopCard& card) { return card.empty; }) > 0;
+     const bool complete_shelf = !used_previous && full_geometry &&
+         !cards.front().empty && !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
+         std::ranges::all_of(cards.begin() + 1, cards.end(), [&](const ShopCard& card) {
+-            return card.empty ? opening_vacancy : card.is_oper && !card.name.empty() && card.cost >= 0;
++            return card.empty ? opening_vacancy || after_upgrade_vacancies
++                : card.is_oper && !card.name.empty() && card.cost >= 0;
+         });
+     details["completeShelf"] = complete_shelf;
+     if (opening_vacancy) details["confirmedOpeningVacancy"] = true;
++    if (after_upgrade_vacancies) details["confirmedAfterUpgradeVacancies"] = true;
+     details["shopMode"] = "speedy";
+     if (expected_cards) details["expectedCards"] = static_cast<int>(expected_cards);
+-    details["cardSource"] = opening_vacancy ? "frameWithConfirmedVacancy" : used_previous ? "frameWithPrevious" : "frame";
++    details["cardSource"] = opening_vacancy || after_upgrade_vacancies ? "frameWithConfirmedVacancy"
++        : used_previous ? "frameWithPrevious" : "frame";
+     const bool money_readable = money && *money >= 0 && *money <= 99;
+     details["moneySource"] = money_readable ? money_source : "unknown";
+     if (money_readable) details["money"] = *money;
+@@ -1311,11 +1317,11 @@ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+     const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
+     int round, bool round_inferred, const std::vector<ShopCard>& cards,
+     const char* stage, std::optional<int> money, const char* money_source, bool used_previous, int request_id,
+-    bool confirmed_opening_vacancy)
++    bool confirmed_opening_vacancy, bool confirmed_after_upgrade_vacancies)
+ {
+     callback(AsstMsg::SubTaskExtraInfo, make_shop_observation(
+         image, shop, board, round, round_inferred, cards, stage, money, money_source, used_previous, request_id,
+-        confirmed_opening_vacancy));
++        confirmed_opening_vacancy, confirmed_after_upgrade_vacancies));
+ }
+ 
+ std::optional<json::value> StrongholdProtocolTaskPlugin::wait_external_shop_decision(int request_id) const
+@@ -2801,74 +2807,129 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             report_decision(upgrade_request, "beforeUpgrade", "upgrade", "executed");
+         }
+         if (!shop.maxed && !upgrade_pending && !carry_hold_before_upgrade && !external_shelf_changed && shop.gold != 0) {
+-            // 剩余资金买干员（资金不跨回合，不买装备）
+-            auto cards = read_shop_cards(image);
+-            const int observed_level = shop.upgrade_x
+-                ? read_shop_level(image, *shop.upgrade_x).value_or(0) : 0;
+-            const bool named_shelf = observed_level >= 3 && observed_level <= 5 && cards.size() == 5 &&
+-                !cards.front().empty && !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
+-                std::ranges::all_of(cards.begin() + 1, cards.end(), [](const ShopCard& card) {
+-                    return card.is_oper && !card.empty && !card.name.empty() && card.cost > 0;
+-                });
+-            const int decision_request = m_external_shop_decisions && shop.gold && *shop.gold > 0 &&
+-                shop.upgrade_cost && named_shelf ? ++m_shop_decision_request : 0;
+-            publish_shop_observation(image, shop, board, round, round_inferred, cards, "afterUpgrade", shop.gold,
+-                                     "shopReaderMayRetry", false, decision_request);
+-            const auto external = decision_request ? wait_external_shop_decision(decision_request) : std::nullopt;
+-            bool same_shelf = false;
+-            if (decision_request) {
+-                // The player or the game may change the shop during the reply
+-                // wait. Compare the whole rack, not just the selected slot.
++            // Each confirmed purchase leaves a vacant slot. Match the surviving
++            // cards against the original rack before requesting another choice;
++            // a changed or unreadable rack returns to the native picker.
++            const auto shop_started = std::chrono::steady_clock::now();
++            std::vector<ShopCard> original_shelf;
++            std::vector<int> bought_xs;
++            bool native_fallback = true;
++            for (int step = 0; step < 5 && !need_exit(); ++step) {
++                if (std::chrono::steady_clock::now() - shop_started >= std::chrono::seconds(18)) {
++                    LogWarn << "after-upgrade shop decision budget reached; deploy and ready";
++                    native_fallback = false;
++                    break;
++                }
+                 image = ctrler()->get_image();
+-                const auto current_gold = read_gold(image);
+-                const auto current_cards = read_shop_cards(image);
+-                same_shelf = current_gold == shop.gold && current_cards.size() == cards.size() &&
+-                    std::ranges::equal(current_cards, cards, [](const ShopCard& now, const ShopCard& before) {
+-                        return now.empty == before.empty && now.is_oper == before.is_oper &&
+-                            now.name == before.name && now.equipment_name == before.equipment_name &&
+-                            now.cost == before.cost && std::abs(now.x - before.x) < 30;
+-                    });
+-                if (!current_cards.empty()) cards = current_cards;
+-                if (current_gold) shop.gold = current_gold;
+-            }
+-            const bool external_hold = same_shelf && external && shop.gold &&
+-                external->get("kind", std::string {}) == "hold" &&
+-                external->get("money", -1) == *shop.gold && m_current_strategy == "利滚利";
+-            if (external_hold) {
+-                LogInfo << "external after-upgrade decision: carry funds" << decision_request << *shop.gold;
+-                report_decision(decision_request, "afterUpgrade", "hold", "executed");
+-            }
+-            bool external_bought = false;
+-            if (same_shelf && external && shop.gold && external->get("kind", std::string {}) == "buy" &&
+-                external->get("money", -1) == *shop.gold) {
+-                const int slot = external->get("shopSlot", -1);
+-                const int cost = external->get("cost", -1);
+-                const auto name = external->get("operator", std::string {});
+-                const int available = slots_left(image).value_or(-1);
+-                if (slot > 0 && slot < static_cast<int>(cards.size()) &&
+-                    cards[slot].is_oper && !cards[slot].empty && cards[slot].name == name &&
+-                    cards[slot].cost == cost && cost > 0 && cost <= *shop.gold &&
+-                    can_buy_card(board, cards[slot], ShopPhase::Early, available)) {
+-                    LogInfo << "external after-upgrade buy" << decision_request << name << cost;
+-                    if (buy_and_deploy(board, cards[slot], ShopPhase::Early) != PurchaseResult::Bought ||
+-                        m_bench_shop_unconfirmed) {
+-                        LogWarn << "external after-upgrade purchase not confirmed; leave preparation to player";
+-                        report_decision(decision_request, "afterUpgrade", "buy", "failed");
+-                        return false;
++                shop.gold = read_gold(image);
++                if (shop.gold == 0) { native_fallback = false; break; }
++                auto cards = read_shop_cards(image);
++                auto observed_cards = cards;
++                const auto same_card = [](const ShopCard& current, const ShopCard& old) {
++                    return !current.empty && current.is_oper == old.is_oper && current.name == old.name &&
++                        current.equipment_name == old.equipment_name && current.cost == old.cost &&
++                        std::abs(current.x - old.x) < 30;
++                };
++                bool confirmed_vacancies = false;
++                if (!bought_xs.empty()) {
++                    confirmed_vacancies = original_shelf.size() == 5 &&
++                        cards.size() + bought_xs.size() == original_shelf.size() &&
++                        std::ranges::all_of(cards, [&](const ShopCard& current) {
++                            return std::ranges::none_of(bought_xs, [&](int x) { return std::abs(current.x - x) < 30; }) &&
++                                std::ranges::count_if(original_shelf, [&](const ShopCard& old) {
++                                    return same_card(current, old);
++                                }) == 1;
++                        }) &&
++                        std::ranges::all_of(original_shelf, [&](const ShopCard& old) {
++                            const bool bought = std::ranges::any_of(bought_xs, [&](int x) { return std::abs(old.x - x) < 30; });
++                            return std::ranges::count_if(cards, [&](const ShopCard& current) {
++                                return same_card(current, old);
++                            }) == (bought ? 0 : 1);
++                        });
++                    if (confirmed_vacancies) {
++                        for (int x : bought_xs) {
++                            ShopCard vacant;
++                            vacant.x = x;
++                            vacant.empty = true;
++                            observed_cards.emplace_back(std::move(vacant));
++                        }
++                        std::ranges::sort(observed_cards, {}, &ShopCard::x);
+                     }
+-                    report_decision(decision_request, "afterUpgrade", "buy", "executed");
+-                    external_bought = true;
++                    else {
++                        LogWarn << "after-upgrade rack changed after confirmed purchase; stop buying and deploy";
++                        native_fallback = false;
++                        break;
++                    }
++                }
++                const int observed_level = shop.upgrade_x
++                    ? read_shop_level(image, *shop.upgrade_x).value_or(0) : 0;
++                const bool named_shelf = observed_level >= 3 && observed_level <= 5 && observed_cards.size() == 5 &&
++                    !observed_cards.front().empty && !observed_cards.front().equipment_name.empty() &&
++                    observed_cards.front().cost >= 0 &&
++                    std::ranges::all_of(observed_cards.begin() + 1, observed_cards.end(), [&](const ShopCard& card) {
++                        return card.empty ? confirmed_vacancies : card.is_oper && !card.name.empty() && card.cost > 0;
++                    });
++                const int decision_request = m_external_shop_decisions && shop.gold && *shop.gold > 0 &&
++                    shop.upgrade_cost && named_shelf ? ++m_shop_decision_request : 0;
++                publish_shop_observation(image, shop, board, round, round_inferred, observed_cards, "afterUpgrade", shop.gold,
++                                         bought_xs.empty() ? "shopReaderMayRetry" : "postActionFrame", false,
++                                         decision_request, false, confirmed_vacancies);
++                const auto external = decision_request ? wait_external_shop_decision(decision_request) : std::nullopt;
++                bool same_shelf = false;
++                if (decision_request) {
+                     image = ctrler()->get_image();
+-                    cards = read_shop_cards(image);
++                    const auto current_gold = read_gold(image);
++                    const auto current_cards = read_shop_cards(image);
++                    same_shelf = current_gold == shop.gold && current_cards.size() == cards.size() &&
++                        std::ranges::equal(current_cards, cards, same_card);
++                    if (current_gold) shop.gold = current_gold;
+                 }
++                if (same_shelf && external && shop.gold && external->get("kind", std::string {}) == "hold" &&
++                    external->get("money", -1) == *shop.gold) {
++                    LogInfo << "external after-upgrade decision: hold" << decision_request << *shop.gold;
++                    report_decision(decision_request, "afterUpgrade", "hold", "executed");
++                    native_fallback = false;
++                    break;
++                }
++                if (same_shelf && external && shop.gold && external->get("kind", std::string {}) == "buy" &&
++                    external->get("money", -1) == *shop.gold) {
++                    const int slot = external->get("shopSlot", -1);
++                    const int cost = external->get("cost", -1);
++                    const auto name = external->get("operator", std::string {});
++                    const int available = slots_left(image).value_or(-1);
++                    if (slot > 0 && slot < static_cast<int>(observed_cards.size()) &&
++                        observed_cards[slot].is_oper && !observed_cards[slot].empty &&
++                        observed_cards[slot].name == name && observed_cards[slot].cost == cost &&
++                        cost > 0 && cost <= *shop.gold &&
++                        can_buy_card(board, observed_cards[slot], ShopPhase::Early, available)) {
++                        const auto selected = observed_cards[slot];
++                        LogInfo << "external after-upgrade buy" << decision_request << name << cost;
++                        if (buy_and_deploy(board, selected, ShopPhase::Early) != PurchaseResult::Bought ||
++                            m_bench_shop_unconfirmed) {
++                            LogWarn << "external after-upgrade purchase not confirmed; leave preparation to player";
++                            report_decision(decision_request, "afterUpgrade", "buy", "failed");
++                            return false;
++                        }
++                        report_decision(decision_request, "afterUpgrade", "buy", "executed");
++                        if (original_shelf.empty()) original_shelf = observed_cards;
++                        bought_xs.emplace_back(selected.x);
++                        native_fallback = false;
++                        continue;
++                    }
++                }
++                if (decision_request) {
++                    LogInfo << "external after-upgrade decision declined" << decision_request;
++                    report_decision(decision_request, "afterUpgrade", "none", "fallback");
++                }
++                // After one reviewed purchase, native bulk buying could undo a
++                // deliberate reserve. An unreadable next step ends shopping.
++                native_fallback = bought_xs.empty();
++                break;
+             }
+-            if (decision_request && !external_bought && !external_hold) {
+-                LogInfo << "external after-upgrade decision declined; use MAA picker" << decision_request;
+-                report_decision(decision_request, "afterUpgrade", "none", "fallback");
+-            }
+-            // A reviewed 利滚利 decision must keep the remaining balance for the
+-            // next round. Native extra buys after a successful handoff would undo it.
+-            if (!external_hold && !(external_bought && m_current_strategy == "利滚利")) {
++            if (native_fallback && !need_exit()) {
++                // Keep the original purchase path when evidence or the local
++                // decision is missing, using a fresh rack after any handoff.
++                const auto cards = read_shop_cards(ctrler()->get_image());
+                 for (const auto& card : cards) {
+                     image = ctrler()->get_image();
+                     const auto gold = read_gold(image);
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index 890b587..d579c85 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -171,12 +171,14 @@ private:
+                                       int round, bool round_inferred, const std::vector<ShopCard>& cards,
+                                       const char* stage, std::optional<int> money,
+                                       const char* money_source, bool used_previous = false, int request_id = 0,
+-                                      bool confirmed_opening_vacancy = false);
++                                      bool confirmed_opening_vacancy = false,
++                                      bool confirmed_after_upgrade_vacancies = false);
+     void publish_shop_observation(const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
+                                   int round, bool round_inferred,
+                                   const std::vector<ShopCard>& cards, const char* stage,
+                                   std::optional<int> money, const char* money_source, bool used_previous = false,
+-                                  int request_id = 0, bool confirmed_opening_vacancy = false);
++                                  int request_id = 0, bool confirmed_opening_vacancy = false,
++                                  bool confirmed_after_upgrade_vacancies = false);
+     std::optional<json::value> wait_external_shop_decision(int request_id) const;
+     static bool is_reward_shop(const std::vector<ShopCard>& cards);
+     static void record_promotion(BoardState& board, const ShopCard& card, std::optional<int> slots_freed);

@@ -1,0 +1,32 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index b91b7c0..99d2f77 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2521,6 +2521,27 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                                      complete_second_shelf ? "postActionFrame" : previous.empty() ? "shopReaderMayRetry" : "postActionReadMayRetry",
+                                      !previous.empty() && !complete_second_shelf, decision_request, complete_second_shelf);
+             const auto external = decision_request ? wait_external_shop_decision(decision_request) : std::nullopt;
++            if (decision_request) {
++                image = ctrler()->get_image();
++                const auto current_gold = read_gold(image);
++                const auto current_shop = read_shop(image, board);
++                const auto current_cards = read_shop_cards(image);
++                const auto same_card = [](const ShopCard& current, const ShopCard& old) {
++                    return !current.empty && !old.empty && current.is_oper == old.is_oper &&
++                        current.name == old.name && current.equipment_name == old.equipment_name &&
++                        current.cost == old.cost && std::abs(current.x - old.x) < 30;
++                };
++                const bool same_shelf = current_gold == std::optional(budget) &&
++                    current_shop.upgrade_x && read_shop_level(image, *current_shop.upgrade_x) == 1 &&
++                    current_cards.size() == cards.size() &&
++                    std::ranges::equal(current_cards, cards, same_card);
++                if (!same_shelf) {
++                    LogWarn << "opening shelf changed while waiting for advice; stop shop actions" << decision_request;
++                    report_decision(decision_request, "opening", "none", "changed");
++                    if (opening.empty()) return false;
++                    break;
++                }
++            }
+             std::erase_if(cards, [&](const ShopCard& c) {
+                 return (reward_shop && c.cost != 0) ||
+                        std::ranges::any_of(failed_slots, [&](int x) { return std::abs(c.x - x) < 30; });

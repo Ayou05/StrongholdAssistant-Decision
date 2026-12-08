@@ -1,0 +1,242 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 87d187d..bf5ecb7 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1192,7 +1192,8 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+     const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
+     int round, bool round_inferred,
+     const std::vector<ShopCard>& cards, const char* stage,
+-    std::optional<int> money, const char* money_source, bool used_previous, int request_id)
++    std::optional<int> money, const char* money_source, bool used_previous, int request_id,
++    bool confirmed_opening_vacancy)
+ {
+     // This is an observation for later decision replay, not six confirmed shop slots.
+     // The card reader returns only detected x positions, and a missing detection is unknown.
+@@ -1215,15 +1216,18 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+         const int gap = cards[slot].x - cards[slot - 1].x;
+         full_geometry &= gap >= 145 && gap <= 180;
+     }
++    const bool opening_vacancy = confirmed_opening_vacancy && round == 1 &&
++        std::ranges::count_if(cards, [](const ShopCard& card) { return card.empty; }) == 1;
+     const bool complete_shelf = !used_previous && full_geometry &&
+         !cards.front().empty && !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
+-        std::ranges::all_of(cards.begin() + 1, cards.end(), [](const ShopCard& card) {
+-            return !card.empty && card.is_oper && !card.name.empty() && card.cost >= 0;
++        std::ranges::all_of(cards.begin() + 1, cards.end(), [&](const ShopCard& card) {
++            return card.empty ? opening_vacancy : card.is_oper && !card.name.empty() && card.cost >= 0;
+         });
+     details["completeShelf"] = complete_shelf;
++    if (opening_vacancy) details["confirmedOpeningVacancy"] = true;
+     details["shopMode"] = "speedy";
+     if (expected_cards) details["expectedCards"] = static_cast<int>(expected_cards);
+-    details["cardSource"] = used_previous ? "frameWithPrevious" : "frame";
++    details["cardSource"] = opening_vacancy ? "frameWithConfirmedVacancy" : used_previous ? "frameWithPrevious" : "frame";
+     const bool money_readable = money && *money >= 0 && *money <= 99;
+     details["moneySource"] = money_readable ? money_source : "unknown";
+     if (money_readable) details["money"] = *money;
+@@ -1235,9 +1239,16 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+     // BoardState is the plugin's confirmed tracker, not a fresh OCR of every
+     // unit in this shop frame. Preserve unknowns so a later advisor can refuse
+     // a purchase instead of treating an incomplete roster as empty.
++    // The first opening purchase is held on the bench until both picks finish.
++    // Its name and position can be confirmed even when its tier badge is not.
++    const bool opening_identity_complete = confirmed_opening_vacancy && round == 1 &&
++        board.bench_roster.size() == 1 && board.bench_roster.front().name &&
++        board.occ.empty() && !board.unknown_displaced && board.displaced.empty() &&
++        board.unconfirmed_tiles.empty() && board.promotion_tiles.empty() &&
++        board.unread_level_tiles.empty() && board.bench_known.size() == 1;
+     json::object board_info { { "source", "maaTracker" },
+                               { "identitiesComplete", (round == 1 || board.opening_finished) &&
+-                                    tracked_identities_complete(board) },
++                                    (tracked_identities_complete(board) || opening_identity_complete) },
+                               { "openingFinished", board.opening_finished },
+                               { "roundDone", board.round_done },
+                               { "pendingDeploy", board.pending_deploy } };
+@@ -1287,10 +1298,12 @@ json::value StrongholdProtocolTaskPlugin::make_shop_observation(
+ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+     const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
+     int round, bool round_inferred, const std::vector<ShopCard>& cards,
+-    const char* stage, std::optional<int> money, const char* money_source, bool used_previous, int request_id)
++    const char* stage, std::optional<int> money, const char* money_source, bool used_previous, int request_id,
++    bool confirmed_opening_vacancy)
+ {
+     callback(AsstMsg::SubTaskExtraInfo, make_shop_observation(
+-        image, shop, board, round, round_inferred, cards, stage, money, money_source, used_previous, request_id));
++        image, shop, board, round, round_inferred, cards, stage, money, money_source, used_previous, request_id,
++        confirmed_opening_vacancy));
+ }
+ 
+ std::optional<json::value> StrongholdProtocolTaskPlugin::wait_external_shop_decision(int request_id) const
+@@ -2380,6 +2393,8 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             shop_changed = false;
+         }
+         int budget = shop.gold.value_or(-1);
++        bool budget_fresh = shop.gold.has_value();
++        std::optional<ShopCard> last_opening_buy;
+         std::vector<int> failed_slots;
+         std::vector<ShopCard> previous;
+         int unreadable_shelf_retries = 0;
+@@ -2387,21 +2402,86 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             const int remaining = 2 - static_cast<int>(opening.size());
+             auto cards = read_shop_cards(image, previous);
+             const bool reward_shop = is_reward_shop(cards);
+-            // Only the untouched first shelf can establish stable slot numbers.
+-            // Later opening buys leave empty slots and may reuse a previous read.
++            // A confirmed first buy leaves one vacant slot. Re-read the three
++            // surviving cards without previous-frame recovery before offering
++            // a second external choice on the current balance and field.
++            std::vector<ShopCard> observed_cards = cards;
++            bool confirmed_vacancy = false;
++            if (m_external_shop_decisions && round == 1 && opening.size() == 1 && last_opening_buy &&
++                opening.front().name == last_opening_buy->name && opening.front().bench &&
++                std::ranges::any_of(board.bench_known, [&](const BenchOper& oper) {
++                    return oper.name == opening.front().name && oper.tier == opening.front().tier;
++                }) && board.bench_known.size() == 1 && board.purchases.contains(opening.front().name) &&
++                budget_fresh && previous.size() == 3 && !reward_shop) {
++                auto fresh = read_shop_cards(image);
++                confirmed_vacancy = fresh.size() == previous.size() &&
++                    std::ranges::all_of(fresh, [&](const ShopCard& current) {
++                        return !current.empty && current.cost > 0 &&
++                            (current.is_oper ? !current.name.empty() : !current.equipment_name.empty()) &&
++                            std::ranges::count_if(previous, [&](const ShopCard& old) {
++                                return std::abs(current.x - old.x) < 30 && current.cost == old.cost &&
++                                    current.is_oper == old.is_oper && current.name == old.name &&
++                                    current.equipment_name == old.equipment_name;
++                            }) == 1;
++                    }) &&
++                    std::ranges::all_of(previous, [&](const ShopCard& old) {
++                        return std::ranges::count_if(fresh, [&](const ShopCard& current) {
++                            return std::abs(current.x - old.x) < 30 && current.cost == old.cost &&
++                                current.is_oper == old.is_oper && current.name == old.name &&
++                                current.equipment_name == old.equipment_name;
++                        }) == 1;
++                    }) &&
++                    std::ranges::none_of(fresh, [&](const ShopCard& current) {
++                        return std::abs(current.x - last_opening_buy->x) < 30;
++                    });
++                if (confirmed_vacancy) {
++                    observed_cards = std::move(fresh);
++                    ShopCard vacant;
++                    vacant.x = last_opening_buy->x;
++                    vacant.empty = true;
++                    observed_cards.emplace_back(std::move(vacant));
++                    std::ranges::sort(observed_cards, {}, &ShopCard::x);
++                }
++            }
+             const bool complete_first_shelf = m_external_shop_decisions && round == 1 && opening.empty() &&
+-                previous.empty() && budget >= 0 && !reward_shop && cards.size() == 4 &&
++                previous.empty() && budget_fresh && budget >= 0 && !reward_shop && cards.size() == 4 &&
+                 shop.upgrade_x && read_shop_level(image, *shop.upgrade_x) == 1 &&
+                 !cards.front().empty && !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
+                 std::ranges::all_of(cards.begin() + 1, cards.end(), [](const ShopCard& card) {
+                     return card.is_oper && !card.empty && !card.name.empty() && card.cost > 0;
+                 });
+-            const int decision_request = complete_first_shelf ? ++m_shop_decision_request : 0;
+-            const auto full_cards = cards;
+-            publish_shop_observation(image, shop, board, round, round_inferred, cards, "opening",
++            const bool complete_second_shelf = confirmed_vacancy && observed_cards.size() == 4 &&
++                shop.upgrade_x && read_shop_level(image, *shop.upgrade_x) == 1 &&
++                !observed_cards.front().empty && !observed_cards.front().equipment_name.empty() &&
++                std::ranges::count_if(observed_cards, [](const ShopCard& card) { return card.empty; }) == 1 &&
++                std::ranges::all_of(observed_cards.begin() + 1, observed_cards.end(), [](const ShopCard& card) {
++                    return card.empty || (card.is_oper && !card.name.empty() && card.cost > 0);
++                }) &&
++                [&] {
++                    for (size_t slot = 1; slot < observed_cards.size(); ++slot) {
++                        const int gap = observed_cards[slot].x - observed_cards[slot - 1].x;
++                        if (gap < 145 || gap > 180) return false;
++                    }
++                    return true;
++                }();
++            const int decision_request = complete_first_shelf || complete_second_shelf ? ++m_shop_decision_request : 0;
++            const auto full_cards = decision_request ? observed_cards : cards;
++            BoardState observed_board = board;
++            if (complete_second_shelf) {
++                // Opening units are bought into the bench and deployed only
++                // after both choices. The regular bench tracker is cleared on
++                // purchase, so expose this confirmed pending unit to the
++                // advisor without changing the real board state.
++                observed_board.bench_roster.emplace_back(BenchSlot {
++                    *opening.front().bench, opening.front().name,
++                    opening.front().tier > 0 ? std::optional<DeployRank> { DeployRank { opening.front().tier, false } }
++                                             : std::nullopt,
++                    false });
++            }
++            publish_shop_observation(image, shop, observed_board, round, round_inferred, observed_cards, "opening",
+                                      budget >= 0 ? std::optional(budget) : std::nullopt,
+-                                     previous.empty() ? "shopReaderMayRetry" : "postActionReadMayRetry",
+-                                     !previous.empty(), decision_request);
++                                     complete_second_shelf ? "postActionFrame" : previous.empty() ? "shopReaderMayRetry" : "postActionReadMayRetry",
++                                     !previous.empty() && !complete_second_shelf, decision_request, complete_second_shelf);
+             const auto external = decision_request ? wait_external_shop_decision(decision_request) : std::nullopt;
+             std::erase_if(cards, [&](const ShopCard& c) {
+                 return (reward_shop && c.cost != 0) ||
+@@ -2416,18 +2496,23 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 if (slot > 0 && slot < static_cast<int>(full_cards.size()) && cost > 0 && cost <= budget &&
+                     full_cards[slot].is_oper && !full_cards[slot].empty &&
+                     full_cards[slot].name == name && full_cards[slot].cost == cost &&
+-                    std::ranges::any_of(cards, [&](const ShopCard& card) { return card.x == full_cards[slot].x; }) &&
++                    std::ranges::any_of(cards, [&](const ShopCard& card) {
++                        return std::abs(card.x - full_cards[slot].x) < 30 && card.name == name && card.cost == cost;
++                    }) &&
+                     can_buy_card(board, full_cards[slot], ShopPhase::Opening, -1)) {
+-                    // Leave enough cash for a frontliner on the second pick.
+-                    // MAA's own opening picker will choose that frontliner next.
++                    // The second pick must itself provide a frontliner when
++                    // the first confirmed purchase did not provide one.
+                     const bool can_field_front = opening_front_priority(name) > 0 ||
+-                        std::ranges::any_of(cards, [&](const ShopCard& card) {
++                        std::ranges::any_of(opening, [](const OpeningOper& oper) { return opening_front_priority(oper.name) > 0; }) ||
++                        (remaining > 1 && std::ranges::any_of(cards, [&](const ShopCard& card) {
+                             return card.x != full_cards[slot].x && card.is_oper && !card.empty &&
+                                 card.cost > 0 && card.cost <= budget - cost &&
+                                 opening_front_priority(card.name) > 0 &&
+                                 can_buy_card(board, card, ShopPhase::Opening, -1);
+-                        });
+-                    if (can_field_front) {
++                        }));
++                    const bool repeats_first_name = remaining == 1 &&
++                        std::ranges::any_of(opening, [&](const OpeningOper& oper) { return oper.name == name; });
++                    if (can_field_front && !repeats_first_name) {
+                         pick = full_cards[slot];
+                         LogInfo << "external opening buy" << decision_request << name << cost;
+                     }
+@@ -2451,6 +2536,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             std::erase_if(previous, [&](const ShopCard& c) { return reward_shop || std::abs(c.x - pick->x) < 30; });
+             shop_changed = true;
+             if (buy_and_deploy(board, *pick, ShopPhase::Opening, &opening) == PurchaseResult::Bought) {
++                last_opening_buy = *pick;
+                 if (budget >= 0) {
+                     budget = std::max(0, budget - pick->cost);
+                 }
+@@ -2460,7 +2546,9 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 failed_slots.emplace_back(pick->x);
+             }
+             image = ctrler()->get_image();
+-            budget = read_gold(image).value_or(budget);
++            const auto observed_gold = read_gold(image);
++            budget_fresh = observed_gold.has_value();
++            budget = observed_gold.value_or(budget);
+         }
+         if (!opening.empty()) {
+             assign_opening_tiles(opening);
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index 5befec5..5f5afce 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -170,12 +170,13 @@ private:
+     json::value make_shop_observation(const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
+                                       int round, bool round_inferred, const std::vector<ShopCard>& cards,
+                                       const char* stage, std::optional<int> money,
+-                                      const char* money_source, bool used_previous = false, int request_id = 0);
++                                      const char* money_source, bool used_previous = false, int request_id = 0,
++                                      bool confirmed_opening_vacancy = false);
+     void publish_shop_observation(const cv::Mat& image, const ShopInfo& shop, const BoardState& board,
+                                   int round, bool round_inferred,
+                                   const std::vector<ShopCard>& cards, const char* stage,
+                                   std::optional<int> money, const char* money_source, bool used_previous = false,
+-                                  int request_id = 0);
++                                  int request_id = 0, bool confirmed_opening_vacancy = false);
+     std::optional<json::value> wait_external_shop_decision(int request_id) const;
+     static bool is_reward_shop(const std::vector<ShopCard>& cards);
+     static void record_promotion(BoardState& board, const ShopCard& card, std::optional<int> slots_freed);

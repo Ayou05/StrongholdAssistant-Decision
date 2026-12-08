@@ -1,0 +1,2551 @@
+{
+  "schemaVersion": 1,
+  "sourceReleaseId": "prts-r457234-r457276-t80.0.0-s726260261205",
+  "sourceSha256": "e29fef72c4721943192f63bedd04efe3907185f280e07b3ed2e4414538dc7209",
+  "approvalRecord": "docs/testing/2026-12-04-prts-reviewed-runtime.md",
+  "approvedCategories": [
+    "operators",
+    "strategies"
+  ],
+  "entities": {
+    "operators": [
+      {
+        "id": "chess_char_1_01_a",
+        "gameId": "char_4207_branch",
+        "name": "折桠",
+        "tierNum": 1,
+        "covenantIds": [
+          "ursusShip",
+          "indomShip"
+        ],
+        "trait": "<进入休整期时>转化2层【乌萨斯】临时层数为固定层数\n\n<进入休整期时>转化4层【乌萨斯】临时层数为固定层数"
+      },
+      {
+        "id": "chess_char_1_02_a",
+        "gameId": "char_127_estell",
+        "name": "艾丝黛尔",
+        "tierNum": 1,
+        "covenantIds": [
+          "sargonShip",
+          "soloShip"
+        ],
+        "trait": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+3（每回合至多叠加3层）\n\n<战斗中>每次开启技能时使已激活的【萨尔贡】层数+6（每回合至多叠加6层）"
+      },
+      {
+        "id": "chess_char_1_03_a",
+        "gameId": "char_143_ghost",
+        "name": "幽灵鲨",
+        "tierNum": 1,
+        "covenantIds": [
+          "egirShip",
+          "indomShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【阿戈尔】层数+1（每回合至多叠加1层）\n\n<战斗中>部署时使已激活的【阿戈尔】层数+2（每回合至多叠加2层）"
+      },
+      {
+        "id": "chess_char_1_04_a",
+        "gameId": "char_496_wildmn",
+        "name": "野鬃",
+        "tierNum": 1,
+        "covenantIds": [
+          "kazimierzShip",
+          "deputShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【卡西米尔】层数+1（每回合至多叠加2层）\n\n<战斗中>部署时使已激活的【卡西米尔】层数+2（每回合至多叠加4层）"
+      },
+      {
+        "id": "chess_char_1_05_a",
+        "gameId": "char_185_frncat",
+        "name": "慕斯",
+        "tierNum": 1,
+        "covenantIds": [
+          "victoriaShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【维多利亚】层数+3\n\n<休整期结束时>使已激活的【维多利亚】层数+6"
+      },
+      {
+        "id": "chess_char_1_06_a",
+        "gameId": "char_199_yak",
+        "name": "角峰",
+        "tierNum": 1,
+        "covenantIds": [
+          "kjeragShip",
+          "steadShip"
+        ],
+        "trait": "<获得时>【谢拉格】层数+1（每次触发后升级，至多叠加8层）"
+      },
+      {
+        "id": "chess_char_1_07_a",
+        "gameId": "char_367_swllow",
+        "name": "灰喉",
+        "tierNum": 1,
+        "covenantIds": [
+          "preciShip"
+        ],
+        "trait": "<获得时>【精准】层数+2\n\n<获得时>【精准】层数+4"
+      },
+      {
+        "id": "chess_char_1_08_a",
+        "gameId": "char_469_indigo",
+        "name": "深靛",
+        "tierNum": 1,
+        "covenantIds": [
+          "iberiaShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【伊比利亚】层数+3\n\n<休整期结束时>使已激活的【伊比利亚】层数+6"
+      },
+      {
+        "id": "chess_char_1_09_a",
+        "gameId": "char_328_cammou",
+        "name": "卡达",
+        "tierNum": 1,
+        "covenantIds": [
+          "arcaneShip",
+          "skillfulShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【奥术】【灵巧】层数+1\n\n<休整期结束时>使已激活的【奥术】【灵巧】层数+2"
+      },
+      {
+        "id": "chess_char_1_10_a",
+        "gameId": "char_4166_varkis",
+        "name": "摆渡人",
+        "tierNum": 1,
+        "covenantIds": [
+          "steadShip",
+          "indomShip"
+        ],
+        "trait": "<获得时>【坚守】【不屈】层数+1\n\n<获得时>【坚守】【不屈】层数+2"
+      },
+      {
+        "id": "chess_char_1_11_a",
+        "gameId": "char_492_quercu",
+        "name": "夏栎",
+        "tierNum": 1,
+        "covenantIds": [
+          "deputShip"
+        ],
+        "trait": "<休整期结束时>使当前已激活且层数最多的盟约层数+1（此干员在整备区也生效）\n\n<休整期结束时>使当前已激活且层数最多的盟约层数+2（此干员在整备区也生效）"
+      },
+      {
+        "id": "chess_char_1_12_a",
+        "gameId": "char_347_jaksel",
+        "name": "杰克",
+        "tierNum": 1,
+        "covenantIds": [
+          "raidShip"
+        ],
+        "trait": "<战斗中>攻击力和生命上限+25%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）\n\n<战斗中>攻击力和生命上限+50%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）"
+      },
+      {
+        "id": "chess_char_1_13_a",
+        "gameId": "char_193_frostl",
+        "name": "霜叶",
+        "tierNum": 1,
+        "covenantIds": [
+          "skillfulShip"
+        ],
+        "trait": "<获得时>【灵巧】层数+2\n\n<获得时>【灵巧】层数+4"
+      },
+      {
+        "id": "chess_char_1_14_a",
+        "gameId": "char_325_bison",
+        "name": "拜松",
+        "tierNum": 1,
+        "covenantIds": [
+          "yanShip",
+          "steadShip"
+        ],
+        "trait": "<获得时>【炎】【坚守】层数+2\n\n<获得时>【炎】【坚守】层数+4"
+      },
+      {
+        "id": "chess_char_1_15_a",
+        "gameId": "char_4041_chnut",
+        "name": "褐果",
+        "tierNum": 1,
+        "covenantIds": [
+          "docShip"
+        ],
+        "trait": "<售出时>下回合额外获得1资金\n\n<售出时>下回合额外获得2资金"
+      },
+      {
+        "id": "chess_char_1_16_a",
+        "gameId": "char_194_leto",
+        "name": "烈夏",
+        "tierNum": 1,
+        "covenantIds": [
+          "ursusShip"
+        ],
+        "trait": "<战斗开始时>使已激活的【乌萨斯】临时层数+4\n\n<战斗开始时>使已激活的【乌萨斯】临时层数+8"
+      },
+      {
+        "id": "chess_char_1_17_a",
+        "gameId": "char_219_meteo",
+        "name": "陨星",
+        "tierNum": 1,
+        "covenantIds": [
+          "swiftShip",
+          "skillfulShip"
+        ],
+        "trait": "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+1（每回合至多叠加2层）\n\n<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+2（每回合至多叠加4层）"
+      },
+      {
+        "id": "chess_char_1_18_a",
+        "gameId": "char_140_whitew",
+        "name": "拉普兰德",
+        "tierNum": 1,
+        "covenantIds": [
+          "siracusaShip",
+          "soloShip"
+        ],
+        "trait": "<获得时>【叙拉古】层数+3\n\n<获得时>【叙拉古】层数+6"
+      },
+      {
+        "id": "chess_char_1_19_a",
+        "gameId": "char_183_skgoat",
+        "name": "地灵",
+        "tierNum": 1,
+        "covenantIds": [
+          "lethaniaShip",
+          "soloShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+2（每回合至多叠加4层）\n\n<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+4（每回合至多叠加8层）"
+      },
+      {
+        "id": "prts-op-f33e449a3f21adc3",
+        "gameId": null,
+        "name": "镜匠",
+        "tierNum": 1,
+        "covenantIds": [
+          "emptyShip"
+        ],
+        "trait": "<休整期结束时>使已激活的附加盟约层数+1\n\n<休整期结束时>使已激活的附加盟约层数+1（此干员在整备区也生效）"
+      },
+      {
+        "id": "chess_char_2_01_a",
+        "gameId": "char_499_kaitou",
+        "name": "折光",
+        "tierNum": 2,
+        "covenantIds": [
+          "lethaniaShip",
+          "preciShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+3\n\n<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+6"
+      },
+      {
+        "id": "chess_char_2_02_a",
+        "gameId": "char_129_bluep",
+        "name": "蓝毒",
+        "tierNum": 2,
+        "covenantIds": [
+          "iberiaShip"
+        ],
+        "trait": "<战斗中>【伊比利亚】每叠加2层，本干员攻击力+1%\n\n<战斗中>【伊比利亚】每叠加1层，本干员攻击力+1%"
+      },
+      {
+        "id": "chess_char_2_03_a",
+        "gameId": "char_381_bubble",
+        "name": "泡泡",
+        "tierNum": 2,
+        "covenantIds": [
+          "sargonShip",
+          "steadShip"
+        ],
+        "trait": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+5（每回合至多叠加5层）\n\n<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+10（每回合至多叠加10层）"
+      },
+      {
+        "id": "chess_char_2_04_a",
+        "gameId": "char_4139_papyrs",
+        "name": "莎草",
+        "tierNum": 2,
+        "covenantIds": [
+          "sargonShip",
+          "docShip"
+        ],
+        "trait": "<战斗中>每次开启技能时使身前一格干员回复2点技力\n\n<战斗中>每次开启技能时使身前一格干员回复4点技力"
+      },
+      {
+        "id": "chess_char_2_05_a",
+        "gameId": "char_4211_snhunt",
+        "name": "雪猎",
+        "tierNum": 2,
+        "covenantIds": [
+          "kjeragShip",
+          "preciShip"
+        ],
+        "trait": "<获得时>【谢拉格】【精准】层数+4\n\n<获得时>【谢拉格】【精准】层数+8"
+      },
+      {
+        "id": "chess_char_2_06_a",
+        "gameId": "char_237_gravel",
+        "name": "砾",
+        "tierNum": 2,
+        "covenantIds": [
+          "kazimierzShip",
+          "indomShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【卡西米尔】【不屈】层数+2（每场战斗至多叠加12层）\n\n<战斗中>部署时使已激活的【卡西米尔】【不屈】层数+4（每场战斗至多叠加24层）"
+      },
+      {
+        "id": "chess_char_2_07_a",
+        "gameId": "char_4031_liesel",
+        "name": "复奏",
+        "tierNum": 2,
+        "covenantIds": [
+          "lethaniaShip",
+          "siracusaShip",
+          "miraShip"
+        ],
+        "trait": "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+3（此干员在整备区也生效）\n\n<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数+6（此干员在整备区也生效）"
+      },
+      {
+        "id": "chess_char_2_08_a",
+        "gameId": "char_346_aosta",
+        "name": "奥斯塔",
+        "tierNum": 2,
+        "covenantIds": [
+          "siracusaShip"
+        ],
+        "trait": "<获得时>获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）"
+      },
+      {
+        "id": "chess_char_2_09_a",
+        "gameId": "char_4198_christ",
+        "name": "Miss.Christine",
+        "tierNum": 2,
+        "covenantIds": [
+          "victoriaShip",
+          "arcaneShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【维多利亚】【奥术】层数+3\n\n<休整期结束时>使已激活的【维多利亚】【奥术】层数+6"
+      },
+      {
+        "id": "chess_char_2_10_a",
+        "gameId": "char_4114_harold",
+        "name": "哈洛德",
+        "tierNum": 2,
+        "covenantIds": [
+          "victoriaShip",
+          "kjeragShip"
+        ],
+        "trait": "<获得时>自身所属盟约层数+4（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%\n\n<获得时>自身所属盟约层数+8（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%"
+      },
+      {
+        "id": "chess_char_2_11_a",
+        "gameId": "char_4165_ctrail",
+        "name": "云迹",
+        "tierNum": 2,
+        "covenantIds": [
+          "skillfulShip",
+          "miraShip"
+        ],
+        "trait": "<战斗中>每次开启技能时使自身已激活的盟约层数+3（每回合至多叠加6层）\n\n<战斗中>每次开启技能时使自身已激活的盟约层数+6（每回合至多叠加12层）"
+      },
+      {
+        "id": "chess_char_2_12_a",
+        "gameId": "char_150_snakek",
+        "name": "蛇屠箱",
+        "tierNum": 2,
+        "covenantIds": [
+          "steadShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【坚守】层数+4\n\n<休整期结束时>使已激活的【坚守】层数+8"
+      },
+      {
+        "id": "chess_char_2_13_a",
+        "gameId": "char_258_podego",
+        "name": "波登可",
+        "tierNum": 2,
+        "covenantIds": [
+          "docShip",
+          "swiftShip"
+        ],
+        "trait": "<售出时>下回合额外获得1资金\n\n<售出时>下回合额外获得2资金"
+      },
+      {
+        "id": "chess_char_2_14_a",
+        "gameId": "char_1027_greyy2",
+        "name": "承曦格雷伊",
+        "tierNum": 2,
+        "covenantIds": [
+          "preciShip",
+          "skillfulShip"
+        ],
+        "trait": "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌\n\n<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌，重复一次"
+      },
+      {
+        "id": "chess_char_2_15_a",
+        "gameId": "char_4151_tinman",
+        "name": "锡人",
+        "tierNum": 2,
+        "covenantIds": [
+          "investShip"
+        ],
+        "trait": "<获得时>【投资人】层数+4\n\n<获得时>【投资人】层数+8"
+      },
+      {
+        "id": "chess_char_2_16_a",
+        "gameId": "char_337_utage",
+        "name": "宴",
+        "tierNum": 2,
+        "covenantIds": [
+          "indomShip"
+        ],
+        "trait": "<休整期结束时>自身售出价格+1（自身售出价格至多为3）\n\n<休整期结束时>自身售出价格+2（自身售出价格至多为6）"
+      },
+      {
+        "id": "chess_char_2_17_a",
+        "gameId": "char_4147_mitm",
+        "name": "渡桥",
+        "tierNum": 2,
+        "covenantIds": [
+          "visiShip"
+        ],
+        "trait": "<休整期结束时>使自身及身前一格干员已激活的盟约层数+2\n\n<休整期结束时>使自身及身前一格干员已激活的盟约层数+4"
+      },
+      {
+        "id": "chess_char_2_19_a",
+        "gameId": "char_274_astesi",
+        "name": "星极",
+        "tierNum": 2,
+        "covenantIds": [
+          "miraShip"
+        ],
+        "trait": "只需两名本干员即可合成精锐"
+      },
+      {
+        "id": "chess_char_2_20_a",
+        "gameId": "char_4163_rosesa",
+        "name": "瑰盐",
+        "tierNum": 2,
+        "covenantIds": [
+          "iberiaShip",
+          "docShip"
+        ],
+        "trait": "<战斗中>【伊比利亚】每叠加3层，本干员攻击力+1%\n\n<战斗中>【伊比利亚】每叠加3层，本干员攻击力+2%"
+      },
+      {
+        "id": "chess_char_2_21_a",
+        "gameId": "char_195_glassb",
+        "name": "真理",
+        "tierNum": 2,
+        "covenantIds": [
+          "ursusShip",
+          "arcaneShip"
+        ],
+        "trait": "购买价格为1"
+      },
+      {
+        "id": "chess_char_2_22_a",
+        "gameId": "char_333_sidero",
+        "name": "铸铁",
+        "tierNum": 2,
+        "covenantIds": [
+          "raidShip"
+        ],
+        "trait": "售出价格为2\n\n售出价格为4"
+      },
+      {
+        "id": "chess_char_2_23_a",
+        "gameId": "char_135_halo",
+        "name": "星源",
+        "tierNum": 2,
+        "covenantIds": [
+          "deputShip",
+          "miraShip"
+        ],
+        "trait": "<休整期结束时>使当前已激活且层数最多的盟约层数+2（此干员在整备区也生效）\n\n<休整期结束时>使当前已激活且层数最多的盟约层数+4（此干员在整备区也生效）"
+      },
+      {
+        "id": "chess_char_2_24_a",
+        "gameId": "char_218_cuttle",
+        "name": "安哲拉",
+        "tierNum": 2,
+        "covenantIds": [
+          "egirShip",
+          "deputShip"
+        ],
+        "trait": "<战斗中>每击倒一名敌人或我方干员使已激活的【阿戈尔】【助力】层数+3（每回合至多叠加9层）\n\n<战斗中>每击倒一名敌人或我方干员使已激活的【阿戈尔】【助力】层数+6（每回合至多叠加18层）"
+      },
+      {
+        "id": "prts-op-efade40f6b8cdee7",
+        "gameId": null,
+        "name": "截云",
+        "tierNum": 2,
+        "covenantIds": [
+          "yanShip",
+          "preciShip"
+        ],
+        "trait": "<获得时>获得等同于当前调度中心等级的【炎】层数\n\n<获得时>获得等同于当前调度中心等级两倍的【炎】层数"
+      },
+      {
+        "id": "chess_char_3_01_a",
+        "gameId": "char_4047_pianst",
+        "name": "车尔尼",
+        "tierNum": 3,
+        "covenantIds": [
+          "lethaniaShip",
+          "steadShip"
+        ],
+        "trait": "<获得时>获得一件“莱塔尼亚小鼓”\n\n<获得时>获得两件“莱塔尼亚小鼓”"
+      },
+      {
+        "id": "chess_char_3_02_a",
+        "gameId": "char_426_billro",
+        "name": "卡涅利安",
+        "tierNum": 3,
+        "covenantIds": [
+          "lethaniaShip",
+          "sargonShip",
+          "swiftShip"
+        ],
+        "trait": "<获得时>获得一件“迅捷作战粮”\n\n<获得时>获得两件“迅捷作战粮”"
+      },
+      {
+        "id": "chess_char_3_03_a",
+        "gameId": "char_4224_turdus",
+        "name": "乌啾",
+        "tierNum": 3,
+        "covenantIds": [
+          "ursusShip",
+          "docShip"
+        ],
+        "trait": "<进入休整期时>场上每有一名【乌萨斯】干员，转化1层【乌萨斯】临时层数为固定层数\n\n<进入休整期时>场上每有一名【乌萨斯】干员，转化2层【乌萨斯】临时层数为固定层数"
+      },
+      {
+        "id": "chess_char_3_04_a",
+        "gameId": "char_4066_highmo",
+        "name": "海沫",
+        "tierNum": 3,
+        "covenantIds": [
+          "iberiaShip",
+          "skillfulShip"
+        ],
+        "trait": "<休整期结束时>自身售出价格+1（自身售出价格至多为4）\n（※售价为自身基础售价+该特质叠加次数×1）\n\n<休整期结束时>自身售出价格+2（自身售出价格至多为8）\n（※售价为自身基础售价+该特质叠加次数×2，海沫合并为精锐状态时，继承初始状态海沫的特质叠加次数）"
+      },
+      {
+        "id": "chess_char_3_05_a",
+        "gameId": "char_4232_hbound",
+        "name": "旅骨",
+        "tierNum": 3,
+        "covenantIds": [
+          "iberiaShip",
+          "preciShip"
+        ],
+        "trait": "<休整期结束时>使自身及身前一格干员已激活的盟约叠加等同于其售出价格的层数\n\n<休整期结束时>使自身及身前一格干员已激活的盟约叠加等同于其售出价格2倍的层数"
+      },
+      {
+        "id": "chess_char_3_06_a",
+        "gameId": "char_4222_taraxa",
+        "name": "风絮",
+        "tierNum": 3,
+        "covenantIds": [
+          "yanShip",
+          "docShip"
+        ],
+        "trait": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数+2（每回合至多叠加16层）\n\n<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数+4（每回合至多叠加32层）"
+      },
+      {
+        "id": "chess_char_3_07_a",
+        "gameId": "char_422_aurora",
+        "name": "极光",
+        "tierNum": 3,
+        "covenantIds": [
+          "kjeragShip"
+        ],
+        "trait": "<战斗中>对每名敌人首次造成伤害时使目标陷入4秒寒冷\n\n<战斗中>对每名敌人首次造成伤害时使目标陷入8秒寒冷"
+      },
+      {
+        "id": "chess_char_3_08_a",
+        "gameId": "char_4013_kjera",
+        "name": "耶拉",
+        "tierNum": 3,
+        "covenantIds": [
+          "kjeragShip",
+          "miraShip"
+        ],
+        "trait": "<获得时>获得一件“谢拉格不融冰”\n\n<获得时>获得两件“谢拉格不融冰”"
+      },
+      {
+        "id": "chess_char_3_09_a",
+        "gameId": "char_174_slbell",
+        "name": "初雪",
+        "tierNum": 3,
+        "covenantIds": [
+          "kjeragShip",
+          "emptyShip",
+          "swiftShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人进入冻结使已激活的【谢拉格】层数+1（每回合至多叠加16层）\n\n<战斗中>攻击范围内每有一名敌人进入冻结使已激活的【谢拉格】层数+2（每回合至多叠加32层）"
+      },
+      {
+        "id": "chess_char_3_10_a",
+        "gameId": "char_4137_udflow",
+        "name": "深巡",
+        "tierNum": 3,
+        "covenantIds": [
+          "egirShip",
+          "steadShip"
+        ],
+        "trait": "<战斗中>部署时【阿戈尔】盟约每叠加20层，使自身及周围四格的干员攻击速度+1，持续30秒\n\n<战斗中>部署时【阿戈尔】盟约每叠加10层，使自身及周围四格的干员攻击速度+1，持续30秒"
+      },
+      {
+        "id": "chess_char_3_11_a",
+        "gameId": "char_263_skadi",
+        "name": "斯卡蒂",
+        "tierNum": 3,
+        "covenantIds": [
+          "egirShip",
+          "raidShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【阿戈尔】层数+4（每场战斗至多叠加8层）\n\n<战斗中>部署时使已激活的【阿戈尔】层数+8（每场战斗至多叠加16层）"
+      },
+      {
+        "id": "chess_char_3_12_a",
+        "gameId": "char_423_blemsh",
+        "name": "瑕光",
+        "tierNum": 3,
+        "covenantIds": [
+          "kazimierzShip",
+          "raidShip"
+        ],
+        "trait": "<战斗中>部署时使自身已激活的盟约层数+3（每场战斗至多叠加9层）\n\n<战斗中>部署时使自身已激活的盟约层数+6（每场战斗至多叠加18层）"
+      },
+      {
+        "id": "chess_char_3_13_a",
+        "gameId": "char_4026_vulpis",
+        "name": "忍冬",
+        "tierNum": 3,
+        "covenantIds": [
+          "siracusaShip",
+          "swiftShip"
+        ],
+        "trait": "<获得时>自身所属盟约层数+6（无需激活盟约）\n\n<获得时>自身所属盟约层数+12（无需激活盟约）"
+      },
+      {
+        "id": "chess_char_3_14_a",
+        "gameId": "char_427_vigil",
+        "name": "伺夜",
+        "tierNum": 3,
+        "covenantIds": [
+          "siracusaShip",
+          "preciShip"
+        ],
+        "trait": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）；\n每击倒一名敌人使已激活的【叙拉古】【精准】层数+2（每回合至多叠加8层）\n\n<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）；\n每击倒一名敌人使已激活的【叙拉古】【精准】层数+4（每回合至多叠加16层）"
+      },
+      {
+        "id": "chess_char_3_15_a",
+        "gameId": "char_4177_brigid",
+        "name": "水灯心",
+        "tierNum": 3,
+        "covenantIds": [
+          "victoriaShip",
+          "soloShip",
+          "skillfulShip"
+        ],
+        "trait": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）"
+      },
+      {
+        "id": "chess_char_3_16_a",
+        "gameId": "char_332_archet",
+        "name": "空弦",
+        "tierNum": 3,
+        "covenantIds": [
+          "preciShip",
+          "visiShip"
+        ],
+        "trait": "<进入休整期时>使自身及身前一格干员已激活的盟约层数+3\n\n<进入休整期时>使自身及身前一格干员已激活的盟约层数+6"
+      },
+      {
+        "id": "chess_char_3_17_a",
+        "gameId": "char_4203_kichi",
+        "name": "吉星",
+        "tierNum": 3,
+        "covenantIds": [
+          "miraShip"
+        ],
+        "trait": "<售出时>进行一次I阶干员的免费特殊招募\n本干员合成为精锐状态后，上述特殊招募变为V阶干员\n\n<售出时>进行一次V阶干员的免费特殊招募"
+      },
+      {
+        "id": "chess_char_3_18_a",
+        "gameId": "char_355_ethan",
+        "name": "伊桑",
+        "tierNum": 3,
+        "covenantIds": [
+          "arcaneShip",
+          "raidShip"
+        ],
+        "trait": "<售出时>随机获得一名当前人数最多盟约的干员（不高于当前调度中心等级；无法获得自身）"
+      },
+      {
+        "id": "chess_char_3_19_a",
+        "gameId": "char_484_robrta",
+        "name": "罗比菈塔",
+        "tierNum": 3,
+        "covenantIds": [
+          "steadShip",
+          "deputShip"
+        ],
+        "trait": "<休整期结束时>同一行每有1名干员，使已激活的【坚守】【助力】层数+2\n\n<休整期结束时>同一行每有1名干员，使已激活的【坚守】【助力】层数+4"
+      },
+      {
+        "id": "chess_char_3_21_a",
+        "gameId": "char_1036_fang2",
+        "name": "历阵锐枪芬",
+        "tierNum": 3,
+        "covenantIds": [
+          "kazimierzShip",
+          "visiShip"
+        ],
+        "trait": "<战斗中>被击倒时召唤整备区的一名【卡西米尔】干员（优先选择最右侧）上场，并使整备区干员的当前再部署时间-30%\n\n<战斗中>被击倒时召唤整备区的一名【卡西米尔】干员（优先选择最右侧）上场，并使整备区干员的当前再部署时间-60%"
+      },
+      {
+        "id": "chess_char_3_22_a",
+        "gameId": "char_4162_cathy",
+        "name": "凯瑟琳",
+        "tierNum": 3,
+        "covenantIds": [
+          "victoriaShip",
+          "visiShip"
+        ],
+        "trait": "<获得时>获得一件维式重锤，小概率获得特殊维式重锤\n\n<获得时>获得一件特殊维式重锤，小概率获得终极维式重锤"
+      },
+      {
+        "id": "chess_char_3_23_a",
+        "gameId": "char_616_pithst",
+        "name": "盟约·辅助干员",
+        "tierNum": 3,
+        "covenantIds": [
+          "maniShip"
+        ],
+        "trait": "<战斗中>攻击力和生命上限+20%\n\n<战斗中>攻击力和生命上限+40%"
+      },
+      {
+        "id": "chess_char_3_24_a",
+        "gameId": "char_4016_kazema",
+        "name": "风丸",
+        "tierNum": 3,
+        "covenantIds": [
+          "indomShip"
+        ],
+        "trait": "<战斗中>自身被击倒或与傀儡发生替换时使已激活的【不屈】层数+2（每回合至多叠加10层）\n\n<战斗中>自身被击倒或与傀儡发生替换时使已激活的【不屈】层数+4（每回合至多叠加20层）"
+      },
+      {
+        "id": "chess_char_3_25_a",
+        "gameId": "char_4054_malist",
+        "name": "至简",
+        "tierNum": 3,
+        "covenantIds": [
+          "sargonShip"
+        ],
+        "trait": "购买价格为1"
+      },
+      {
+        "id": "chess_char_3_26_a",
+        "gameId": "char_4245_alga",
+        "name": "奥尔佳",
+        "tierNum": 3,
+        "covenantIds": [
+          "ursusShip",
+          "skillfulShip"
+        ],
+        "trait": "<获得时>获得一件乌萨斯呼吸器\n\n<获得时>获得两件乌萨斯呼吸器"
+      },
+      {
+        "id": "chess_char_3_27_a",
+        "gameId": "char_488_buildr",
+        "name": "青枳",
+        "tierNum": 3,
+        "covenantIds": [
+          "steadShip",
+          "swiftShip"
+        ],
+        "trait": "<进入休整期时>使自身及身后一格干员已激活的盟约层数+3\n\n<进入休整期时>使自身及身后一格干员已激活的盟约层数+6"
+      },
+      {
+        "id": "prts-op-f443bad68ee9f236",
+        "gameId": null,
+        "name": "诗怀雅",
+        "tierNum": 3,
+        "covenantIds": [
+          "yanShip"
+        ],
+        "trait": "<获得时>获得一枚“盟约之币”\n\n<获得时>获得两枚“盟约之币”"
+      },
+      {
+        "id": "chess_char_4_01_a",
+        "gameId": "char_4046_ebnhlz",
+        "name": "黑键",
+        "tierNum": 4,
+        "covenantIds": [
+          "lethaniaShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+1（每回合至多叠加14层）\n\n<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+2（每回合至多叠加28层）"
+      },
+      {
+        "id": "chess_char_4_02_a",
+        "gameId": "char_180_amgoat",
+        "name": "艾雅法拉",
+        "tierNum": 4,
+        "covenantIds": [
+          "lethaniaShip",
+          "arcaneShip"
+        ],
+        "trait": "<战斗中>【莱塔尼亚】【奥术】每叠加2层，本干员技力自然回复速度+0.02/秒，攻击力+1%\n\n<战斗中>【莱塔尼亚】【奥术】每叠加1层，本干员技力自然回复速度+0.02/秒，攻击力+1%"
+      },
+      {
+        "id": "chess_char_4_03_a",
+        "gameId": "char_188_helage",
+        "name": "赫拉格",
+        "tierNum": 4,
+        "covenantIds": [
+          "ursusShip",
+          "raidShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【乌萨斯】【突袭】层数+4（每场战斗至多叠加12层）\n\n<战斗中>部署时使已激活的【乌萨斯】【突袭】层数+8（每场战斗至多叠加24层）"
+      },
+      {
+        "id": "chess_char_4_04_a",
+        "gameId": "char_4226_veen",
+        "name": "维伊",
+        "tierNum": 4,
+        "covenantIds": [
+          "ursusShip"
+        ],
+        "trait": "<战斗中>【乌萨斯】每叠加2层，本干员攻击速度+1\n\n<战斗中>【乌萨斯】每叠加1层，本干员攻击速度+1"
+      },
+      {
+        "id": "chess_char_4_05_a",
+        "gameId": "char_400_weedy",
+        "name": "温蒂",
+        "tierNum": 4,
+        "covenantIds": [
+          "iberiaShip",
+          "steadShip"
+        ],
+        "trait": "售出价格为3\n\n售出价格为6"
+      },
+      {
+        "id": "chess_char_4_06_a",
+        "gameId": "char_4042_lumen",
+        "name": "流明",
+        "tierNum": 4,
+        "covenantIds": [
+          "iberiaShip",
+          "docShip"
+        ],
+        "trait": "<战斗结束时>每有一名存活的我方干员，使已激活的【伊比利亚】【聚合】层数+1\n\n<战斗结束时>每有一名存活的我方干员，使已激活的【伊比利亚】【聚合】层数+2"
+      },
+      {
+        "id": "chess_char_4_07_a",
+        "gameId": "char_2026_yu",
+        "name": "余",
+        "tierNum": 4,
+        "covenantIds": [
+          "yanShip"
+        ],
+        "trait": "<战斗中>周围八格每有一名敌人触发元素损伤爆发使自身已激活的盟约层数+1（每回合至多叠加8层）\n\n<战斗中>周围八格每有一名敌人触发元素损伤爆发使自身已激活的盟约层数+2（每回合至多叠加16层）"
+      },
+      {
+        "id": "chess_char_4_08_a",
+        "gameId": "char_416_zumama",
+        "name": "森蚺",
+        "tierNum": 4,
+        "covenantIds": [
+          "sargonShip",
+          "indomShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+6（每回合至多叠加12层）\n\n<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+12（每回合至多叠加24层）"
+      },
+      {
+        "id": "chess_char_4_09_a",
+        "gameId": "char_206_gnosis",
+        "name": "灵知",
+        "tierNum": 4,
+        "covenantIds": [
+          "kjeragShip"
+        ],
+        "trait": "<获得时>获得一次特殊刷新，下次刷新至少出现一名谢拉格干员\n\n<获得时>获得一次特殊刷新，下次刷新至少出现两名谢拉格干员"
+      },
+      {
+        "id": "chess_char_4_10_a",
+        "gameId": "char_1023_ghost2",
+        "name": "归溟幽灵鲨",
+        "tierNum": 4,
+        "covenantIds": [
+          "egirShip"
+        ],
+        "trait": "<战斗中>自身被击倒或与替身发生替换时使周围八格的【阿戈尔】干员回复5点技力\n\n<战斗中>自身被击倒或与替身发生替换时使周围八格的【阿戈尔】干员回复10点技力"
+      },
+      {
+        "id": "chess_char_4_11_a",
+        "gameId": "char_437_mizuki",
+        "name": "水月",
+        "tierNum": 4,
+        "covenantIds": [
+          "egirShip",
+          "skillfulShip"
+        ],
+        "trait": "<战斗中>【阿戈尔】盟约每叠加20层，自身及周围四格干员每次造成伤害时使目标移动速度-1%，持续3秒\n\n<战斗中>【阿戈尔】盟约每叠加10层，自身及周围四格干员每次造成伤害时使目标移动速度-1%，持续3秒"
+      },
+      {
+        "id": "chess_char_4_12_a",
+        "gameId": "char_430_fartth",
+        "name": "远牙",
+        "tierNum": 4,
+        "covenantIds": [
+          "kazimierzShip",
+          "preciShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人被击倒使攻击范围内及整备区中的干员再部署时间-3秒\n\n<战斗中>攻击范围内每有一名敌人被击倒使攻击范围内及整备区中的干员再部署时间-6秒"
+      },
+      {
+        "id": "chess_char_4_13_a",
+        "gameId": "char_4064_mlynar",
+        "name": "玛恩纳",
+        "tierNum": 4,
+        "covenantIds": [
+          "kazimierzShip"
+        ],
+        "trait": "<战斗中>【卡西米尔】每叠加5层，本干员部署后100秒内基础攻击力+10、基础生命上限+50\n\n<战斗中>【卡西米尔】每叠加5层，本干员部署后100秒内基础攻击力+20、基础生命上限+100"
+      },
+      {
+        "id": "chess_char_4_14_a",
+        "gameId": "char_1034_jesca2",
+        "name": "涤火杰西卡",
+        "tierNum": 4,
+        "covenantIds": [
+          "victoriaShip",
+          "steadShip"
+        ],
+        "trait": "<休整期结束时>场上每有一名携带装备的干员，使已激活的【维多利亚】【坚守】层数+2\n\n<休整期结束时>场上每有一名携带装备的干员，使已激活的【维多利亚】【坚守】层数+4"
+      },
+      {
+        "id": "chess_char_4_15_a",
+        "gameId": "char_4072_ironmn",
+        "name": "白铁",
+        "tierNum": 4,
+        "covenantIds": [
+          "victoriaShip",
+          "deputShip"
+        ],
+        "trait": "<进入休整期时>使自身携带的装备变为精锐版本"
+      },
+      {
+        "id": "chess_char_4_16_a",
+        "gameId": "char_4065_judge",
+        "name": "斥罪",
+        "tierNum": 4,
+        "covenantIds": [
+          "siracusaShip",
+          "indomShip"
+        ],
+        "trait": "<战斗中>【叙拉古】【不屈】每叠加3层，本干员攻击力+1%\n\n<战斗中>【叙拉古】【不屈】每叠加3层，本干员攻击力+2%"
+      },
+      {
+        "id": "chess_char_4_17_a",
+        "gameId": "char_113_cqbw",
+        "name": "W",
+        "tierNum": 4,
+        "covenantIds": [
+          "swiftShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【迅捷】层数+12\n\n<休整期结束时>使已激活的【迅捷】层数+24"
+      },
+      {
+        "id": "chess_char_4_18_a",
+        "gameId": "char_4027_heyak",
+        "name": "霍尔海雅",
+        "tierNum": 4,
+        "covenantIds": [
+          "arcaneShip",
+          "preciShip"
+        ],
+        "trait": "<战斗中>每次开启技能时使自身已激活的盟约层数+4（每场战斗至多叠加8层）\n\n<战斗中>每次开启技能时使自身已激活的盟约层数+8（每场战斗至多叠加16层）"
+      },
+      {
+        "id": "chess_char_4_19_a",
+        "gameId": "char_264_f12yin",
+        "name": "山",
+        "tierNum": 4,
+        "covenantIds": [
+          "investShip"
+        ],
+        "trait": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）"
+      },
+      {
+        "id": "chess_char_4_20_a",
+        "gameId": "char_1031_slent2",
+        "name": "淬羽赫默",
+        "tierNum": 4,
+        "covenantIds": [
+          "deputShip"
+        ],
+        "trait": "<休整期结束时>使整备区每名干员已激活的盟约层数+1\n\n<休整期结束时>使整备区每名干员已激活的盟约层数+2"
+      },
+      {
+        "id": "chess_char_4_21_a",
+        "gameId": "char_4088_hodrer",
+        "name": "赫德雷",
+        "tierNum": 4,
+        "covenantIds": [
+          "raidShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【突袭】层数+4（每回合至多叠加16层）\n\n<战斗中>部署时使已激活的【突袭】层数+8（每回合至多叠加32层）"
+      },
+      {
+        "id": "chess_char_4_22_a",
+        "gameId": "char_179_cgbird",
+        "name": "夜莺",
+        "tierNum": 4,
+        "covenantIds": [
+          "docShip",
+          "emptyShip"
+        ],
+        "trait": "<战斗结束时>每有一名存活的我方干员，使自身已激活的盟约层数+1\n\n<战斗结束时>每有一名存活的我方干员，使自身已激活的盟约层数+2"
+      },
+      {
+        "id": "chess_char_4_23_a",
+        "gameId": "char_4082_qiubai",
+        "name": "仇白",
+        "tierNum": 4,
+        "covenantIds": [
+          "yanShip",
+          "skillfulShip"
+        ],
+        "trait": "<获得时>【炎】【灵巧】层数+6\n\n<获得时>【炎】【灵巧】层数+12"
+      },
+      {
+        "id": "chess_char_4_24_a",
+        "gameId": "char_472_pasngr",
+        "name": "异客",
+        "tierNum": 4,
+        "covenantIds": [
+          "sargonShip",
+          "arcaneShip"
+        ],
+        "trait": "<进入休整期时>获得1件“盟约之币”或“萨尔贡浓茶”，有小概率发现“拟态物质”\n\n<进入休整期时>获得2件“盟约之币”或“萨尔贡浓茶”，有小概率发现“拟态物质”"
+      },
+      {
+        "id": "chess_char_4_25_a",
+        "gameId": "char_291_aglina",
+        "name": "安洁莉娜",
+        "tierNum": 4,
+        "covenantIds": [
+          "siracusaShip",
+          "miraShip"
+        ],
+        "trait": "<休整期结束时>本回合每进行过1次刷新，使已激活的【叙拉古】层数+2（每回合至多叠加8层），【奇迹】层数+1（每回合至多叠加4层）\n\n<休整期结束时>本回合每进行过1次刷新，使已激活的【叙拉古】层数+4（每回合至多叠加16层），【奇迹】层数+2（每回合至多叠加8层）"
+      },
+      {
+        "id": "chess_char_4_26_a",
+        "gameId": "char_171_bldsk",
+        "name": "华法琳",
+        "tierNum": 4,
+        "covenantIds": [
+          "skillfulShip",
+          "docShip"
+        ],
+        "trait": "<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数+1（每回合至多叠加7层）”\n\n<战斗开始时>使身前一格干员获得特质“<开启技能时>使自身已激活的盟约层数+2（每回合至多叠加14层）”"
+      },
+      {
+        "id": "chess_char_4_27_a",
+        "gameId": "char_341_sntlla",
+        "name": "寒檀",
+        "tierNum": 4,
+        "covenantIds": [
+          "visiShip"
+        ],
+        "trait": "<休整期结束时><休整期开始时>使已激活的【远见】层数+3\n\n<休整期结束时><休整期开始时>使已激活的【远见】层数+6"
+      },
+      {
+        "id": "chess_char_5_01_a",
+        "gameId": "char_1016_agoat2",
+        "name": "纯烬艾雅法拉",
+        "tierNum": 5,
+        "covenantIds": [
+          "docShip",
+          "lethaniaShip",
+          "visiShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【聚合】层数+2（每场战斗至多叠加20层）\n\n<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【聚合】层数+4（每场战斗至多叠加40层）"
+      },
+      {
+        "id": "chess_char_5_02_a",
+        "gameId": "char_1051_headb2",
+        "name": "怒潮凛冬",
+        "tierNum": 5,
+        "covenantIds": [
+          "ursusShip",
+          "miraShip"
+        ],
+        "trait": "<战斗中>【乌萨斯】【奇迹】每叠加10层，本干员技力自然回复速度+0.1/秒，攻击力+1%\n\n<战斗中>【乌萨斯】【奇迹】每叠加10层，本干员技力自然回复速度+0.2/秒，攻击力+2%"
+      },
+      {
+        "id": "chess_char_5_03_a",
+        "gameId": "char_4009_irene",
+        "name": "艾丽妮",
+        "tierNum": 5,
+        "covenantIds": [
+          "iberiaShip",
+          "soloShip"
+        ],
+        "trait": "<战斗中>【伊比利亚】每叠加2层，本干员攻击力+1%\n\n<战斗中>【伊比利亚】每叠加1层，本干员攻击力+1%"
+      },
+      {
+        "id": "chess_char_5_04_a",
+        "gameId": "char_293_thorns",
+        "name": "棘刺",
+        "tierNum": 5,
+        "covenantIds": [
+          "iberiaShip",
+          "arcaneShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格的层数（每回合至多叠加16层）\n\n<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加32层）"
+      },
+      {
+        "id": "chess_char_5_05_a",
+        "gameId": "char_2025_shu",
+        "name": "黍",
+        "tierNum": 5,
+        "covenantIds": [
+          "yanShip",
+          "visiShip"
+        ],
+        "trait": "<获得时>【炎】层数+8，【远见】层数+4\n\n<获得时>【炎】层数+16，【远见】层数+8"
+      },
+      {
+        "id": "chess_char_5_06_a",
+        "gameId": "char_4058_pepe",
+        "name": "佩佩",
+        "tierNum": 5,
+        "covenantIds": [
+          "sargonShip",
+          "skillfulShip"
+        ],
+        "trait": "<战斗中>周围八格每有一名敌人或干员进入沉睡或眩晕时使自身及身后一格干员已激活的盟约层数+1（每回合至多叠加9层）\n\n<战斗中>周围八格每有一名敌人或干员进入沉睡或眩晕时使自身及身后一格干员已激活的盟约层数+2（每回合至多叠加18层）"
+      },
+      {
+        "id": "chess_char_5_07_a",
+        "gameId": "char_1046_sbell2",
+        "name": "圣聆初雪",
+        "tierNum": 5,
+        "covenantIds": [
+          "kjeragShip",
+          "arcaneShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人陷入冻结自身回复1点技力，并使已激活的【谢拉格】层数+1（每回合至多叠加24层）\n\n<战斗中>攻击范围内每有一名敌人冻结自身回复2点技力，并使已激活的【谢拉格】层数+2（每回合至多叠加48层）"
+      },
+      {
+        "id": "chess_char_5_08_a",
+        "gameId": "char_1045_svash2",
+        "name": "凛御银灰",
+        "tierNum": 5,
+        "covenantIds": [
+          "kjeragShip",
+          "skillfulShip",
+          "investShip"
+        ],
+        "trait": "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+75%\n\n<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+150%"
+      },
+      {
+        "id": "chess_char_5_09_a",
+        "gameId": "char_474_glady",
+        "name": "歌蕾蒂娅",
+        "tierNum": 5,
+        "covenantIds": [
+          "egirShip"
+        ],
+        "trait": "<进入休整期时>若同一行有3名干员，获得1个幽灵鲨、安哲拉、深巡或斯卡蒂\n\n<进入休整期时>获得1个幽灵鲨、安哲拉、深巡或斯卡蒂"
+      },
+      {
+        "id": "chess_char_5_10_a",
+        "gameId": "char_4145_ulpia",
+        "name": "乌尔比安",
+        "tierNum": 5,
+        "covenantIds": [
+          "egirShip"
+        ],
+        "trait": "<战斗中>部署时【阿戈尔】盟约每叠加20层，使自身及周围四格的干员攻击力+1%，持续30秒\n\n<战斗中>部署时【阿戈尔】盟约每叠加10层，使自身及周围四格的干员攻击力+1%，持续30秒"
+      },
+      {
+        "id": "chess_char_5_11_a",
+        "gameId": "char_4098_vvana",
+        "name": "薇薇安娜",
+        "tierNum": 5,
+        "covenantIds": [
+          "lethaniaShip",
+          "kazimierzShip",
+          "arcaneShip"
+        ],
+        "trait": "<战斗中>场上其他与自身拥有相同盟约的干员在本回合战斗期的叠层上限+7\n\n<战斗中>场上其他与自身拥有相同盟约的干员在本回合战斗期的叠层上限+14"
+      },
+      {
+        "id": "chess_char_5_12_a",
+        "gameId": "char_358_lisa",
+        "name": "铃兰",
+        "tierNum": 5,
+        "covenantIds": [
+          "siracusaShip",
+          "docShip"
+        ],
+        "trait": "<进入休整期时>触发身前一格的其他干员的“获得时”类效果\n\n<进入休整期时>触发身前两格的其他干员的“获得时”类效果"
+      },
+      {
+        "id": "chess_char_5_13_a",
+        "gameId": "char_4037_demetr",
+        "name": "贝洛内",
+        "tierNum": 5,
+        "covenantIds": [
+          "siracusaShip",
+          "raidShip"
+        ],
+        "trait": "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+1%\n\n<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+2%"
+      },
+      {
+        "id": "chess_char_5_14_a",
+        "gameId": "char_1019_siege2",
+        "name": "维娜·维多利亚",
+        "tierNum": 5,
+        "covenantIds": [
+          "victoriaShip",
+          "miraShip"
+        ],
+        "trait": "<休整期结束时>场上每有一名不同阶的【维多利亚】干员，使已激活的【维多利亚】【奇迹】层数+2\n\n<休整期结束时>场上每有一名不同阶的【维多利亚】干员，使已激活的【维多利亚】【奇迹】层数+4"
+      },
+      {
+        "id": "chess_char_5_15_a",
+        "gameId": "char_391_rosmon",
+        "name": "迷迭香",
+        "tierNum": 5,
+        "covenantIds": [
+          "preciShip",
+          "deputShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【精准】【助力】层数+10\n\n<休整期结束时>使已激活的【精准】【助力】层数+20"
+      },
+      {
+        "id": "chess_char_5_16_a",
+        "gameId": "char_4010_etlchi",
+        "name": "隐德来希",
+        "tierNum": 5,
+        "covenantIds": [
+          "skillfulShip",
+          "indomShip"
+        ],
+        "trait": "<休整期结束时>使自身已激活的盟约层数+12\n\n<休整期结束时>使自身已激活的盟约层数+24"
+      },
+      {
+        "id": "chess_char_5_17_a",
+        "gameId": "char_202_demkni",
+        "name": "塞雷娅",
+        "tierNum": 5,
+        "covenantIds": [
+          "steadShip",
+          "emptyShip"
+        ],
+        "trait": "身前一格干员若为“休整期结束时”特质，本干员的特质与其相同"
+      },
+      {
+        "id": "chess_char_5_18_a",
+        "gameId": "char_1047_halo2",
+        "name": "溯光星源",
+        "tierNum": 5,
+        "covenantIds": [
+          "arcaneShip",
+          "swiftShip"
+        ],
+        "trait": "<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数+2（每回合至多叠加18层）\n\n<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数+4（每回合至多叠加36层）"
+      },
+      {
+        "id": "chess_char_5_19_a",
+        "gameId": "char_322_lmlee",
+        "name": "老鲤",
+        "tierNum": 5,
+        "covenantIds": [
+          "investShip",
+          "yanShip"
+        ],
+        "trait": "<休整期结束时>使下个休整期额外获得1资金（此特质在整备区也生效）\n\n<休整期结束时>使下个休整期额外获得2资金（此特质在整备区也生效）"
+      },
+      {
+        "id": "chess_char_5_20_a",
+        "gameId": "char_4179_monstr",
+        "name": "Mon3tr",
+        "tierNum": 5,
+        "covenantIds": [
+          "emptyShip"
+        ],
+        "trait": "<战斗中>周围八格干员每场战斗的叠层上限+30%\n\n<战斗中>周围八格干员每场战斗的叠层上限+60%"
+      },
+      {
+        "id": "chess_char_5_21_a",
+        "gameId": "char_4228_closur",
+        "name": "可露希尔",
+        "tierNum": 5,
+        "covenantIds": [
+          "investShip"
+        ],
+        "trait": "<休整期结束时> 本回合每获得过一名干员，使已激活的【投资人】层数+2（每回合至多叠加16层）\n\n<休整期结束时> 本回合每获得过一名干员，使已激活的【投资人】层数+4（每回合至多叠加32层）"
+      },
+      {
+        "id": "chess_char_5_22_a",
+        "gameId": "char_618_acrbot",
+        "name": "“暴躁铁皮”",
+        "tierNum": 5,
+        "covenantIds": [
+          "emptyShip"
+        ],
+        "trait": "<战斗中>攻击力和生命上限+60%\n\n<战斗中>攻击力和生命上限+120%"
+      },
+      {
+        "id": "chess_char_5_23_a",
+        "gameId": "char_4055_bgsnow",
+        "name": "鸿雪",
+        "tierNum": 5,
+        "covenantIds": [
+          "sargonShip",
+          "preciShip"
+        ],
+        "trait": "<战斗中>每次开启技能时使已激活的【萨尔贡】【精准】层数+4（每回合至多叠加16层）\n\n<战斗中>每次开启技能时使已激活的【萨尔贡】【精准】层数+8（每回合至多叠加32层）"
+      },
+      {
+        "id": "chess_char_5_24_a",
+        "gameId": "char_420_flamtl",
+        "name": "焰尾",
+        "tierNum": 5,
+        "covenantIds": [
+          "kazimierzShip",
+          "swiftShip"
+        ],
+        "trait": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+2，【迅捷】层数+1\n\n<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+4，【迅捷】层数+2"
+      },
+      {
+        "id": "chess_char_5_25_a",
+        "gameId": "char_4244_tocka",
+        "name": "冻河",
+        "tierNum": 5,
+        "covenantIds": [
+          "ursusShip",
+          "swiftShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+1（每场战斗至多叠加16层），【迅捷】层数+1（每场战斗至多叠加8层）\n\n<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+2（每场战斗至多叠加32层），【迅捷】层数+2（每场战斗至多叠加16层）"
+      },
+      {
+        "id": "chess_char_5_26_a",
+        "gameId": "char_1037_amiya3",
+        "name": "阿米娅",
+        "tierNum": 5,
+        "covenantIds": [
+          "miraShip"
+        ],
+        "trait": "<战斗中>身前一格干员提升盟约层数时，每次提升的层数额外+1（不受叠层上限影响）\n\n<战斗中>身前一格干员提升盟约层数时，每次提升的层数额外+2（不受叠层上限影响）"
+      },
+      {
+        "id": "chess_char_6_01_a",
+        "gameId": "char_1039_thorn2",
+        "name": "引星棘刺",
+        "tierNum": 6,
+        "covenantIds": [
+          "iberiaShip",
+          "swiftShip"
+        ],
+        "trait": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+16\n\n<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+32"
+      },
+      {
+        "id": "chess_char_6_02_a",
+        "gameId": "char_1040_blaze2",
+        "name": "烛煌",
+        "tierNum": 6,
+        "covenantIds": [
+          "yanShip",
+          "victoriaShip",
+          "swiftShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人触发元素损伤爆发使已激活的【炎】【维多利亚】层数+1（每回合至多叠加12层）\n\n<战斗中>攻击范围内每有一名敌人触发元素损伤爆发使已激活的【炎】【维多利亚】层数+2（每回合至多叠加24层）"
+      },
+      {
+        "id": "chess_char_6_03_a",
+        "gameId": "char_1012_skadi2",
+        "name": "浊心斯卡蒂",
+        "tierNum": 6,
+        "covenantIds": [
+          "egirShip",
+          "docShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名我方干员部署使已激活的【阿戈尔】层数+2（每场战斗至多叠加20层）\n\n<战斗中>攻击范围内每有一名我方干员部署使已激活的【阿戈尔】层数+4（每场战斗至多叠加40层）"
+      },
+      {
+        "id": "chess_char_6_04_a",
+        "gameId": "char_4231_clemnt",
+        "name": "克莱门莎",
+        "tierNum": 6,
+        "covenantIds": [
+          "egirShip"
+        ],
+        "trait": "<战斗开始时>【阿戈尔】盟约每叠加20层，使场上所有敌人侵蚀损伤冷却恢复速度+1%\n\n<战斗开始时>【阿戈尔】盟约每叠加10层，使场上所有敌人侵蚀损伤冷却恢复速度+1%"
+      },
+      {
+        "id": "chess_char_6_05_a",
+        "gameId": "char_1014_nearl2",
+        "name": "耀骑士临光",
+        "tierNum": 6,
+        "covenantIds": [
+          "kazimierzShip",
+          "raidShip"
+        ],
+        "trait": "<战斗中>被击倒时召唤整备区最右侧的【卡西米尔】【突袭】干员上场，并使自身及被召唤干员已激活的盟约层数+6（每名干员每回合至多叠加12层）\n\n<战斗中>被击倒时召唤整备区最右侧的【卡西米尔】【突袭】干员上场，并使自身及被召唤干员已激活的盟约层数+12（每名干员每回合至多叠加24层）"
+      },
+      {
+        "id": "chess_char_6_06_a",
+        "gameId": "char_1038_whitw2",
+        "name": "荒芜拉普兰德",
+        "tierNum": 6,
+        "covenantIds": [
+          "siracusaShip",
+          "arcaneShip"
+        ],
+        "trait": "<战斗中>每击倒一名敌人使已激活的【叙拉古】层数+2（每场战斗至多叠加20层）\n（晋升为精锐状态时，使所有【叙拉古】干员获得此效果）\n\n<战斗中>所有【叙拉古】干员每击倒一名敌人使已激活的【叙拉古】层数+4（每场战斗至多叠加40层）"
+      },
+      {
+        "id": "chess_char_6_07_a",
+        "gameId": "char_1042_phatm2",
+        "name": "酒神",
+        "tierNum": 6,
+        "covenantIds": [
+          "victoriaShip"
+        ],
+        "trait": "<进入休整期时>获得一件随机装备（不高于当前调度中心等级）\n\n<进入休整期时>获得两件随机装备（不高于当前调度中心等级）"
+      },
+      {
+        "id": "chess_char_6_08_a",
+        "gameId": "char_4133_logos",
+        "name": "逻各斯",
+        "tierNum": 6,
+        "covenantIds": [
+          "arcaneShip",
+          "visiShip"
+        ],
+        "trait": "<获得时>【奥术】层数+10，【远见】层数+5\n<战斗中>【奥术】【远见】每叠加3层，本干员攻击速度+1\n\n<获得时>【奥术】层数+20，【远见】层数+10\n<战斗中>【奥术】【远见】每叠加3层，本干员攻击速度+2"
+      },
+      {
+        "id": "chess_char_6_09_a",
+        "gameId": "char_4204_mantra",
+        "name": "真言",
+        "tierNum": 6,
+        "covenantIds": [
+          "sargonShip"
+        ],
+        "trait": "<战斗中>【萨尔贡】每叠加5层，本干员攻击力+1%\n\n<战斗中>【萨尔贡】每叠加5层，本干员攻击力+2%"
+      },
+      {
+        "id": "chess_char_6_10_a",
+        "gameId": "char_4146_nymph",
+        "name": "妮芙",
+        "tierNum": 6,
+        "covenantIds": [
+          "swiftShip",
+          "visiShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人陷入恐惧使已激活的【迅捷】层数+4（每回合至多叠加20层）\n\n<战斗中>攻击范围内每有一名敌人陷入恐惧使已激活的【迅捷】层数+8（每回合至多叠加40层）"
+      },
+      {
+        "id": "chess_char_6_11_a",
+        "gameId": "char_4202_haruka",
+        "name": "遥",
+        "tierNum": 6,
+        "covenantIds": [
+          "docShip",
+          "miraShip"
+        ],
+        "trait": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【聚合】【奇迹】层数+1（每回合至多叠加12层）\n\n<战斗中>攻击范围内每有一名敌人被击倒使已激活的【聚合】【奇迹】层数+2（每回合至多叠加24层）"
+      },
+      {
+        "id": "chess_char_6_12_a",
+        "gameId": "char_4134_cetsyr",
+        "name": "魔王",
+        "tierNum": 6,
+        "covenantIds": [
+          "maniShip"
+        ],
+        "trait": "<休整期结束时>使已激活的核心盟约层数+10\n\n<休整期结束时>使已激活的核心盟约层数+20"
+      },
+      {
+        "id": "chess_char_6_13_a",
+        "gameId": "char_350_surtr",
+        "name": "史尔特尔",
+        "tierNum": 6,
+        "covenantIds": [
+          "raidShip",
+          "indomShip"
+        ],
+        "trait": "<战斗中>部署时使已激活的【突袭】【不屈】层数+4（每回合至多叠加16层）\n\n<战斗中>部署时使已激活的【突袭】【不屈】层数+8（每回合至多叠加32层）"
+      },
+      {
+        "id": "chess_char_6_14_a",
+        "gameId": "char_4116_blkkgt",
+        "name": "锏",
+        "tierNum": 6,
+        "covenantIds": [
+          "kazimierzShip",
+          "kjeragShip",
+          "lethaniaShip"
+        ],
+        "trait": "<获得时>自身所属盟约层数+8（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+8（每场战斗至多叠加24层）\n\n<获得时>自身所属盟约层数+16（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+16（每场战斗至多叠加48层）"
+      },
+      {
+        "id": "chess_char_6_15_a",
+        "gameId": "char_4230_mcnist",
+        "name": "机械师",
+        "tierNum": 6,
+        "covenantIds": [
+          "emptyShip",
+          "steadShip"
+        ],
+        "trait": "<进入休整期时>若同一行至少有三名干员，获得一名当前人数最多盟约的干员\n\n<进入休整期时>获得一名当前人数最多盟约的干员"
+      },
+      {
+        "id": "chess_char_6_16_a",
+        "gameId": "char_4247_oxi",
+        "name": "塔露拉",
+        "tierNum": 6,
+        "covenantIds": [
+          "ursusShip",
+          "arcaneShip",
+          "emptyShip"
+        ],
+        "trait": "<战斗中>【乌萨斯】盟约获得强化：击倒单位时叠加的临时层数提升至4层；在场6名不同【乌萨斯】干员时，提升至6层\n\n<战斗中>【乌萨斯】盟约获得强化：击倒单位时叠加的临时层数提升至6层；在场6名不同【乌萨斯】干员时，提升至8层"
+      },
+      {
+        "id": "chess_char_6_17_a",
+        "gameId": "char_2015_dusk",
+        "name": "夕",
+        "tierNum": 6,
+        "covenantIds": [
+          "yanShip",
+          "arcaneShip"
+        ],
+        "trait": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【奥术】层数+2（每回合至多叠加24层）\n\n<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【奥术】层数+4（每回合至多叠加48层）"
+      },
+      {
+        "id": "chess_char_6_18_a",
+        "gameId": "char_4193_lemuen",
+        "name": "蕾缪安",
+        "tierNum": 6,
+        "covenantIds": [
+          "preciShip",
+          "swiftShip"
+        ],
+        "trait": "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+1%\n\n<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+2%"
+      },
+      {
+        "id": "chess_char_6_19_a",
+        "gameId": "char_249_mlyss",
+        "name": "缪尔赛思",
+        "tierNum": 6,
+        "covenantIds": [
+          "emptyShip"
+        ],
+        "trait": "<获得时>获得一个“变形同构体”\n\n<获得时>获得两个“变形同构体”"
+      },
+      {
+        "id": "chess_char_6_20_a",
+        "gameId": "char_485_pallas",
+        "name": "帕拉斯",
+        "tierNum": 6,
+        "covenantIds": [
+          "skillfulShip",
+          "deputShip"
+        ],
+        "trait": "<休整期结束时>使自身以及身前一格干员已激活的盟约层数+9\n\n<休整期结束时>使自身以及身前一格干员已激活的盟约层数+18"
+      }
+    ],
+    "strategies": [
+      {
+        "id": "band_amiya",
+        "name": "众志合一",
+        "initialHp": 25,
+        "mode": "passive",
+        "effect": "初始生命值 25被动效果：场上存在3、4或5种以上激活盟约时，所有干员攻击力、生命上限分别+20%/30%/40% ※数值加成均为直接乘算。",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_sarkazb",
+        "name": "坚不可摧",
+        "initialHp": 40,
+        "mode": "passive",
+        "effect": "初始生命值 40被动效果：初始目标生命值为40点",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_emperor",
+        "name": "加急调派",
+        "initialHp": 26,
+        "mode": "passive",
+        "effect": "初始生命值 26被动效果：我方干员每次部署后都会使自身在本场战斗内的再部署时间-50%",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_qalaisa",
+        "name": "食腐之蝶",
+        "initialHp": 26,
+        "mode": "passive",
+        "effect": "初始生命值 26被动效果：我方干员被击倒时，场上剩余我方单位攻击力+20%（最大+200%，持续至被击倒或战斗结束）",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_ioleta",
+        "name": "统御号令",
+        "initialHp": 29,
+        "mode": "passive",
+        "effect": "初始生命值 29被动效果：战斗开始时，场上每有1名精锐干员，精锐干员的攻击力、生命上限+10%",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_survive",
+        "name": "意志鼓舞",
+        "initialHp": 27,
+        "mode": "active",
+        "effect": "初始生命值 27拖拽使用（消耗0）：选择一名我方干员，下次战斗开始时立即击倒并复活，并获得额外2次复活次数",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_price",
+        "name": "内部货源",
+        "initialHp": 28,
+        "mode": "active",
+        "effect": "初始生命值 28点击使用（消耗0）：下一件购买的装备价格-1（最多减至0） ※可叠加",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_transfer",
+        "name": "纸片替身",
+        "initialHp": 25,
+        "mode": "active",
+        "effect": "初始生命值 25拖拽使用（消耗0）：选择一名调度中心内的干员，使其变为相同等阶的随机干员（每回合限2次）",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_dance",
+        "name": "溃心领域",
+        "initialHp": 28,
+        "mode": "active",
+        "effect": "初始生命值 28拖拽使用（消耗0）：选择一个可用地块，本场战斗中每个敌人首次踏上该地块时获得恐惧此处游戏内原文是战斗开始后首次经过该地块的敌人获得恐惧，因描述与游戏实际表现不符合，我们对其进行了修正。，持续3秒（每回合限1次）第4、8、12回合时升级，增加使用次数 ※可用地块指自己场地上可通行的地面地块；每个“溃心领域”地块单独对每个敌人进行“首次”判定。※【策略升级】每次升级+1回合内使用次数",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_copy",
+        "name": "幻画为真",
+        "initialHp": 28,
+        "mode": "active",
+        "effect": "初始生命值 28拖拽使用（消耗0）：选择一名我方干员，获得他的复制体，包括精锐状态和携带的装备（每场模拟限1次） ※实际效果为根据该干员的状态和装备，获得一个相同精锐状态的干员和若干相同精锐状态的装备，部分特质效果可能无法正常生效（存疑）",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_jenga",
+        "name": "条文修正",
+        "initialHp": 26,
+        "mode": "active",
+        "effect": "初始生命值 26第4回合解锁拖拽使用（消耗0）：选择一名我方干员，使该干员已激活的所有盟约层数+9（冷却3回合） ※【策略升级】未解锁-已解锁",
+        "cost": 0,
+        "cooldown": 3
+      },
+      {
+        "id": "band_evolve",
+        "name": "全场聚焦",
+        "initialHp": 26,
+        "mode": "active",
+        "effect": "初始生命值 26拖拽使用（消耗1）：选择一名我方干员，下次战斗开始时变为精锐干员，持续至战斗结束 ※可影响干员叠层特质，可受【绝技】盟约的加成，但不会改变【绝技】盟约的激活状态（存疑）。",
+        "cost": 1,
+        "cooldown": null
+      },
+      {
+        "id": "band_jesica",
+        "name": "集结指示",
+        "initialHp": 22,
+        "mode": "passive",
+        "effect": "初始生命值 22被动效果：在第4、7、10、13回合进入休整期时获得1个<寻呼模块><寻呼模块>：装备时销毁，在调度中心出现至多3名拥有该干员第一盟约的其他干员，免费获取其中1名（等阶不高于当前调度中心）",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_takecare",
+        "name": "重点监护",
+        "initialHp": 24,
+        "mode": "passive",
+        "effect": "初始生命值 24被动效果：战斗开始时，使场上每个不同等阶的1个随机我方干员所属的已激活盟约层数+1调度中心等级达到3级、5级时升级使盟约层数额外+1",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_shield",
+        "name": "药枚实验",
+        "initialHp": 24,
+        "mode": "active",
+        "effect": "初始生命值 24拖拽使用（消耗0）：选择一名我方干员，在下次战斗开始时获得效果：每次攻击时有20%的概率获得1层护盾（最多1层）第7回合时效果升级 ※多个干员持有此技能效果时，仅有位于场地最右侧的干员可获取护盾※【策略升级】概率提升至35%",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_smith",
+        "name": "全力熔铸",
+        "initialHp": 26,
+        "mode": "passive",
+        "effect": "初始生命值 26被动效果：在第3、6、9、12、14回合进入休整期时获得1件当前调度中心等级的随机装备",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_weakness",
+        "name": "以己之长",
+        "initialHp": 26,
+        "mode": "passive",
+        "effect": "初始生命值 26被动效果：所有干员造成的物理和法术伤害变为弱点伤害（根据敌人的防御力和法术抗性变更伤害类型），精锐干员额外获得攻击力+16%，攻击速度+16 通关任意模拟1次解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_lmlee",
+        "name": "得闲饮茶",
+        "initialHp": 27,
+        "mode": "passive",
+        "effect": "初始生命值 27被动效果：第1、2回合的资金暂存至第3回合发放；第3回合进入休整期时，获得2、4阶随机干员各1名 通关任意模拟2次解锁 ※资金相关的实际效果为“第1、2回合获得的基础资金改为0，第3回合获得的基础资金改为15”，资金发放量与难度无关。",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_fang",
+        "name": "协力共进",
+        "initialHp": 24,
+        "mode": "passive",
+        "effect": "初始生命值 24被动效果：第8、10、12、14回合进入休整期时获得1个<信标><信标>：装备时销毁携带干员，在调度中心出现2名同等阶干员，免费获得其中1名；被销毁干员在下回合传递给对应盟约人数最多的队友 通关任意模拟3次解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_amedic",
+        "name": "外勤医疗",
+        "initialHp": 28,
+        "mode": "passive",
+        "effect": "初始生命值 28被动效果：所有玩家场上出现一名<预备干员-医疗>；战斗开始时，若场上至少有2名精锐干员，则替换为<Touch> 通关任意模拟3次解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_mech",
+        "name": "暴躁铁皮",
+        "initialHp": 29,
+        "mode": "passive",
+        "effect": "初始生命值 29被动效果：第1回合获得1名可以装备4件装备的特殊干员<“暴躁铁皮”> 通关任意模拟5次解锁 ※有关该干员的详细信息，参见“暴躁铁皮”",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_treasure",
+        "name": "宝藏探机",
+        "initialHp": 22,
+        "mode": "active",
+        "effect": "初始生命值 22拖拽使用（消耗1）：选择一个可用地块，部署1个<“模拟宝藏”>（冷却3回合）<“模拟宝藏”>：被敌人触碰就会永久消失，战斗结束时若仍存在则获得额外1资金 通关任意模拟5次解锁 ※模拟宝藏的本质为“每场战斗添加一个悬赏单位，保护到战斗结束时获得1资金”；某一模拟宝藏退场后，该模拟宝藏不会再出现在战斗中※不论如何，模拟宝藏不会出现联防阶段中。",
+        "cost": 1,
+        "cooldown": 3
+      },
+      {
+        "id": "band_upgrade",
+        "name": "至纯凝结",
+        "initialHp": 28,
+        "mode": "active",
+        "effect": "初始生命值 28拖拽使用（消耗0）：选择一名我方干员，立即使该干员晋升为精锐干员（每场模拟限1次） 通关任意模拟8次解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_breakaway",
+        "name": "消解空间",
+        "initialHp": 27,
+        "mode": "active",
+        "effect": "初始生命值 27拖拽使用（消耗0）：选择一名我方干员，下场战斗开始后受到伤害时此处游戏内原文是首次受到伤害时，因描述与游戏实际表现不符合，我们对其进行了修正。使其击倒，并召唤整备区最右侧干员 通关任意模拟8次解锁 ※被击倒时，优先触发卫戍复活机制（复活甲、【不屈】盟约等效果）。",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_damaztic",
+        "name": "变形同构",
+        "initialHp": 22,
+        "mode": "passive",
+        "effect": "初始生命值 22被动效果：每5回合获得1件特殊装备<变形同构体><变形同构体>：与特定装备一同装备时装备者将视为特定盟约成员 通关任意模拟10次解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_fund",
+        "name": "私募基金",
+        "initialHp": 23,
+        "mode": "active",
+        "effect": "初始生命值 23点击使用（消耗0）：随机获得1-6资金（冷却回合数等同于获得资金） 通关【标准模拟】解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_gain",
+        "name": "御守之力",
+        "initialHp": 20,
+        "mode": "active",
+        "effect": "初始生命值 20拖拽使用（消耗0）：选择一名我方干员，触发该干员的<获得时>类特质 通关【绝境模拟】解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_prepfin",
+        "name": "强制休整",
+        "initialHp": 21,
+        "mode": "active",
+        "effect": "初始生命值 21拖拽使用（消耗0）：选择一名我方干员，使该干员的<休整期结束时>类特质本回合可以额外触发一次 通关【绝境模拟】解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_mess",
+        "name": "不稳定要素",
+        "initialHp": 24,
+        "mode": "active",
+        "effect": "初始生命值 24第4回合解锁拖拽使用（消耗0）：选择一名我方干员，立即使其变为更高一阶的随机干员（最高不超过6阶） 通关【险境模拟】解锁 ※【策略升级】未解锁-已解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_protect",
+        "name": "献身护卫",
+        "initialHp": 27,
+        "mode": "active",
+        "effect": "初始生命值 27第4回合解锁点击使用（消耗0）：自身目标生命值降至与场上最低的玩家相同并获得等同损失生命值的资金（至多10资金），在<休整期结束时>为该玩家回复等额目标生命值 通关任意联合模拟5次解锁 ※个人模拟中不可使用。※【策略升级】未解锁-已解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_random",
+        "name": "好多委托！",
+        "initialHp": 21,
+        "mode": "passive",
+        "effect": "初始生命值 21被动效果：每次进入休整期时，从2个随机指令中选择1个并替换当前指令 通关任意联合模拟10次解锁 ※仅替换指令，不替换策略，只要策略仍为“追随者们”，每次进入休整期时都始终会重新选择指令。※不会随机到未解锁版本的无效指令（即使目前不满足解锁条件）；选择溃心领域指令时，自动根据当前回合数更换为相应等级的溃心领域指令。",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_cannot",
+        "name": "利滚利",
+        "initialHp": 27,
+        "mode": "passive",
+        "effect": "初始生命值 27被动效果：每回合剩余的资金可以继承，剩余至少5资金时，每回合额外获得1资金 消耗资金累计达到100时解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_ducklord",
+        "name": "“神秘顾客”",
+        "initialHp": 29,
+        "mode": "passive",
+        "effect": "初始生命值 29被动效果：从第5回合起，你和队友遭遇的部分敌人可能会替换为<鸭爵>、<高普尼克>、<流泪小子>、<圆仔>，击倒这些敌人可以获得1资金奖励（包括联防阶段） 消耗资金累计达到200时解锁 ※触发时，固定替换本轮次最后应当出现的1~2组的敌人轮次敌人按组分类，每组可能包含多个敌人。触发该效果时有机会替换复数个敌人。为<鸭爵>、<高普尼克>、<流泪小子>、<圆仔>中的一种。这些敌人为悬赏敌人。",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_rich",
+        "name": "最佳品味",
+        "initialHp": 24,
+        "mode": "active",
+        "effect": "初始生命值 24消耗资金达到60时解锁点击使用（消耗0）：随机获取当前调度中心内的1名干员消耗资金达到120时升级为获取2名 消耗资金累计达到1000时解锁 ※【策略升级】未解锁-1级-2级；同一回合中已使用1级指令后升级时可继续使用2级指令",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_substitute",
+        "name": "替身娃娃",
+        "initialHp": 25,
+        "mode": "passive",
+        "effect": "初始生命值 25被动效果：每回合首次出售初始干员时，改为与调度中心中随机1名干员交换 累计出售任意干员达到50个解锁 ※效果触发前，场上所有干员的基础售出价格变为0，但拥有特殊售出价格的干员不受此影响（疑似BUG）",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_sell",
+        "name": "东之极道",
+        "initialHp": 22,
+        "mode": "active",
+        "effect": "初始生命值 22拖拽使用（消耗0）：选择一名我方干员，将其出售并为所有已激活盟约叠加等同于该干员等阶的层数 累计出售任意干员达到100个解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_support",
+        "name": "人才锁定",
+        "initialHp": 24,
+        "mode": "active",
+        "effect": "初始生命值 24点击使用（消耗1）：刷新调度中心，必定包含1名比当前调度中心等级更高一阶（最高不超过6阶）的干员（每回合限3次） 累计刷新调度中心100次解锁",
+        "cost": 1,
+        "cooldown": null
+      },
+      {
+        "id": "band_high",
+        "name": "专享情报",
+        "initialHp": 30,
+        "mode": "active",
+        "effect": "初始生命值 30点击使用（消耗3）：进行一次特殊刷新：此次刷新出现的干员优先为已部署在场上的干员（每场模拟限1次） 累计刷新调度中心200次解锁 ※可因此刷新出“暴躁铁皮”、盟约·辅助干员。",
+        "cost": 3,
+        "cooldown": null
+      },
+      {
+        "id": "band_equipment",
+        "name": "精巧设计",
+        "initialHp": 29,
+        "mode": "mixed",
+        "effect": "初始生命值 29被动效果：每回合首次装备合并进阶时，在调度中心出现3件装备（可能出现更高一阶的装备）免费获取其中1件点击使用（消耗0）：使调度中心出现1件新的装备并替换（每回合限2次） 累计获得任意装备50个解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_pudd",
+        "name": "电气化！",
+        "initialHp": 23,
+        "mode": "active",
+        "effect": "初始生命值 23拖拽使用（消耗1）：选择调度中心的一件装备使其立刻销毁，并在下次战斗开始时使场上所有还有空栏位的干员暂时获得该装备直到战斗结束（无法对<装备时销毁>的装备使用） 累计获得任意装备100个解锁 ※效果为令干员获得对应装备的影子装备影子装备是一种不存在于装备数据库中、不占用干员装备位置的特殊装备。通常由盟约效果/策略技能创建、提供。影子装备的效果可能是某件装备的复制品，或者多件装备效果的集合，一般情况下对于干员而言，与装备了有相应效果的装备无异。每个干员可以拥有的影子装备不限数量，但每个单位只能拥有一件相同来源的影子装备。影子装备仅在战斗中生效，在进入休整期后将不复存在。，部分装备效果可能无法被复制、生效。",
+        "cost": 1,
+        "cooldown": null
+      },
+      {
+        "id": "band_closeout",
+        "name": "打包速递",
+        "initialHp": 23,
+        "mode": "active",
+        "effect": "初始生命值 23点击使用（消耗9）：获得当前调度中心中的所有干员，每回合休整期结束时指令消耗资金-1，使用后指令重置并可再次使用 累计升级调度中心30次解锁",
+        "cost": 9,
+        "cooldown": null
+      },
+      {
+        "id": "band_pith",
+        "name": "优等生",
+        "initialHp": 24,
+        "mode": "passive",
+        "effect": "初始生命值 24被动效果：第1回合获得1名可以造成神经、灼燃、凋亡损伤的特殊干员，其属于【调和】盟约【调和】：激活时使场上核心盟约的激活人数+1，【调和】干员享受已激活的核心盟约的效果 通关时的结算阵容中，包含任意【调和】干员解锁 ※有关该干员的详细信息，参见盟约·辅助干员",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_limit",
+        "name": "正直教官",
+        "initialHp": 25,
+        "mode": "active",
+        "effect": "初始生命值 25拖拽使用（消耗0）：选择一名我方干员，使其在下场战斗中卫戍能力的叠层上限提升，数量等同于当前回合数 通关时的结算阵容中，包含任意3名【助力】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_bonus",
+        "name": "二重奏",
+        "initialHp": 18,
+        "mode": "passive",
+        "effect": "初始生命值 18被动效果：每回合首次晋升精锐干员时，获得1次额外的晋升奖励 通关时的结算阵容中，包含任意2名【奇迹】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_yan2",
+        "name": "黑白相易",
+        "initialHp": 23,
+        "mode": "transform",
+        "effect": "初始生命值 23拖拽使用（消耗1）：选择一名我方干员移除，获得1名不高于该干员等阶的【炎】干员<在场6名不同【炎】干员> 效果替换为战斗开始时收集【炎】干员部分属性召唤“炎佑”<在场9名不同【炎】干员> 效果改为召唤两只“炎佑” 累计获得50名【炎】干员解锁",
+        "cost": 1,
+        "cooldown": null
+      },
+      {
+        "id": "band_yan",
+        "name": "广交豪杰",
+        "initialHp": 26,
+        "mode": "active",
+        "effect": "初始生命值 26点击使用（消耗1）：刷新调度中心，优先刷新出1名【炎】干员（每回合限2次） 通关时的结算阵容中，包含6名【炎】干员解锁",
+        "cost": 1,
+        "cooldown": null
+      },
+      {
+        "id": "band_sargon",
+        "name": "沙洲梦魇",
+        "initialHp": 24,
+        "mode": "transform",
+        "effect": "初始生命值 24被动效果：获得3名【萨尔贡】干员后使当前调度中心升级消耗资金-3，调度中心每个等级至多生效1次<在场6名不同【萨尔贡】干员> 效果替换为【萨尔贡】干员开启技能会使所有【萨尔贡】干员攻击力增加 累计获得50名【萨尔贡】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_pepe",
+        "name": "博学多通",
+        "initialHp": 23,
+        "mode": "passive",
+        "effect": "初始生命值 23被动效果：升级调度中心至2、4和6级后，获得1次特殊刷新：此次刷新出现的干员优先为【萨尔贡】干员 通关时的结算阵容中，包含6名【萨尔贡】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_victoria",
+        "name": "自发制造",
+        "initialHp": 25,
+        "mode": "transform",
+        "effect": "初始生命值 25被动效果：每购买3名【维多利亚】干员，获得1件随机装备（等阶不高于当前调度中心）<在场6名不同【维多利亚】干员> 效果替换为【维多利亚】干员技能开启后，周围八格干员同时享受该干员携带的装备效果，持续一定时间 多场模拟中【维多利亚】盟约累计200层解锁 ※“享受装备效果”的机制为向周围“未持有自己影子装备”的干员提供一件拥有“自身携带的所有非影子装备的装备效果”的影子装备影子装备是一种不存在于装备数据库中、不占用干员装备位置的特殊装备。通常由盟约效果/策略技能创建、提供。影子装备的效果可能是某件装备的复制品，或者多件装备效果的集合，一般情况下对于干员而言，与装备了有相应效果的装备无异。每个干员可以拥有的影子装备不限数量，但每个单位只能拥有一件相同来源的影子装备。影子装备仅在战斗中生效，在进入休整期后将不复存在。，部分装备效果可能无法被复制、生效。",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_harold",
+        "name": "人才盲盒",
+        "initialHp": 23,
+        "mode": "passive",
+        "effect": "初始生命值 23被动效果：从第4回合开始每2回合获得1名【维多利亚】干员（等阶不高于当前调度中心） 通关时的结算阵容中，包含6名【维多利亚】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_egir",
+        "name": "猎人战法",
+        "initialHp": 23,
+        "mode": "transform",
+        "effect": "初始生命值 23调度中心等级达到4级解锁点击使用（消耗1）：获得1名【阿戈尔】干员（等阶不高于当前调度中心）<在场6名不同【阿戈尔】干员> 效果替换为前3名【阿戈尔】干员首次被击倒时召唤整备区最右侧一名可部署至当前位置的【阿戈尔】干员 多场模拟中【阿戈尔】盟约累计200层解锁 ※【策略升级】未解锁-已解锁",
+        "cost": 1,
+        "cooldown": null
+      },
+      {
+        "id": "band_clementia",
+        "name": "崇高牺牲",
+        "initialHp": 26,
+        "mode": "passive",
+        "effect": "初始生命值 26被动效果：【阿戈尔】干员被击倒时，使已激活的【阿戈尔】盟约叠加等同于该干员等阶的层数 通关时的结算阵容中，包含5名【阿戈尔】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_kazimier",
+        "name": "骑士团长",
+        "initialHp": 25,
+        "mode": "transform",
+        "effect": "初始生命值 25点击使用（消耗6）：获得1名【卡西米尔】干员（等阶不高于当前调度中心），每回合休整期结束时指令消耗资金-2，使用后指令重置并可再次使用<在场6名不同【卡西米尔】干员> 效果替换为【卡西米尔】干员阻挡时每2秒对周围敌人造成真实伤害并晕眩，未阻挡时攻击附带真实伤害 累计获得50名【卡西米尔】干员解锁",
+        "cost": 6,
+        "cooldown": null
+      },
+      {
+        "id": "band_mlynar",
+        "name": "业务指标",
+        "initialHp": 28,
+        "mode": "passive",
+        "effect": "初始生命值 28被动效果：每购买1名【卡西米尔】干员，下回合开始时资金+1，每回合至多3资金 通关时的结算阵容中，包含6名【卡西米尔】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_kjerag2",
+        "name": "不融信念",
+        "initialHp": 23,
+        "mode": "transform",
+        "effect": "初始生命值 23被动效果：在第4、7、10、13回合进入休整期时获得1名【谢拉格】干员<耶拉><谢拉格不融冰>：造成伤害时有12%概率对目标施加1.5秒的寒冷术语: 寒冷攻击速度下降30，如果在持续时间内再次受到寒冷效果则会变为冻结※直接加算※游戏中存在两类寒冷（互相之间不干预）：敌方寒冷与友方寒冷。两者主要区别为叠加成冻结的方式不同：※对已具有敌方寒冷或敌方冻结的敌人施加的敌方寒冷会变为敌方冻结※友方寒冷始终需要两两一对产生友方冻结，持续时间取双方之中最高※具有冻结免疫的单位身上的任何寒冷都不会尝试变为冻结※站内没有明确注明的情况下干员与我方召唤物施加的均为友方寒冷，敌人施加的均为敌方寒冷<在场6名不同【谢拉格】干员> 效果替换为战斗开始时召唤可自主行动的“不眠雪山”，其攻击力和生命值随谢拉格层数提升而提升 累计获得50名【谢拉格】干员解锁 ※详细机制参见“不眠雪山”；在场时，其攻击力+(1*层数)%，生命值+(2*层数)%",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_kjerag",
+        "name": "雪域礼赠",
+        "initialHp": 23,
+        "mode": "passive",
+        "effect": "初始生命值 23被动效果：每回合首次购买的【谢拉格】干员消耗资金为1 通关时的结算阵容中，包含6名【谢拉格】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_siracusa",
+        "name": "量体裁衣",
+        "initialHp": 26,
+        "mode": "transform",
+        "effect": "初始生命值 26被动效果：每回合首次主动刷新后获得1资金<在场6名不同【叙拉古】干员> 效果替换为【叙拉古】干员每次攻击时有一定概率为敌人随机附加一个异常状态，持续一定时间（受层数影响）；敌人存在2种或以上异常状态时，每秒对自身及周围的敌人造成真实伤害 累计获得50名【叙拉古】干员解锁 ※随机异常的实现方式为，每次干员普通攻击/阻挡攻击成功造成伤害后（0.2秒内置冷却），有65%概率对伤害目标随机施加以下效果之一：X秒的晕眩异常效果：晕眩状态机尝试切换至STUN（无法攻击、释放技能、阻挡敌人类单位；敌人类单位无法移动）、X秒的寒冷异常效果：寒冷攻击速度降低；在特定条件下转变为冻结※此异常效果相关机制主要由Buff实现，并非异常本身的效果、X秒的恐惧异常效果：恐惧无法阻挡/被阻挡，激活单位的恐惧控制器，详细机制请见诱发移动#恐惧、X秒的源向诱导一种特殊的诱导Buff，其会将单位诱导至施加者所在地块中心。若施加者所在中心对于该敌人而言不可通行，则改为诱导至施加者所在地块周围4格中其可通行的一处地块作为诱导目的地。存在多个符合条件的地块时优先选择路径距离最短的地块。多个源向诱导间独立处理，但新施加的诱导目的地会覆盖原有诱导的目的地；在单位进入消失状态时，源向诱导将强制结束。※此Buff可状态抵抗。、X秒的可抵抗缚地一种可状态抵抗的缚地Buff。作为缚地Buff，在地面单位不持有浮空的情况下，无法被施加此Buff。※因上述原因，【叙拉古】盟约6人效果对地面敌人通常仅有所述概率5/6的概率“产生随机异常”。、1层麻痹术语: 麻痹每层麻痹可以使敌人在普通攻击时打断本次攻击，上限3层；麻痹未被消耗时持续时间无限，拥有抵抗的单位每5秒流失1层※存在该状态的敌人在普通攻击动作期间，即将攻击的瞬间或开始动作2秒时被打断，进入0.5秒的麻痹震颤状态（敌人模型将出现震颤效果）※敌人模型顶部将出现闪电符号，其中符号内部的填充量反映剩余层数※流失层数仅在持有术语抵抗或麻痹抵抗异常效果：麻痹敌人类单位在进行普通攻击动作期间，即将攻击的瞬间或动作开始一定时间（默认2秒）后获得0.5s麻痹震颤异常效果：麻痹震颤状态机尝试切换至PALSY（无法攻击、释放技能）※通常由异常效果麻痹机制添加的BUFF携带以打断本次普通攻击※此异常效果相关机制主要由Buff实现，并非异常本身的效果麻痹抵抗：使自身包含麻痹的Buff的时间流逝速度加快（同类异常抵抗可加算叠加，叠加后对时间流逝速度的影响可查阅Buff的持续时间衰减率，单个Buff存在多个异常效果的情况下依异常抵抗倍率最高的异常效果处理时间流逝速度）时生效（意味着在仅改变一减状态抵抗率的情况下并不会流失麻痹层数）※文本所述的“5秒流失1层”为“默认数值0.5的术语抵抗提供了2倍的衰减率”的常规情况，流失机制实际为每(10/综合抵抗衰减率)秒流失1层麻痹，因此麻痹流失速度可以不是5秒流失1层（持续时间无限）；持续时间X=(1.5+0.003×层数)秒※6人效果生效后，将每秒检测每个敌方单位是否持有晕眩异常效果：晕眩状态机尝试切换至STUN（无法攻击、释放技能、阻挡敌人类单位；敌人类单位无法移动）、寒冷异常效果：寒冷攻击速度降低；在特定条件下转变为冻结※此异常效果相关机制主要由Buff实现，并非异常本身的效果、恐惧异常效果：恐惧无法阻挡/被阻挡，激活单位的恐惧控制器，详细机制请见诱发移动#恐惧、诱导异常效果：诱导无法阻挡/被阻挡，尝试让单位沿一条最短路径前往指定地块待机详细机制请见进行诱发移动#诱导、麻痹异常效果：麻痹敌人类单位在进行普通攻击动作期间，即将攻击的瞬间或动作开始一定时间（默认2秒）后获得0.5s麻痹震颤异常效果：麻痹震颤状态机尝试切换至PALSY（无法攻击、释放技能）※通常由异常效果麻痹机制添加的BUFF携带以打断本次普通攻击※此异常效果相关机制主要由Buff实现，并非异常本身的效果、缚地异常效果：缚地无法移动，激活缚地控制器，尝试让其他机制将单位视为地面单位施加的Buff包含缚地异常将被视为缚地Buff：若单位数据上为地面单位且不持有浮空异常则Buff取消，而若其重量大于3则Buff时间将减半详细机制请见行动方式#浮空与缚地中的任意两种（持有冻结异常效果：冻结状态机尝试切换至FROZEN（该状态机下持有缴械异常效果，且无法移动）※术语冻结术语: 冻结无法移动、攻击及使用技能（通过寒冷触发）；敌方被冻结时，法术抗性-15※游戏中存在两类冻结：敌方冻结与友方冻结（颜色偏绿）※仅友方冻结会令目标法术抗性-15（直接加算），与被冻结的是否是敌方单位无关※站内没有明确注明的情况下干员与我方召唤物直接施加的均为友方冻结，敌人施加的均为敌方冻结的法抗增减为Buff效果，非异常效果冻结本身的效果的单位也会被视为持有寒冷异常效果：寒冷攻击速度降低；在特定条件下转变为冻结※此异常效果相关机制主要由Buff实现，并非异常本身的效果），若符合条件，对半径1.1（中点判定）内的所有可选敌方单位造成(1400+12×层数)点的无来源真实溅射伤害。",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_bond",
+        "name": "团伙行动",
+        "initialHp": 24,
+        "mode": "passive",
+        "effect": "初始生命值 24被动效果：每回合内主动刷新4次调度中心后，获得1名【叙拉古】干员（等阶不高于当前调度中心），每回合至多触发1次 通关时的结算阵容中，包含6名【叙拉古】干员解锁",
+        "cost": 0,
+        "cooldown": null
+      },
+      {
+        "id": "band_lethania",
+        "name": "流动乐章",
+        "initialHp": 24,
+        "mode": "active",
+        "effect": "初始生命值 24点击使用（消耗1）：获得1名【莱塔尼亚】干员（等阶不高于当前调度中心），每次使用后指令消耗资金永久+1 通关时的结算阵容中，包含6名【莱塔尼亚】干员解锁",
+        "cost": 1,
+        "cooldown": null
+      },
+      {
+        "id": "band_ursus",
+        "name": "无惧风雪",
+        "initialHp": 26,
+        "mode": "active",
+        "effect": "初始生命值 26点击使用（消耗5）：获得1名【乌萨斯】干员（等阶不高于当前调度中心），每次购买【乌萨斯】干员时指令消耗资金-1，使用后指令重置并可再次使用 通关时的结算阵容中，包含6名【乌萨斯】干员解锁",
+        "cost": 5,
+        "cooldown": null
+      },
+      {
+        "id": "band_iberia",
+        "name": "出航时刻",
+        "initialHp": 23,
+        "mode": "active",
+        "effect": "初始生命值 23拖拽使用（消耗1）：选择一名调度中心内的干员，使其替换为不高于该干员等阶的【伊比利亚】干员（每回合限2次） 通关时的结算阵容中，包含6名【伊比利亚】干员解锁",
+        "cost": 1,
+        "cooldown": null
+      }
+    ],
+    "covenants": [
+      {
+        "id": "yanShip",
+        "name": "炎",
+        "memberIds": [
+          "chess_char_1_14_a",
+          "prts-op-efade40f6b8cdee7",
+          "chess_char_3_06_a",
+          "prts-op-f443bad68ee9f236",
+          "chess_char_4_07_a",
+          "chess_char_4_23_a",
+          "chess_char_5_05_a",
+          "chess_char_5_19_a",
+          "chess_char_6_02_a",
+          "chess_char_6_17_a"
+        ]
+      },
+      {
+        "id": "sargonShip",
+        "name": "萨尔贡",
+        "memberIds": [
+          "chess_char_1_02_a",
+          "chess_char_2_03_a",
+          "chess_char_2_04_a",
+          "chess_char_3_02_a",
+          "chess_char_3_25_a",
+          "chess_char_4_08_a",
+          "chess_char_4_24_a",
+          "chess_char_5_06_a",
+          "chess_char_5_23_a",
+          "chess_char_6_09_a"
+        ]
+      },
+      {
+        "id": "victoriaShip",
+        "name": "维多利亚",
+        "memberIds": [
+          "chess_char_1_05_a",
+          "chess_char_2_09_a",
+          "chess_char_2_10_a",
+          "chess_char_3_15_a",
+          "chess_char_3_22_a",
+          "chess_char_4_14_a",
+          "chess_char_4_15_a",
+          "chess_char_5_14_a",
+          "chess_char_6_02_a",
+          "chess_char_6_07_a"
+        ]
+      },
+      {
+        "id": "kjeragShip",
+        "name": "谢拉格",
+        "memberIds": [
+          "chess_char_1_06_a",
+          "chess_char_2_05_a",
+          "chess_char_2_10_a",
+          "chess_char_3_07_a",
+          "chess_char_3_08_a",
+          "chess_char_3_09_a",
+          "chess_char_4_09_a",
+          "chess_char_5_07_a",
+          "chess_char_5_08_a",
+          "chess_char_6_14_a"
+        ]
+      },
+      {
+        "id": "egirShip",
+        "name": "阿戈尔",
+        "memberIds": [
+          "chess_char_1_03_a",
+          "chess_char_2_24_a",
+          "chess_char_3_10_a",
+          "chess_char_3_11_a",
+          "chess_char_4_10_a",
+          "chess_char_4_11_a",
+          "chess_char_5_09_a",
+          "chess_char_5_10_a",
+          "chess_char_6_03_a",
+          "chess_char_6_04_a"
+        ]
+      },
+      {
+        "id": "siracusaShip",
+        "name": "叙拉古",
+        "memberIds": [
+          "chess_char_1_18_a",
+          "chess_char_2_07_a",
+          "chess_char_2_08_a",
+          "chess_char_3_13_a",
+          "chess_char_3_14_a",
+          "chess_char_4_16_a",
+          "chess_char_4_25_a",
+          "chess_char_5_12_a",
+          "chess_char_5_13_a",
+          "chess_char_6_06_a"
+        ]
+      },
+      {
+        "id": "kazimierzShip",
+        "name": "卡西米尔",
+        "memberIds": [
+          "chess_char_1_04_a",
+          "chess_char_2_06_a",
+          "chess_char_3_12_a",
+          "chess_char_3_21_a",
+          "chess_char_4_12_a",
+          "chess_char_4_13_a",
+          "chess_char_5_11_a",
+          "chess_char_5_24_a",
+          "chess_char_6_05_a",
+          "chess_char_6_14_a"
+        ]
+      },
+      {
+        "id": "ursusShip",
+        "name": "乌萨斯",
+        "memberIds": [
+          "chess_char_1_01_a",
+          "chess_char_1_16_a",
+          "chess_char_2_21_a",
+          "chess_char_3_03_a",
+          "chess_char_3_26_a",
+          "chess_char_4_03_a",
+          "chess_char_4_04_a",
+          "chess_char_5_02_a",
+          "chess_char_5_25_a",
+          "chess_char_6_16_a"
+        ]
+      },
+      {
+        "id": "iberiaShip",
+        "name": "伊比利亚",
+        "memberIds": [
+          "chess_char_1_08_a",
+          "chess_char_2_02_a",
+          "chess_char_2_20_a",
+          "chess_char_3_04_a",
+          "chess_char_3_05_a",
+          "chess_char_4_05_a",
+          "chess_char_4_06_a",
+          "chess_char_5_03_a",
+          "chess_char_5_04_a",
+          "chess_char_6_01_a"
+        ]
+      },
+      {
+        "id": "lethaniaShip",
+        "name": "莱塔尼亚",
+        "memberIds": [
+          "chess_char_1_19_a",
+          "chess_char_2_01_a",
+          "chess_char_2_07_a",
+          "chess_char_3_01_a",
+          "chess_char_3_02_a",
+          "chess_char_4_01_a",
+          "chess_char_4_02_a",
+          "chess_char_5_01_a",
+          "chess_char_5_11_a",
+          "chess_char_6_14_a"
+        ]
+      },
+      {
+        "id": "preciShip",
+        "name": "精准",
+        "memberIds": [
+          "chess_char_1_07_a",
+          "chess_char_2_05_a",
+          "chess_char_2_14_a",
+          "chess_char_2_01_a",
+          "prts-op-efade40f6b8cdee7",
+          "chess_char_3_05_a",
+          "chess_char_3_14_a",
+          "chess_char_3_16_a",
+          "chess_char_4_12_a",
+          "chess_char_4_18_a",
+          "chess_char_5_15_a",
+          "chess_char_5_23_a",
+          "chess_char_6_18_a"
+        ]
+      },
+      {
+        "id": "swiftShip",
+        "name": "迅捷",
+        "memberIds": [
+          "chess_char_1_17_a",
+          "chess_char_2_13_a",
+          "chess_char_3_02_a",
+          "chess_char_3_13_a",
+          "chess_char_3_09_a",
+          "chess_char_3_27_a",
+          "chess_char_4_17_a",
+          "chess_char_5_24_a",
+          "chess_char_5_25_a",
+          "chess_char_5_18_a",
+          "chess_char_6_01_a",
+          "chess_char_6_02_a",
+          "chess_char_6_10_a",
+          "chess_char_6_18_a"
+        ]
+      },
+      {
+        "id": "skillfulShip",
+        "name": "灵巧",
+        "memberIds": [
+          "chess_char_1_13_a",
+          "chess_char_1_09_a",
+          "chess_char_1_17_a",
+          "chess_char_2_11_a",
+          "chess_char_2_14_a",
+          "chess_char_3_15_a",
+          "chess_char_3_26_a",
+          "chess_char_3_04_a",
+          "chess_char_4_11_a",
+          "chess_char_4_23_a",
+          "chess_char_4_26_a",
+          "chess_char_5_06_a",
+          "chess_char_5_08_a",
+          "chess_char_5_16_a",
+          "chess_char_6_20_a"
+        ]
+      },
+      {
+        "id": "steadShip",
+        "name": "坚守",
+        "memberIds": [
+          "chess_char_1_06_a",
+          "chess_char_1_10_a",
+          "chess_char_1_14_a",
+          "chess_char_2_03_a",
+          "chess_char_2_12_a",
+          "chess_char_3_01_a",
+          "chess_char_3_10_a",
+          "chess_char_3_19_a",
+          "chess_char_3_27_a",
+          "chess_char_4_05_a",
+          "chess_char_4_14_a",
+          "chess_char_5_17_a",
+          "chess_char_6_15_a"
+        ]
+      },
+      {
+        "id": "deputShip",
+        "name": "助力",
+        "memberIds": [
+          "chess_char_1_04_a",
+          "chess_char_1_11_a",
+          "chess_char_2_23_a",
+          "chess_char_2_24_a",
+          "chess_char_3_19_a",
+          "chess_char_4_15_a",
+          "chess_char_4_20_a",
+          "chess_char_5_15_a",
+          "chess_char_6_20_a"
+        ]
+      },
+      {
+        "id": "visiShip",
+        "name": "远见",
+        "memberIds": [
+          "chess_char_2_17_a",
+          "chess_char_3_16_a",
+          "chess_char_3_21_a",
+          "chess_char_3_22_a",
+          "chess_char_4_27_a",
+          "chess_char_5_01_a",
+          "chess_char_5_05_a",
+          "chess_char_6_08_a",
+          "chess_char_6_10_a"
+        ]
+      },
+      {
+        "id": "miraShip",
+        "name": "奇迹",
+        "memberIds": [
+          "chess_char_2_07_a",
+          "chess_char_2_11_a",
+          "chess_char_2_19_a",
+          "chess_char_2_23_a",
+          "chess_char_3_08_a",
+          "chess_char_3_17_a",
+          "chess_char_4_25_a",
+          "chess_char_5_02_a",
+          "chess_char_5_14_a",
+          "chess_char_5_26_a",
+          "chess_char_6_11_a"
+        ]
+      },
+      {
+        "id": "investShip",
+        "name": "投资人",
+        "memberIds": [
+          "chess_char_2_15_a",
+          "chess_char_4_19_a",
+          "chess_char_5_08_a",
+          "chess_char_5_19_a",
+          "chess_char_5_21_a"
+        ]
+      },
+      {
+        "id": "raidShip",
+        "name": "突袭",
+        "memberIds": [
+          "chess_char_1_12_a",
+          "chess_char_2_22_a",
+          "chess_char_3_11_a",
+          "chess_char_3_12_a",
+          "chess_char_3_18_a",
+          "chess_char_4_03_a",
+          "chess_char_4_21_a",
+          "chess_char_5_13_a",
+          "chess_char_6_05_a",
+          "chess_char_6_13_a"
+        ]
+      },
+      {
+        "id": "indomShip",
+        "name": "不屈",
+        "memberIds": [
+          "chess_char_1_01_a",
+          "chess_char_1_10_a",
+          "chess_char_1_03_a",
+          "chess_char_2_06_a",
+          "chess_char_2_16_a",
+          "chess_char_3_24_a",
+          "chess_char_4_08_a",
+          "chess_char_4_16_a",
+          "chess_char_5_16_a",
+          "chess_char_6_13_a"
+        ]
+      },
+      {
+        "id": "maniShip",
+        "name": "调和",
+        "memberIds": [
+          "chess_char_3_23_a",
+          "chess_char_6_12_a"
+        ]
+      },
+      {
+        "id": "emptyShip",
+        "name": "协防干员",
+        "memberIds": [
+          "prts-op-f33e449a3f21adc3",
+          "chess_char_3_09_a",
+          "chess_char_4_22_a",
+          "chess_char_5_17_a",
+          "chess_char_5_20_a",
+          "chess_char_5_22_a",
+          "chess_char_6_15_a",
+          "chess_char_6_16_a",
+          "chess_char_6_19_a"
+        ]
+      },
+      {
+        "id": "soloShip",
+        "name": "独行",
+        "memberIds": [
+          "chess_char_1_18_a",
+          "chess_char_1_02_a",
+          "chess_char_1_19_a",
+          "chess_char_3_15_a",
+          "chess_char_5_03_a"
+        ]
+      },
+      {
+        "id": "suntShip",
+        "name": "绝技",
+        "memberIds": []
+      },
+      {
+        "id": "docShip",
+        "name": "聚合",
+        "memberIds": [
+          "chess_char_1_15_a",
+          "chess_char_2_04_a",
+          "chess_char_2_13_a",
+          "chess_char_2_20_a",
+          "chess_char_3_03_a",
+          "chess_char_3_06_a",
+          "chess_char_4_06_a",
+          "chess_char_4_22_a",
+          "chess_char_4_26_a",
+          "chess_char_5_01_a",
+          "chess_char_5_12_a",
+          "chess_char_6_03_a",
+          "chess_char_6_11_a"
+        ]
+      },
+      {
+        "id": "arcaneShip",
+        "name": "奥术",
+        "memberIds": [
+          "chess_char_1_09_a",
+          "chess_char_2_09_a",
+          "chess_char_2_21_a",
+          "chess_char_3_18_a",
+          "chess_char_4_02_a",
+          "chess_char_4_18_a",
+          "chess_char_4_24_a",
+          "chess_char_5_04_a",
+          "chess_char_5_07_a",
+          "chess_char_5_11_a",
+          "chess_char_5_18_a",
+          "chess_char_6_08_a",
+          "chess_char_6_16_a",
+          "chess_char_6_17_a",
+          "chess_char_6_06_a"
+        ]
+      }
+    ]
+  },
+  "approvedFields": {
+    "covenants": [
+      "memberIds"
+    ]
+  },
+  "approvedCovenantEffects": {
+    "sourceReleaseId": "prts-r456456-r456469-t80.0.0-s9d837195281e",
+    "approvalRecord": "docs/testing/2026-12-03-prts-rule-alignment.md",
+    "entities": [
+      {
+        "id": "yanShip",
+        "name": "炎",
+        "effect": "炎\n激活所需人数 3\n\n【炎】干员攻击力+(23+0.9×层数)%\n<在场6名不同的【炎】干员>战斗开始时，【炎】干员每次攻击时造成攻击力20%的随机元素损伤；全场敌人元素损伤恢复速度增加(80+1.5×层数)%\n\n※损伤恢复速度加速会影响凋亡损伤爆发与狂躁损伤爆发的触发频率，不会影响一次爆发的总伤害\n\n\n\n折叠\n盟约所属干员\n\nⅠ\nⅡ\nⅢ\nⅢ\nⅣ\nⅣ\nⅤ\nⅤ\nⅥ\nⅥ"
+      },
+      {
+        "id": "sargonShip",
+        "name": "萨尔贡",
+        "effect": "萨尔贡\n激活所需人数 3\n\n【萨尔贡】干员开启技能时，所有【萨尔贡】干员攻击速度+12（至多+300），持续(5+0.22×层数)秒\n<在场6名不同的【萨尔贡】干员>【萨尔贡】干员每次开启技能时，在攻击范围内制造一个流沙地面。位于流沙地面上的敌人受到(20+0.025×层数)%的迟钝效果，每5秒造成一次(5000+25×层数)点法术伤害并束缚1秒；【萨尔贡】干员技能持续期间，攻击范围内的流沙地面使敌人的迟钝效果变为2倍，每秒受到(1200+8×层数)点法术伤害\n\n※施加的迟钝效果与可露希尔的迟钝效果间取最高\n※产生的伤害为无来源的环境法术伤害\n\n\n\n折叠\n盟约所属干员\n\nⅠ\nⅡ\nⅡ\nⅢ\nⅢ\nⅣ\nⅣ\nⅤ\nⅤ\nⅥ"
+      },
+      {
+        "id": "kjeragShip",
+        "name": "谢拉格",
+        "effect": "谢拉格\n激活所需人数 3\n\n【谢拉格】干员伤害提升至125%，对寒冷和冻结敌人额外提升至(135+1×层数)%\n<每叠加100层>获得一件谢拉格不融冰\n<在场6名不同的【谢拉格】干员>战场上每25秒吹过一阵寒风，使场上敌人寒冷(20+0.1×层数)秒\n\n\n折叠\n盟约所属干员\n\nⅠ\nⅡ\nⅡ\nⅢ\nⅢ\nⅢ\nⅣ\nⅤ\nⅤ\nⅥ"
+      }
+    ],
+    "sourceSha256": "c18158ed06c5c6c30a341d41558d914bdf6944613f204a3ff5a803ba59bdc0a8"
+  }
+}

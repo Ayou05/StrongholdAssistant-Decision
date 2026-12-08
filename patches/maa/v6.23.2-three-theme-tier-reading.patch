@@ -1,0 +1,130 @@
+diff --git a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+index cbe48df..a326e1a 100644
+--- a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
++++ b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+@@ -566,6 +566,20 @@
+         "roi": [-107, 526, 42, 34],
+         "specialParams": [12, 60, 8, 110, 30]
+     },
++    "StrongholdProtocol@Roi@ShopTierFrameTerminal": {
++        "doc": "终端主题商店卡牌的等阶八角框，相对费用牌中心。",
++        "algorithm": "OcrDetect",
++        "text": [],
++        "action": "DoNothing",
++        "roi": [-71, 529, 26, 26]
++    },
++    "StrongholdProtocol@Roi@ShopTierFrameUrsus": {
++        "doc": "乌萨斯主题商店卡牌斜切条幅内的罗马数字，相对费用牌中心。",
++        "algorithm": "OcrDetect",
++        "text": [],
++        "action": "DoNothing",
++        "roi": [-110, 519, 45, 26]
++    },
+     "StrongholdProtocol@Roi@ShopCostReread": {
+         "doc": "漏读卡牌费用时单独识别费用徽章。横坐标相对卡牌中心，纵坐标和区域大小固定。",
+         "algorithm": "OcrDetect",
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 96997e8..9f8bbaa 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1448,6 +1448,8 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+         return {};
+     }
+     const auto& tier_frame = frame_task->roi;
++    const auto terminal_frame = task_roi("StrongholdProtocol@Roi@ShopTierFrameTerminal");
++    const auto ursus_frame = task_roi("StrongholdProtocol@Roi@ShopTierFrameUrsus");
+     const int merge_distance = frame_task->special_params[0];
+     const int text_distance = frame_task->special_params[1];
+     const int name_distance = frame_task->special_params[2];
+@@ -1595,6 +1597,12 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+         }
+         if (!card.empty) {
+             card.tier = stronghold::match_tier_badge(image, card_rect(tier_frame, x));
++            if (card.tier == 0 && !terminal_frame.empty()) {
++                card.tier = stronghold::match_terminal_tier_badge(image, card_rect(terminal_frame, x));
++            }
++            if (card.tier == 0 && !ursus_frame.empty()) {
++                card.tier = stronghold::match_ursus_tier_badge(image, card_rect(ursus_frame, x));
++            }
+         }
+         card.is_oper = card.is_oper && !card.empty;
+         cards.emplace_back(card);
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.cpp b/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.cpp
+index ee6fb7d..14d5c57 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.cpp
+@@ -61,7 +61,7 @@ static bool matches_glyph(
+     return true;
+ }
+ 
+-int match_tier_badge(const cv::Mat& image, const Rect& badge)
++static int match_badge(const cv::Mat& image, const Rect& badge, bool ursus, double lower_stroke_row)
+ {
+     if (image.empty() || image.type() != CV_8UC3 || badge.width <= 0 || badge.height <= 0 || badge.x < 0 ||
+         badge.y < 0 || badge.x > image.cols - badge.width || badge.y > image.rows - badge.height) {
+@@ -91,7 +91,8 @@ int match_tier_badge(const cv::Mat& image, const Rect& badge)
+     }
+     const cv::Rect bounds = cv::boundingRect(ink);
+     if (bounds.height < badge.height * cfg.glyph_height[0] || bounds.height > badge.height * cfg.glyph_height[1] ||
+-        std::abs(bounds.x + bounds.width * 0.5 - center.width * 0.5) > badge.width * cfg.max_center_offset ||
++        std::abs(bounds.x + bounds.width * 0.5 - center.width * 0.5) >
++            badge.width * (ursus ? 0.16 : cfg.max_center_offset) ||
+         std::abs(bounds.y + bounds.height * 0.5 - center.height * 0.5) > badge.height * cfg.max_center_offset) {
+         return 0;
+     }
+@@ -99,7 +100,18 @@ int match_tier_badge(const cv::Mat& image, const Rect& badge)
+         return stroke_runs(ink, bounds.y + cvRound(fraction * (bounds.height - 1)));
+     };
+     const auto upper = strokes(cfg.stroke_rows[0]);
+-    const auto lower = strokes(cfg.stroke_rows[1]);
++    const auto lower = strokes(lower_stroke_row);
++
++    if (ursus) {
++        cv::Mat neutral;
++        cv::inRange(hsv, cv::Scalar(0, 0, 100), cv::Scalar(179, 70, 255), neutral);
++        cv::bitwise_and(neutral, ink, neutral);
++        if (cv::countNonZero(neutral) < pixels * cfg.min_color_fraction) return 0;
++        for (int tier = 1; tier <= 3; ++tier) {
++            if (matches_glyph(StrongholdTierGlyphs[tier - 1], upper, lower, badge.width, cfg)) return tier;
++        }
++        return 0;
++    }
+ 
+     int match = 0;
+     bool color_seen = false;
+@@ -123,4 +135,19 @@ int match_tier_badge(const cv::Mat& image, const Rect& badge)
+     }
+     return match;
+ }
++
++int match_tier_badge(const cv::Mat& image, const Rect& badge)
++{
++    return match_badge(image, badge, false, StrongholdProtocol.get_tier_badges().stroke_rows[1]);
++}
++
++int match_terminal_tier_badge(const cv::Mat& image, const Rect& badge)
++{
++    return match_badge(image, badge, false, 0.8);
++}
++
++int match_ursus_tier_badge(const cv::Mat& image, const Rect& badge)
++{
++    return match_badge(image, badge, true, StrongholdProtocol.get_tier_badges().stroke_rows[1]);
++}
+ }
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.h b/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.h
+index 453003e..5fdfb91 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdTierMatcher.h
+@@ -11,7 +11,10 @@ struct Rect;
+ 
+ namespace stronghold
+ {
+-// badge 是 BGR 截图中完整方牌的外框。无法确认中央字形和字色时返回 0。
++// badge 是 BGR 截图中的等阶标记区域。无法确认字形和字色时返回 0。
+ int match_tier_badge(const cv::Mat& image, const Rect& badge);
++int match_terminal_tier_badge(const cv::Mat& image, const Rect& badge);
++// 乌萨斯条幅的白色 I/II/III 只按笔画确认；更高阶尚无足够实图，返回 0。
++int match_ursus_tier_badge(const cv::Mat& image, const Rect& badge);
+ }
+ }

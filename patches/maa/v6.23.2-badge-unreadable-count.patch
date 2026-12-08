@@ -1,0 +1,11 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 8b5e76c..30d1b64 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -316,3 +316,5 @@ static std::optional<int> read_strategy_passed(const cv::Mat& panel)
+     if (!rows) {
+-        return 0;
++        // An empty OCR result does not prove that this strategy has never
++        // cleared. Skip this card and keep the grid unverified for this run.
++        return std::nullopt;
+     }

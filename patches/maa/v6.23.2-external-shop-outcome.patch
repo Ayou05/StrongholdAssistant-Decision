@@ -1,0 +1,220 @@
+From 6626a367963fcd97fbf7b9374b1a1f5d5b2040f1 Mon Sep 17 00:00:00 2001
+From: Ayou05 <Ayou05@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 08:57:59 +0800
+Subject: [PATCH] Report confirmed outcomes for external shop decisions
+
+---
+ .../StrongholdProtocolTaskPlugin.cpp          | 49 ++++++++++++++++++-
+ 1 file changed, 47 insertions(+), 2 deletions(-)
+
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index d354598..96997e8 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2382,6 +2382,18 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+ 
+     LogInfo << "round" << round << "gold" << shop.gold.value_or(-1) << "maxed" << shop.maxed;
+ 
++    const auto report_decision = [&](int request_id, const char* stage, const char* action, const char* result) {
++        if (request_id <= 0) return;
++        auto info = basic_info_with_what("StrongholdShopDecisionOutcome");
++        info["details"]["attempt"] = m_attempted + 1;
++        info["details"]["round"] = round;
++        info["details"]["decisionRequestId"] = request_id;
++        info["details"]["stage"] = stage;
++        info["details"]["action"] = action;
++        info["details"]["result"] = result;
++        callback(AsstMsg::SubTaskExtraInfo, info);
++    };
++
+     std::vector<OpeningOper> opening;
+     auto slots = slots_left(image);
+     const bool empty_field = is_opening(board, slots);
+@@ -2500,6 +2512,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                        std::ranges::any_of(failed_slots, [&](int x) { return std::abs(c.x - x) < 30; });
+             });
+             std::optional<ShopCard> pick;
++            bool external_selected = false;
+             if (external && external->get("kind", std::string {}) == "buy" &&
+                 external->get("money", -1) == budget) {
+                 const int slot = external->get("shopSlot", -1);
+@@ -2526,12 +2539,14 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                         std::ranges::any_of(opening, [&](const OpeningOper& oper) { return oper.name == name; });
+                     if (can_field_front && !repeats_first_name) {
+                         pick = full_cards[slot];
++                        external_selected = true;
+                         LogInfo << "external opening buy" << decision_request << name << cost;
+                     }
+                 }
+             }
+             if (!pick) {
+                 if (decision_request) LogInfo << "external opening decision declined; use MAA picker" << decision_request;
++                report_decision(decision_request, "opening", "none", "fallback");
+                 pick = reward_shop ? shop_pick(cards, board, 0, -1) : opening_pick(cards, budget, remaining, board);
+             }
+             if (!pick) {
+@@ -2547,7 +2562,10 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             previous = std::move(cards);
+             std::erase_if(previous, [&](const ShopCard& c) { return reward_shop || std::abs(c.x - pick->x) < 30; });
+             shop_changed = true;
+-            if (buy_and_deploy(board, *pick, ShopPhase::Opening, &opening) == PurchaseResult::Bought) {
++            const auto purchase = buy_and_deploy(board, *pick, ShopPhase::Opening, &opening);
++            if (external_selected) report_decision(decision_request, "opening", "buy",
++                                                   purchase == PurchaseResult::Bought ? "executed" : "failed");
++            if (purchase == PurchaseResult::Bought) {
+                 last_opening_buy = *pick;
+                 if (budget >= 0) {
+                     budget = std::max(0, budget - pick->cost);
+@@ -2623,6 +2641,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         shop = read_shop(image, board);
+         for (int i = 0; i < 8 && button && !shop.maxed && !need_exit(); ++i) {
+             const int visible_level = level(*button);
++            int upgrade_request = 0;
+             if (visible_level == 5 && shop.gold && *shop.gold > 0) {
+                 const auto cards = read_shop_cards(image);
+                 if (const auto third = pre_upgrade_promotion_pick(cards, board, visible_level, *shop.gold)) {
+@@ -2655,13 +2674,17 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                     }
+                     if (decision_request && !external_selected) {
+                         LogInfo << "external before-promotion decision declined; use MAA picker" << decision_request;
++                        report_decision(decision_request, "beforePromotion", "none", "fallback");
+                     }
+                     auto event = basic_info_with_what("StrongholdPreUpgradePromotion");
+                     event["details"] = json::object { { "round", round }, { "operator", selected.name },
+                                                        { "shopX", selected.x }, { "cost", selected.cost },
+                                                        { "money", *shop.gold }, { "level", visible_level } };
+                     callback(AsstMsg::SubTaskExtraInfo, event);
+-                    if (buy_and_deploy(board, selected, ShopPhase::Early) != PurchaseResult::Bought) {
++                    const auto purchase = buy_and_deploy(board, selected, ShopPhase::Early);
++                    if (external_selected) report_decision(decision_request, "beforePromotion", "buy",
++                                                          purchase == PurchaseResult::Bought ? "executed" : "failed");
++                    if (purchase != PurchaseResult::Bought) {
+                         LogWarn << "pre-upgrade promotion purchase failed; stop before losing third copy" << selected.name;
+                         return false;
+                     }
+@@ -2702,22 +2725,29 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                     shop = current_shop;
+                     if (!same_shelf) {
+                         LogWarn << "before-upgrade shelf changed while waiting for advice; stop shop actions" << request;
++                        report_decision(request, "beforeUpgrade", "none", "changed");
+                         external_shelf_changed = true;
+                         break;
+                     }
+                     if (external && external->get("kind", std::string {}) == "hold" &&
+                         external->get("money", -1) == *shop.gold) {
+                         LogInfo << "external before-upgrade decision: carry funds" << request << *shop.gold;
++                        report_decision(request, "beforeUpgrade", "hold", "executed");
+                         carry_hold_before_upgrade = true;
+                         break;
+                     }
+                     if (external && external->get("kind", std::string {}) == "upgrade" &&
+                         external->get("money", -1) == *shop.gold) {
+                         LogInfo << "external before-upgrade decision: upgrade" << request;
++                        upgrade_request = request;
++                    }
++                    else {
++                        report_decision(request, "beforeUpgrade", "none", "fallback");
+                     }
+                 }
+             }
+             if (shop.gold && shop.upgrade_cost && *shop.gold < *shop.upgrade_cost) {
++                report_decision(upgrade_request, "beforeUpgrade", "upgrade", "failed");
+                 break;
+             }
+             const ShopInfo before = shop;
+@@ -2727,6 +2757,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 confirm.set_reusable_image(image);
+             }
+             else if (button->text != "upgrade" || !ctrler()->click(button->rect)) {
++                report_decision(upgrade_request, "beforeUpgrade", "upgrade", "failed");
+                 break;
+             }
+             upgrade_pending = true;
+@@ -2738,6 +2769,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 image = ctrler()->get_image();
+                 shop = read_shop(image, board);
+                 LogInfo << "shop upgrade unavailable; continue with operator cards";
++                report_decision(upgrade_request, "beforeUpgrade", "upgrade", "failed");
+                 break;
+             }
+             for (int retry = 0; retry < 2 && !need_exit(); ++retry) {
+@@ -2755,8 +2787,10 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 }
+             }
+             if (upgrade_pending) {
++                report_decision(upgrade_request, "beforeUpgrade", "upgrade", "unconfirmed");
+                 break;
+             }
++            report_decision(upgrade_request, "beforeUpgrade", "upgrade", "executed");
+         }
+         if (!shop.maxed && !upgrade_pending && !carry_hold_before_upgrade && !external_shelf_changed && shop.gold != 0) {
+             // 剩余资金买干员（资金不跨回合，不买装备）
+@@ -2794,6 +2828,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 external->get("money", -1) == *shop.gold && m_current_strategy == "利滚利";
+             if (external_hold) {
+                 LogInfo << "external after-upgrade decision: carry funds" << decision_request << *shop.gold;
++                report_decision(decision_request, "afterUpgrade", "hold", "executed");
+             }
+             bool external_bought = false;
+             if (same_shelf && external && shop.gold && external->get("kind", std::string {}) == "buy" &&
+@@ -2810,8 +2845,10 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                     if (buy_and_deploy(board, cards[slot], ShopPhase::Early) != PurchaseResult::Bought ||
+                         m_bench_shop_unconfirmed) {
+                         LogWarn << "external after-upgrade purchase not confirmed; leave preparation to player";
++                        report_decision(decision_request, "afterUpgrade", "buy", "failed");
+                         return false;
+                     }
++                    report_decision(decision_request, "afterUpgrade", "buy", "executed");
+                     external_bought = true;
+                     image = ctrler()->get_image();
+                     cards = read_shop_cards(image);
+@@ -2819,6 +2856,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             }
+             if (decision_request && !external_bought && !external_hold) {
+                 LogInfo << "external after-upgrade decision declined; use MAA picker" << decision_request;
++                report_decision(decision_request, "afterUpgrade", "none", "fallback");
+             }
+             // A reviewed 利滚利 decision must keep the remaining balance for the
+             // next round. Native extra buys after a successful handoff would undo it.
+@@ -2896,10 +2934,12 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             const int available = slots_left(image).value_or(-1);
+             auto phase = ShopPhase::Maxed;
+             std::optional<ShopCard> pick;
++            bool external_selected = false;
+             if (external && gold) {
+                 const auto kind = external->get("kind", std::string {});
+                 if (external->get("money", -1) == *gold && kind == "hold") {
+                     LogInfo << "external shop decision: hold" << decision_request;
++                    report_decision(decision_request, "maxed", "hold", "executed");
+                     break;
+                 }
+                 if (kind == "buy") {
+@@ -2913,6 +2953,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                         std::ranges::any_of(cards, [&](const ShopCard& card) { return card.x == full_cards[slot].x; }) &&
+                         can_buy_card(board, full_cards[slot], ShopPhase::Maxed, available)) {
+                         pick = full_cards[slot];
++                        external_selected = true;
+                         LogInfo << "external shop decision: buy" << decision_request << name << cost;
+                     }
+                     else {
+@@ -2922,6 +2963,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             }
+             if (!pick) {
+                 if (decision_request) LogInfo << "external shop decision declined; use MAA picker" << decision_request;
++                report_decision(decision_request, "maxed", "none", "fallback");
+                 pick = shop_pick(cards, board, gold.value_or(99), available);
+             }
+             if (!pick && gold) {
+@@ -2932,6 +2974,9 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 LogInfo << (phase == ShopPhase::FillVacancy ? "buy to fill vacancy:" : "buy V/VI:") << pick->name
+                         << "cost" << pick->cost;
+                 const auto result = buy_and_deploy(board, *pick, phase);
++                if (external_selected) report_decision(decision_request, "maxed", "buy",
++                                                      result == PurchaseResult::Bought && !m_bench_shop_unconfirmed
++                                                          ? "executed" : "failed");
+                 if (m_bench_shop_unconfirmed) {
+                     return false;
+                 }
+-- 
+2.54.0 (Apple Git-156)
+

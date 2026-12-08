@@ -1,0 +1,77 @@
+using System.Text.Json;
+using StrongholdAssistant.BadgeNight;
+
+static JsonElement Details(string json) => JsonDocument.Parse(json).RootElement.Clone();
+static void Check(bool condition, string message)
+{
+    if (!condition) throw new InvalidOperationException(message);
+}
+
+var ledger = new StrategyLedger();
+ledger.Observe("StrongholdStrategy", Details("{\"name\":\"阿米娅\",\"passed\":4,\"target\":6}"));
+ledger.Observe("StrongholdSettlement", Details("{\"cleared\":true}"));
+Check(ledger.LastSettlementStrategy == "阿米娅", "last settlement should show attributed strategy");
+ledger.Observe("StrongholdStrategy", Details("{\"name\":\"阿米娅\",\"passed\":5,\"target\":6}"));
+ledger.Observe("StrongholdSettlement", Details("{\"cleared\":false}"));
+ledger.Observe("StrongholdStrategy", Details("{\"name\":\"策略乙\",\"passed\":5,\"target\":6}"));
+ledger.Observe("StrongholdSettlement", Details("{\"strategy\":\"策略乙\",\"cleared\":true}"));
+ledger.Observe("StrongholdStrategy", Details("{\"name\":\"   \"}"));
+ledger.Observe("StrongholdSettlement", Details("{\"cleared\":true}"));
+Check(ledger.LastSettlementStrategy == null, "unknown settlement must clear the last displayed strategy");
+ledger.Observe("StrongholdSettlement", Details("{\"strategy\":\"泥岩\",\"cleared\":true}"));
+Check(ledger.LastSettlementStrategy == "泥岩", "explicit settlement name should drive display");
+ledger.Observe("StrongholdSettlement", Details("{\"strategy\":null,\"cleared\":true}"));
+Check(ledger.LastSettlementStrategy == null, "malformed explicit name must not reuse the old display");
+ledger.Observe("StrongholdSettlement", Details("{\"cleared\":true}"));
+
+using var reportDoc = JsonDocument.Parse(JsonSerializer.Serialize(ledger.ToReport(maaStrategiesCompleted: true)));
+var report = reportDoc.RootElement;
+var strategies = report.GetProperty("strategies").EnumerateArray().ToDictionary(x => x.GetProperty("strategy").GetString()!);
+Check(strategies["阿米娅"].GetProperty("attempts").GetInt32() == 2, "strategy should accumulate both settlements");
+Check(strategies["阿米娅"].GetProperty("clears").GetInt32() == 1, "strategy should count only clear=true");
+Check(strategies["阿米娅"].GetProperty("gamePassedAtLastSelection").GetInt32() == 5, "latest game count should replace prior selection count");
+Check(strategies["阿米娅"].GetProperty("projectedGamePasses").GetInt32() == 5, "prior clears must not be added twice after a reread");
+Check(strategies["策略乙"].GetProperty("projectedGamePasses").GetInt32() == 6, "one confirmed clear can project a fifth pass to six");
+Check(strategies["策略乙"].GetProperty("targetAtLastSelection").GetInt32() == 6, "record the target actually passed to MAA");
+Check(strategies["泥岩"].GetProperty("clears").GetInt32() == 1, "explicit settlement strategy should be honored");
+Check(strategies["泥岩"].GetProperty("projectedGamePasses").ValueKind == JsonValueKind.Null, "a settlement without a grid read must not invent game progress");
+Check(report.GetProperty("unattributedAttempts").GetInt32() == 3, "unknown and malformed/missing names must remain unattributed");
+Check(report.GetProperty("unattributedClears").GetInt32() == 3, "unattributed clears must be visible");
+Check(report.GetProperty("unknownStrategyEvents").GetInt32() == 1, "malformed strategy event should be counted");
+Check(report.GetProperty("maaSignalIsExternalClaim").GetBoolean(), "MAA completion remains an external claim");
+Check(report.GetProperty("projectedGamePassesAreNotGridReadback").GetBoolean(), "projection must be visibly distinguished from game readback");
+Check(report.GetProperty("independentStrategyGridReadback").GetString() == "unverified", "grid readback must not be claimed");
+var modeEvidence = new ModeEvidence();
+Check(modeEvidence.ReadbackStatus(0) == "unverified", "requested mode alone is not observed");
+modeEvidence.Observe("StrongholdModeObserved", Details("{\"attempt\":1,\"modeId\":\"mode_single_funny\",\"source\":\"SimulationHud\"}"));
+modeEvidence.Observe("StrongholdModeObserved", Details("{\"attempt\":1,\"modeId\":\"mode_single_funny\",\"source\":\"SimulationHud\"}"));
+modeEvidence.Observe("StrongholdModeObserved", Details("{\"attempt\":2,\"modeId\":\"mode_single_funny\",\"source\":\"request\"}"));
+Check(modeEvidence.ReadbackStatus(2) == "partial", "requested or missing second mode must not verify two settlements");
+Check(!modeEvidence.CoversAllSettledAttempts(2), "a missing game mode readback cannot complete a badge run");
+modeEvidence.Observe("StrongholdModeObserved", Details("{\"attempt\":2,\"modeId\":\"mode_single_funny\",\"source\":\"SimulationHud\"}"));
+Check(modeEvidence.ReadbackStatus(2) == "observed_for_all_settled_attempts", "both settled attempts need game HUD OCR");
+Check(modeEvidence.CoversAllSettledAttempts(2), "both observed speedy attempts can pass the mode gate");
+Check(!modeEvidence.CoversAllSettledAttempts(3), "an unobserved next attempt must reopen the mode gate");
+Check(modeEvidence.QuickAttempts.SequenceEqual(new[] { 1, 2 }), "repeated OCR must count each attempt once");
+var execution = new ShopExecutionLedger();
+execution.RecordResponse(1, "buy");
+execution.RecordResponse(2, "buy");
+execution.RecordResponse(3, "hold");
+execution.RecordResponse(4, "upgrade");
+execution.RecordResponse(6, "buy");
+var bought = JsonSerializer.Serialize(execution.Observe(Details("{\"decisionRequestId\":1,\"attempt\":1,\"round\":1,\"stage\":\"opening\",\"action\":\"buy\",\"result\":\"executed\"}")));
+Check(bought.Contains("\"status\":\"executed\""), "confirmed matching buy must be executed");
+var declined = JsonSerializer.Serialize(execution.Observe(Details("{\"decisionRequestId\":2,\"action\":\"none\",\"result\":\"fallback\"}")));
+Check(declined.Contains("\"status\":\"declined\""), "native fallback after a buy response must not count as execution");
+execution.Observe(Details("{\"decisionRequestId\":3,\"action\":\"hold\",\"result\":\"executed\"}"));
+execution.Observe(Details("{\"decisionRequestId\":4,\"action\":\"upgrade\",\"result\":\"unconfirmed\"}"));
+execution.Observe(Details("{\"decisionRequestId\":5,\"action\":\"buy\",\"result\":\"executed\"}"));
+var duplicate = JsonSerializer.Serialize(execution.Observe(Details("{\"decisionRequestId\":1,\"action\":\"buy\",\"result\":\"executed\"}")));
+Check(duplicate.Contains("\"status\":\"duplicate\""), "duplicate native event must not add another execution");
+using var executionReport = JsonDocument.Parse(JsonSerializer.Serialize(execution.ToReport()));
+Check(executionReport.RootElement.GetProperty("executed").GetInt32() == 2, "buy and hold both have confirmed outcomes");
+Check(executionReport.RootElement.GetProperty("declined").GetInt32() == 1, "rejected buy is separate");
+Check(executionReport.RootElement.GetProperty("unconfirmed").GetInt32() == 1, "uncertain upgrade is separate");
+Check(executionReport.RootElement.GetProperty("orphan").GetInt32() == 1, "unknown request is not joined");
+Check(executionReport.RootElement.GetProperty("pending").GetInt32() == 1, "missing native outcome stays pending");
+Console.WriteLine("BadgeNight strategy ledger replay passed (known, failed, unknown, explicit, malformed, and external-claim cases).");

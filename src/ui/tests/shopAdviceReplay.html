@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>商店建议离线回放</title>
+<div id="app"></div>
+<pre id="result">运行中</pre>
+<script type="module">
+  // Open this file through the UI's Vite dev server. All host calls use local sample data.
+  import { mockApi } from '../src/lib/api/mock'
+  import { tick } from 'svelte'
+
+  const calls = []
+  const messages = new EventTarget()
+  const send = data => messages.dispatchEvent(new MessageEvent('message', { data }))
+  window.chrome ??= {}
+  window.chrome.webview = {
+    addEventListener: messages.addEventListener.bind(messages),
+    async postMessage({ id, method, params }) {
+      try {
+        calls.push(method)
+        const result = await mockApi[method](...params)
+        send({ id, result })
+      } catch (error) {
+        send({ id, error: String(error) })
+      }
+    },
+  }
+  const result = document.querySelector('#result')
+  const title = () => document.querySelector('[aria-label="当前建议"] .main strong')?.textContent ?? ''
+  const assert = (ok, message) => { if (!ok) throw Error(message) }
+  try {
+    await import('../src/main')
+    const deadline = performance.now() + 10000
+    while (!title() && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 20))
+    assert(title(), '侧栏未就绪')
+    const { app } = await import('../src/lib/state.svelte')
+    // Use confirmed playable cards from the current catalog. The default mock
+    // match intentionally bans one target member for the lineup-warning demo.
+    app.match = { ...app.match, bannedOperators: [], confirmedBannedOperators: [], banGroups: [], bansScanned: true,
+      covenants: app.match.covenants.map(item => ({ ...item, incomplete: false })),
+      economy: { ...app.match.economy, round: 6, money: 4, level: 2,
+        upgradeCost: 5, readAt: new Date().toISOString() } }
+    const targetCards = app.target.members.map(member => app.catalog.operators.find(op =>
+      op.name === member.name && !op.obtain)).filter(Boolean)
+    assert(targetCards.length >= 2, '当前样例阵容缺少两张可用干员')
+    const observations = []
+    const clear = (stateRevision, missingInputs = []) => ({
+      stateRevision, modelId: 'garrison-sp3', status: 'unavailable', missingInputs, action: null, preference: null,
+    })
+    const shelf = (revision, slot, name) => ({
+      ...clear(revision, ['modelDisabled']),
+      facts: { round: 6, money: 4, rosterFresh: true, shelfComplete: true,
+        targetLineupId: app.target?.id ?? null, freeRefresh: false,
+        thirdCopies: [], routeCards: [{ shopSlot: slot, name, price: 2, relation: 'key' }],
+        visibleOffers: [{ shopSlot: slot, name, price: 2, affordable: true }] },
+    })
+    const oldCard = targetCards[0].name
+    const newCard = targetCards[1].name
+    async function step(label, data, check) {
+      const start = performance.now()
+      send({ event: 'shopAdvice', data })
+      await tick()
+      assert(check(title()), label + '：' + title())
+      observations.push({ label, title: title(), domMs: +(performance.now() - start).toFixed(1) })
+    }
+    await step('开店', shelf(1, 0, oldCard), t => t.includes(oldCard))
+    const reason = document.querySelector('[aria-label="当前建议"] details')
+    assert(!reason.open, '理由应默认折叠')
+    reason.querySelector('summary').click()
+    assert(reason.open && reason.querySelector('p').innerText.trim(), '点开应显示理由')
+    const withdrawn = t => !t.includes(oldCard) && !t.includes(newCard)
+    await step('刷新撤回', clear(2), withdrawn)
+    await step('读牌失败', clear(3, ['shopCard']), t => withdrawn(t) && t === '先保持商店打开')
+    await step('迟到的旧结果', shelf(1, 0, oldCard), withdrawn)
+    await step('读牌恢复', shelf(4, 2, newCard), t => t.includes(newCard) && t.includes('3') && !t.includes(oldCard))
+    assert(!document.querySelector('[aria-label="当前建议"] details').open, '新建议应收起理由')
+    app.settings.shopAdvice = true
+    const modeled = { ...shelf(5, 2, newCard), status: 'ready', missingInputs: [],
+      action: { kind: 'upgrade', shopSlot: null, targetId: null } }
+    await step('已追踪且模型就绪', modeled, t => t.includes('升级'))
+    assert(document.querySelectorAll('[aria-label="当前建议"]').length === 1, '只应显示一张当前建议')
+    const trackedMatch = JSON.parse(JSON.stringify(app.match))
+    send({ event: 'match', data: { ...trackedMatch, economy: {
+      ...trackedMatch.economy, money: 3, readAt: new Date().toISOString(),
+    } } })
+    await tick()
+    assert(!title().includes('升级') && !title().includes(newCard), '同回合资金变化后须撤回旧建议')
+    assert(!document.querySelector('#match-shop-advice')?.textContent?.includes(newCard), '商店提示条不能留着旧牌')
+    send({ event: 'match', data: trackedMatch })
+    await tick()
+    app.setTarget(null)
+    const match = JSON.parse(JSON.stringify(app.match))
+    const current = { ...match, economy: { ...match.economy, round: 6, money: 11, upgradeCost: 8, level: 4, readAt: new Date().toISOString() } }
+    send({ event: 'match', data: current })
+    const operator = app.catalog.operators[3]
+    const promotion = shelf(6, 2, operator.name)
+    Object.assign(promotion.facts, {
+      targetLineupId: null, routeCards: [], money: current.economy.money,
+      thirdCopies: [{ shopSlot: 2, targetId: operator.charId, price: 2, normalCopies: 2 }],
+    })
+    Object.assign(promotion.facts, { shelfComplete: true, benchFull: false, refreshCost: 1 })
+    const roster = { ...(await mockApi.field()), round: 6, updatedAt: new Date().toISOString(),
+      units: ['board','bench'].map((zone,i) => ({zone,col:i+1,row:0,operator:operator.name,
+        tier:operator.tier,status:'sure',elite:false,candidates:[]})) }
+    send({ event: 'field', data: roster })
+    const beforeClick = calls.length
+    const ordinary = structuredClone(promotion)
+    ordinary.facts.thirdCopies = []
+    ordinary.facts.visibleOffers[0].name = app.catalog.operators.find(o => o.name !== operator.name &&
+      !o.core.some(c => operator.core.includes(c))).name
+    await step('未追踪开店', ordinary, t => t.includes('升级到 5 级'))
+    promotion.stateRevision = 7
+    await step('同回合换到第三张', promotion, t => t === '买第 3 格的' + operator.name)
+    send({ event: 'match', data: { ...current, economy: {...current.economy,money:0} } })
+    await tick()
+    assert(!title().includes(operator.name), '资金已改变时旧购买建议必须撤下')
+    const poor = structuredClone(ordinary)
+    poor.stateRevision = 8
+    poor.facts.money = 0
+    poor.facts.visibleOffers[0].affordable = false
+    await step('无法购买或刷新', poor, t => t.includes('本轮先不买'))
+    send({ event: 'match', data: { ...current, economy: {...current.economy,round:7} } })
+    await tick()
+    assert(!title().includes('本轮先不买') && !title().includes(operator.name), '跨回合应撤回旧决策')
+    send({ event: 'match', data: current })
+    await step('读牌中撤回', clear(9, ['shopCard']), t => t === '先保持商店打开')
+    await step('迟到换牌事件', promotion, t => t === '先保持商店打开')
+    const primary = () => document.querySelector('[aria-label="当前建议"] .main button')
+    primary().click()
+    assert(calls.slice(beforeClick).includes('rereadShop'), '应请求读店')
+    send({ event: 'field', data: { ...(await mockApi.field()), mapId: 'test-map', round: 6, updatedAt: new Date().toISOString() } })
+    await step('棋盘就绪时读场上', clear(10), t => t === '休整时读一次场上干员')
+    primary().click()
+    assert(calls.slice(beforeClick).includes('recognizeField'), '应请求读盘')
+    send({ event: 'match', data: { ...current, economy: { ...current.economy, readAt: new Date(Date.now() - 19 * 60000).toISOString() } } })
+    await tick()
+    assert(!primary() && title().includes('等本回合资金更新'), '旧资金不能触发任何识别')
+    assert(!calls.slice(beforeClick).some(m => ['rescan','runActions','runRecommendedShopAction'].includes(m)), '对局中不得触发开局扫描或代点')
+    result.textContent = JSON.stringify(observations)
+    result.dataset.status = 'pass'
+  } catch (error) {
+    result.textContent = String(error)
+    result.dataset.status = 'fail'
+  }
+</script>
+</html>

@@ -1,0 +1,1708 @@
+{
+  "covenants": {
+    "不屈": {
+      "aliases": ["不屈"],
+      "kind": "support",
+      "name": "不屈",
+      "sourceId": "indomShip",
+      "stableId": "indomShip"
+    },
+    "乌萨斯": {
+      "aliases": ["乌萨斯"],
+      "kind": "core",
+      "name": "乌萨斯",
+      "sourceId": "ursusShip",
+      "stableId": "ursusShip"
+    },
+    "伊比利亚": {
+      "aliases": ["伊比利亚"],
+      "kind": "core",
+      "name": "伊比利亚",
+      "sourceId": "iberiaShip",
+      "stableId": "iberiaShip"
+    },
+    "助力": {
+      "aliases": ["助力"],
+      "kind": "support",
+      "name": "助力",
+      "sourceId": "deputShip",
+      "stableId": "deputShip"
+    },
+    "协防干员": {
+      "aliases": ["协防干员"],
+      "kind": "support",
+      "name": "协防干员",
+      "sourceId": "emptyShip",
+      "stableId": "emptyShip"
+    },
+    "卡西米尔": {
+      "aliases": ["卡西米尔"],
+      "kind": "core",
+      "name": "卡西米尔",
+      "sourceId": "kazimierzShip",
+      "stableId": "kazimierzShip"
+    },
+    "叙拉古": {
+      "aliases": ["叙拉古"],
+      "kind": "core",
+      "name": "叙拉古",
+      "sourceId": "siracusaShip",
+      "stableId": "siracusaShip"
+    },
+    "坚守": {
+      "aliases": ["坚守"],
+      "kind": "support",
+      "name": "坚守",
+      "sourceId": "steadShip",
+      "stableId": "steadShip"
+    },
+    "奇迹": {
+      "aliases": ["奇迹"],
+      "kind": "support",
+      "name": "奇迹",
+      "sourceId": "miraShip",
+      "stableId": "miraShip"
+    },
+    "奥术": {
+      "aliases": ["奥术"],
+      "kind": "support",
+      "name": "奥术",
+      "sourceId": "arcaneShip",
+      "stableId": "arcaneShip"
+    },
+    "投资人": {
+      "aliases": ["投资人"],
+      "kind": "support",
+      "name": "投资人",
+      "sourceId": "investShip",
+      "stableId": "investShip"
+    },
+    "灵巧": {
+      "aliases": ["灵巧"],
+      "kind": "support",
+      "name": "灵巧",
+      "sourceId": "skillfulShip",
+      "stableId": "skillfulShip"
+    },
+    "炎": {
+      "aliases": ["炎"],
+      "kind": "core",
+      "name": "炎",
+      "sourceId": "yanShip",
+      "stableId": "yanShip"
+    },
+    "独行": {
+      "aliases": ["独行"],
+      "kind": "support",
+      "name": "独行",
+      "sourceId": "soloShip",
+      "stableId": "soloShip"
+    },
+    "突袭": {
+      "aliases": ["突袭"],
+      "kind": "support",
+      "name": "突袭",
+      "sourceId": "raidShip",
+      "stableId": "raidShip"
+    },
+    "精准": {
+      "aliases": ["精准"],
+      "kind": "support",
+      "name": "精准",
+      "sourceId": "preciShip",
+      "stableId": "preciShip"
+    },
+    "绝技": {
+      "aliases": ["绝技"],
+      "kind": "support",
+      "name": "绝技",
+      "sourceId": "suntShip",
+      "stableId": "suntShip"
+    },
+    "维多利亚": {
+      "aliases": ["维多利亚"],
+      "kind": "core",
+      "name": "维多利亚",
+      "sourceId": "victoriaShip",
+      "stableId": "victoriaShip"
+    },
+    "聚合": {
+      "aliases": ["聚合"],
+      "kind": "support",
+      "name": "聚合",
+      "sourceId": "docShip",
+      "stableId": "docShip"
+    },
+    "莱塔尼亚": {
+      "aliases": ["莱塔尼亚"],
+      "kind": "core",
+      "name": "莱塔尼亚",
+      "sourceId": "lethaniaShip",
+      "stableId": "lethaniaShip"
+    },
+    "萨尔贡": {
+      "aliases": ["萨尔贡"],
+      "kind": "core",
+      "name": "萨尔贡",
+      "sourceId": "sargonShip",
+      "stableId": "sargonShip"
+    },
+    "调和": {
+      "aliases": ["调和"],
+      "kind": "support",
+      "name": "调和",
+      "sourceId": "maniShip",
+      "stableId": "maniShip"
+    },
+    "谢拉格": {
+      "aliases": ["谢拉格"],
+      "kind": "core",
+      "name": "谢拉格",
+      "sourceId": "kjeragShip",
+      "stableId": "kjeragShip"
+    },
+    "迅捷": {
+      "aliases": ["迅捷"],
+      "kind": "support",
+      "name": "迅捷",
+      "sourceId": "swiftShip",
+      "stableId": "swiftShip"
+    },
+    "远见": {
+      "aliases": ["远见"],
+      "kind": "support",
+      "name": "远见",
+      "sourceId": "visiShip",
+      "stableId": "visiShip"
+    },
+    "阿戈尔": {
+      "aliases": ["阿戈尔"],
+      "kind": "core",
+      "name": "阿戈尔",
+      "sourceId": "egirShip",
+      "stableId": "egirShip"
+    }
+  },
+  "operators": {
+    "Miss.Christine": {
+      "aliases": ["Miss.Christine"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4198_christ_Miss.Christine.webp",
+      "englishCode": "Miss.Christine",
+      "name": "Miss.Christine",
+      "sourceId": "char_4198_christ",
+      "stableId": "chess_char_2_09_a"
+    },
+    "Mon3tr": {
+      "aliases": ["Mon3tr"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4179_monstr_Mon3tr.webp",
+      "englishCode": "Mon3tr",
+      "name": "Mon3tr",
+      "sourceId": "char_4179_monstr",
+      "stableId": "chess_char_5_20_a"
+    },
+    "W": {
+      "aliases": ["W"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_113_cqbw_W.webp",
+      "englishCode": "W",
+      "name": "W",
+      "sourceId": "char_113_cqbw",
+      "stableId": "chess_char_4_17_a"
+    },
+    "“暴躁铁皮”": {
+      "aliases": ["“暴躁铁皮”"],
+      "avatarUrl": null,
+      "englishCode": null,
+      "name": "“暴躁铁皮”",
+      "sourceId": "char_618_acrbot",
+      "stableId": "chess_char_5_22_a"
+    },
+    "乌啾": {
+      "aliases": ["乌啾"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4224_turdus_Укусик.webp",
+      "englishCode": "Укусик",
+      "name": "乌啾",
+      "sourceId": "char_4224_turdus",
+      "stableId": "chess_char_3_03_a"
+    },
+    "乌尔比安": {
+      "aliases": ["乌尔比安"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4145_ulpia_Ulpianus.webp",
+      "englishCode": "Ulpianus",
+      "name": "乌尔比安",
+      "sourceId": "char_4145_ulpia",
+      "stableId": "chess_char_5_10_a"
+    },
+    "乌有": {
+      "aliases": ["乌有"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_455_nothin_Mr.Nothing.webp",
+      "englishCode": "Mr.Nothing",
+      "name": "乌有",
+      "sourceId": "char_455_nothin",
+      "stableId": "chess_char_3_20_a"
+    },
+    "云迹": {
+      "aliases": ["云迹"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4165_ctrail_Contrail.webp",
+      "englishCode": "Contrail",
+      "name": "云迹",
+      "sourceId": "char_4165_ctrail",
+      "stableId": "chess_char_2_11_a"
+    },
+    "仇白": {
+      "aliases": ["仇白"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4082_qiubai_Qiubai.webp",
+      "englishCode": "Qiubai",
+      "name": "仇白",
+      "sourceId": "char_4082_qiubai",
+      "stableId": "chess_char_4_23_a"
+    },
+    "伊桑": {
+      "aliases": ["伊桑"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_355_ethan_Ethan.webp",
+      "englishCode": "Ethan",
+      "name": "伊桑",
+      "sourceId": "char_355_ethan",
+      "stableId": "chess_char_3_18_a"
+    },
+    "伺夜": {
+      "aliases": ["伺夜"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_427_vigil_Vigil.webp",
+      "englishCode": "Vigil",
+      "name": "伺夜",
+      "sourceId": "char_427_vigil",
+      "stableId": "chess_char_3_14_a"
+    },
+    "余": {
+      "aliases": ["余"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_2026_yu_Yu.webp",
+      "englishCode": "Yu",
+      "name": "余",
+      "sourceId": "char_2026_yu",
+      "stableId": "chess_char_4_07_a"
+    },
+    "佩佩": {
+      "aliases": ["佩佩"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4058_pepe_Pepe.webp",
+      "englishCode": "Pepe",
+      "name": "佩佩",
+      "sourceId": "char_4058_pepe",
+      "stableId": "chess_char_5_06_a"
+    },
+    "克莱门莎": {
+      "aliases": ["克莱门莎"],
+      "avatarUrl": null,
+      "englishCode": null,
+      "name": "克莱门莎",
+      "sourceId": "char_4231_clemnt",
+      "stableId": "chess_char_6_04_a"
+    },
+    "冻河": {
+      "aliases": ["冻河"],
+      "avatarUrl": null,
+      "englishCode": null,
+      "name": "冻河",
+      "sourceId": "char_4244_tocka",
+      "stableId": "chess_char_5_25_a"
+    },
+    "凛御银灰": {
+      "aliases": ["凛御银灰"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1045_svash2_SilverAsh the Reignfrost.webp",
+      "englishCode": "SilverAsh the Reignfrost",
+      "name": "凛御银灰",
+      "sourceId": "char_1045_svash2",
+      "stableId": "chess_char_5_08_a"
+    },
+    "凯瑟琳": {
+      "aliases": ["凯瑟琳"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4162_cathy_Catherine.webp",
+      "englishCode": "Catherine",
+      "name": "凯瑟琳",
+      "sourceId": "char_4162_cathy",
+      "stableId": "chess_char_3_22_a"
+    },
+    "初雪": {
+      "aliases": ["初雪"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_174_slbell_Pramanix.webp",
+      "englishCode": "Pramanix",
+      "name": "初雪",
+      "sourceId": "char_174_slbell",
+      "stableId": "chess_char_3_09_a"
+    },
+    "华法琳": {
+      "aliases": ["华法琳"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_171_bldsk_Warfarin.webp",
+      "englishCode": "Warfarin",
+      "name": "华法琳",
+      "sourceId": "char_171_bldsk",
+      "stableId": "chess_char_4_26_a"
+    },
+    "卡涅利安": {
+      "aliases": ["卡涅利安"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_426_billro_Carnelian.webp",
+      "englishCode": "Carnelian",
+      "name": "卡涅利安",
+      "sourceId": "char_426_billro",
+      "stableId": "chess_char_3_02_a"
+    },
+    "卡达": {
+      "aliases": ["卡达"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_328_cammou_Click.webp",
+      "englishCode": "Click",
+      "name": "卡达",
+      "sourceId": "char_328_cammou",
+      "stableId": "chess_char_1_09_a"
+    },
+    "历阵锐枪芬": {
+      "aliases": ["历阵锐枪芬"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1036_fang2_Fang the Fire-sharpened.webp",
+      "englishCode": "Fang the Fire-sharpened",
+      "name": "历阵锐枪芬",
+      "sourceId": "char_1036_fang2",
+      "stableId": "chess_char_3_21_a"
+    },
+    "可露希尔": {
+      "aliases": ["可露希尔"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4228_closur_Closure.webp",
+      "englishCode": "Closure",
+      "name": "可露希尔",
+      "sourceId": "char_4228_closur",
+      "stableId": "chess_char_5_21_a"
+    },
+    "史尔特尔": {
+      "aliases": ["史尔特尔"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_350_surtr_Surtr.webp",
+      "englishCode": "Surtr",
+      "name": "史尔特尔",
+      "sourceId": "char_350_surtr",
+      "stableId": "chess_char_6_13_a"
+    },
+    "吉星": {
+      "aliases": ["吉星"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4203_kichi_Kichisei.webp",
+      "englishCode": "Kichisei",
+      "name": "吉星",
+      "sourceId": "char_4203_kichi",
+      "stableId": "chess_char_3_17_a"
+    },
+    "哈洛德": {
+      "aliases": ["哈洛德"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4114_harold_Harold.webp",
+      "englishCode": "Harold",
+      "name": "哈洛德",
+      "sourceId": "char_4114_harold",
+      "stableId": "chess_char_2_10_a"
+    },
+    "圣聆初雪": {
+      "aliases": ["圣聆初雪"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1046_sbell2_Pramanix the Prerita.webp",
+      "englishCode": "Pramanix the Prerita",
+      "name": "圣聆初雪",
+      "sourceId": "char_1046_sbell2",
+      "stableId": "chess_char_5_07_a"
+    },
+    "地灵": {
+      "aliases": ["地灵"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_183_skgoat_Earthspirit.webp",
+      "englishCode": "Earthspirit",
+      "name": "地灵",
+      "sourceId": "char_183_skgoat",
+      "stableId": "chess_char_1_19_a"
+    },
+    "塔露拉": {
+      "aliases": ["塔露拉"],
+      "avatarUrl": null,
+      "englishCode": null,
+      "name": "塔露拉",
+      "sourceId": "char_4247_oxi",
+      "stableId": "chess_char_6_16_a"
+    },
+    "塞雷娅": {
+      "aliases": ["塞雷娅"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_202_demkni_Saria.webp",
+      "englishCode": "Saria",
+      "name": "塞雷娅",
+      "sourceId": "char_202_demkni",
+      "stableId": "chess_char_5_17_a"
+    },
+    "复奏": {
+      "aliases": ["复奏"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4031_liesel_Ripresa.webp",
+      "englishCode": "Ripresa",
+      "name": "复奏",
+      "sourceId": "char_4031_liesel",
+      "stableId": "chess_char_2_07_a"
+    },
+    "夏栎": {
+      "aliases": ["夏栎"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_492_quercu_Quercus.webp",
+      "englishCode": "Quercus",
+      "name": "夏栎",
+      "sourceId": "char_492_quercu",
+      "stableId": "chess_char_1_11_a"
+    },
+    "夕": {
+      "aliases": ["夕"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_2015_dusk_Dusk.webp",
+      "englishCode": "Dusk",
+      "name": "夕",
+      "sourceId": "char_2015_dusk",
+      "stableId": "chess_char_6_17_a"
+    },
+    "夜莺": {
+      "aliases": ["夜莺"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_179_cgbird_Nightingale.webp",
+      "englishCode": "Nightingale",
+      "name": "夜莺",
+      "sourceId": "char_179_cgbird",
+      "stableId": "chess_char_4_22_a"
+    },
+    "奥尔佳": {
+      "aliases": ["奥尔佳"],
+      "avatarUrl": null,
+      "englishCode": null,
+      "name": "奥尔佳",
+      "sourceId": "char_4245_alga",
+      "stableId": "chess_char_3_26_a"
+    },
+    "奥斯塔": {
+      "aliases": ["奥斯塔"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_346_aosta_Aosta.webp",
+      "englishCode": "Aosta",
+      "name": "奥斯塔",
+      "sourceId": "char_346_aosta",
+      "stableId": "chess_char_2_08_a"
+    },
+    "妮芙": {
+      "aliases": ["妮芙"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4146_nymph_Nymph.webp",
+      "englishCode": "Nymph",
+      "name": "妮芙",
+      "sourceId": "char_4146_nymph",
+      "stableId": "chess_char_6_10_a"
+    },
+    "安哲拉": {
+      "aliases": ["安哲拉"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_218_cuttle_Andreana.webp",
+      "englishCode": "Andreana",
+      "name": "安哲拉",
+      "sourceId": "char_218_cuttle",
+      "stableId": "chess_char_2_24_a"
+    },
+    "安洁莉娜": {
+      "aliases": ["安洁莉娜"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_291_aglina_Angelina.webp",
+      "englishCode": "Angelina",
+      "name": "安洁莉娜",
+      "sourceId": "char_291_aglina",
+      "stableId": "chess_char_4_25_a"
+    },
+    "宴": {
+      "aliases": ["宴"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_337_utage_Utage.webp",
+      "englishCode": "Utage",
+      "name": "宴",
+      "sourceId": "char_337_utage",
+      "stableId": "chess_char_2_16_a"
+    },
+    "寒檀": {
+      "aliases": ["寒檀"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_341_sntlla_Santalla.webp",
+      "englishCode": "Santalla",
+      "name": "寒檀",
+      "sourceId": "char_341_sntlla",
+      "stableId": "chess_char_4_27_a"
+    },
+    "山": {
+      "aliases": ["山"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_264_f12yin_Mountain.webp",
+      "englishCode": "Mountain",
+      "name": "山",
+      "sourceId": "char_264_f12yin",
+      "stableId": "chess_char_4_19_a"
+    },
+    "帕拉斯": {
+      "aliases": ["帕拉斯"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_485_pallas_Pallas.webp",
+      "englishCode": "Pallas",
+      "name": "帕拉斯",
+      "sourceId": "char_485_pallas",
+      "stableId": "chess_char_6_20_a"
+    },
+    "幽灵鲨": {
+      "aliases": ["幽灵鲨"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_143_ghost_Specter.webp",
+      "englishCode": "Specter",
+      "name": "幽灵鲨",
+      "sourceId": "char_143_ghost",
+      "stableId": "chess_char_1_03_a"
+    },
+    "异客": {
+      "aliases": ["异客"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_472_pasngr_Passenger.webp",
+      "englishCode": "Passenger",
+      "name": "异客",
+      "sourceId": "char_472_pasngr",
+      "stableId": "chess_char_4_24_a"
+    },
+    "引星棘刺": {
+      "aliases": ["引星棘刺"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1039_thorn2_Thorns the Lodestar.webp",
+      "englishCode": "Thorns the Lodestar",
+      "name": "引星棘刺",
+      "sourceId": "char_1039_thorn2",
+      "stableId": "chess_char_6_01_a"
+    },
+    "归溟幽灵鲨": {
+      "aliases": ["归溟幽灵鲨"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1023_ghost2_Specter the Unchained.webp",
+      "englishCode": "Specter the Unchained",
+      "name": "归溟幽灵鲨",
+      "sourceId": "char_1023_ghost2",
+      "stableId": "chess_char_4_10_a"
+    },
+    "忍冬": {
+      "aliases": ["忍冬"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4026_vulpis_Vulpisfoglia.webp",
+      "englishCode": "Vulpisfoglia",
+      "name": "忍冬",
+      "sourceId": "char_4026_vulpis",
+      "stableId": "chess_char_3_13_a"
+    },
+    "怒潮凛冬": {
+      "aliases": ["怒潮凛冬"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1051_headb2_Zima the Raging Tide.webp",
+      "englishCode": "Zima the Raging Tide",
+      "name": "怒潮凛冬",
+      "sourceId": "char_1051_headb2",
+      "stableId": "chess_char_5_02_a"
+    },
+    "慕斯": {
+      "aliases": ["慕斯"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_185_frncat_Mousse.webp",
+      "englishCode": "Mousse",
+      "name": "慕斯",
+      "sourceId": "char_185_frncat",
+      "stableId": "chess_char_1_05_a"
+    },
+    "承曦格雷伊": {
+      "aliases": ["承曦格雷伊"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1027_greyy2_Greyy the Lightningbearer.webp",
+      "englishCode": "Greyy the Lightningbearer",
+      "name": "承曦格雷伊",
+      "sourceId": "char_1027_greyy2",
+      "stableId": "chess_char_2_14_a"
+    },
+    "折光": {
+      "aliases": ["折光"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_499_kaitou_Diamante.webp",
+      "englishCode": "Diamante",
+      "name": "折光",
+      "sourceId": "char_499_kaitou",
+      "stableId": "chess_char_2_01_a"
+    },
+    "折桠": {
+      "aliases": ["折桠"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4207_branch_Веточки.webp",
+      "englishCode": "Веточки",
+      "name": "折桠",
+      "sourceId": "char_4207_branch",
+      "stableId": "chess_char_1_01_a"
+    },
+    "拉普兰德": {
+      "aliases": ["拉普兰德"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_140_whitew_Lappland.webp",
+      "englishCode": "Lappland",
+      "name": "拉普兰德",
+      "sourceId": "char_140_whitew",
+      "stableId": "chess_char_1_18_a"
+    },
+    "拜松": {
+      "aliases": ["拜松"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_325_bison_Bison.webp",
+      "englishCode": "Bison",
+      "name": "拜松",
+      "sourceId": "char_325_bison",
+      "stableId": "chess_char_1_14_a"
+    },
+    "摆渡人": {
+      "aliases": ["摆渡人"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4166_varkis_Varkáris.webp",
+      "englishCode": "Varkáris",
+      "name": "摆渡人",
+      "sourceId": "char_4166_varkis",
+      "stableId": "chess_char_1_10_a"
+    },
+    "斥罪": {
+      "aliases": ["斥罪"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4065_judge_Penance.webp",
+      "englishCode": "Penance",
+      "name": "斥罪",
+      "sourceId": "char_4065_judge",
+      "stableId": "chess_char_4_16_a"
+    },
+    "斯卡蒂": {
+      "aliases": ["斯卡蒂"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_263_skadi_Skadi.webp",
+      "englishCode": "Skadi",
+      "name": "斯卡蒂",
+      "sourceId": "char_263_skadi",
+      "stableId": "chess_char_3_11_a"
+    },
+    "旅骨": {
+      "aliases": ["旅骨"],
+      "avatarUrl": null,
+      "englishCode": null,
+      "name": "旅骨",
+      "sourceId": "char_4232_hbound",
+      "stableId": "chess_char_3_05_a"
+    },
+    "星极": {
+      "aliases": ["星极"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_274_astesi_Astesia.webp",
+      "englishCode": "Astesia",
+      "name": "星极",
+      "sourceId": "char_274_astesi",
+      "stableId": "chess_char_2_19_a"
+    },
+    "星源": {
+      "aliases": ["星源"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_135_halo_Astgenne.webp",
+      "englishCode": "Astgenne",
+      "name": "星源",
+      "sourceId": "char_135_halo",
+      "stableId": "chess_char_2_23_a"
+    },
+    "机械师": {
+      "aliases": ["机械师"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4230_mcnist_Mechanist.webp",
+      "englishCode": "Mechanist",
+      "name": "机械师",
+      "sourceId": "char_4230_mcnist",
+      "stableId": "chess_char_6_15_a"
+    },
+    "杰克": {
+      "aliases": ["杰克"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_347_jaksel_Jackie.webp",
+      "englishCode": "Jackie",
+      "name": "杰克",
+      "sourceId": "char_347_jaksel",
+      "stableId": "chess_char_1_12_a"
+    },
+    "极光": {
+      "aliases": ["极光"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_422_aurora_Aurora.webp",
+      "englishCode": "Aurora",
+      "name": "极光",
+      "sourceId": "char_422_aurora",
+      "stableId": "chess_char_3_07_a"
+    },
+    "棘刺": {
+      "aliases": ["棘刺"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_293_thorns_Thorns.webp",
+      "englishCode": "Thorns",
+      "name": "棘刺",
+      "sourceId": "char_293_thorns",
+      "stableId": "chess_char_5_04_a"
+    },
+    "森蚺": {
+      "aliases": ["森蚺"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_416_zumama_Eunectes.webp",
+      "englishCode": "Eunectes",
+      "name": "森蚺",
+      "sourceId": "char_416_zumama",
+      "stableId": "chess_char_4_08_a"
+    },
+    "歌蕾蒂娅": {
+      "aliases": ["歌蕾蒂娅"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_474_glady_Gladiia.webp",
+      "englishCode": "Gladiia",
+      "name": "歌蕾蒂娅",
+      "sourceId": "char_474_glady",
+      "stableId": "chess_char_5_09_a"
+    },
+    "水月": {
+      "aliases": ["水月"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_437_mizuki_Mizuki.webp",
+      "englishCode": "Mizuki",
+      "name": "水月",
+      "sourceId": "char_437_mizuki",
+      "stableId": "chess_char_4_11_a"
+    },
+    "水灯心": {
+      "aliases": ["水灯心"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4177_brigid_Brigid.webp",
+      "englishCode": "Brigid",
+      "name": "水灯心",
+      "sourceId": "char_4177_brigid",
+      "stableId": "chess_char_3_15_a"
+    },
+    "泡泡": {
+      "aliases": ["泡泡"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_381_bubble_Bubble.webp",
+      "englishCode": "Bubble",
+      "name": "泡泡",
+      "sourceId": "char_381_bubble",
+      "stableId": "chess_char_2_03_a"
+    },
+    "波登可": {
+      "aliases": ["波登可"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_258_podego_Podenco.webp",
+      "englishCode": "Podenco",
+      "name": "波登可",
+      "sourceId": "char_258_podego",
+      "stableId": "chess_char_2_13_a"
+    },
+    "流明": {
+      "aliases": ["流明"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4042_lumen_Lumen.webp",
+      "englishCode": "Lumen",
+      "name": "流明",
+      "sourceId": "char_4042_lumen",
+      "stableId": "chess_char_4_06_a"
+    },
+    "浊心斯卡蒂": {
+      "aliases": ["浊心斯卡蒂"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1012_skadi2_Skadi the Corrupting Heart.webp",
+      "englishCode": "Skadi the Corrupting Heart",
+      "name": "浊心斯卡蒂",
+      "sourceId": "char_1012_skadi2",
+      "stableId": "chess_char_6_03_a"
+    },
+    "海沫": {
+      "aliases": ["海沫"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4066_highmo_Highmore.webp",
+      "englishCode": "Highmore",
+      "name": "海沫",
+      "sourceId": "char_4066_highmo",
+      "stableId": "chess_char_3_04_a"
+    },
+    "涤火杰西卡": {
+      "aliases": ["涤火杰西卡"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1034_jesca2_Jessica the Liberated.webp",
+      "englishCode": "Jessica the Liberated",
+      "name": "涤火杰西卡",
+      "sourceId": "char_1034_jesca2",
+      "stableId": "chess_char_4_14_a"
+    },
+    "淬羽赫默": {
+      "aliases": ["淬羽赫默"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1031_slent2_Silence the Paradigmatic.webp",
+      "englishCode": "Silence the Paradigmatic",
+      "name": "淬羽赫默",
+      "sourceId": "char_1031_slent2",
+      "stableId": "chess_char_4_20_a"
+    },
+    "深巡": {
+      "aliases": ["深巡"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4137_udflow_Underflow.webp",
+      "englishCode": "Underflow",
+      "name": "深巡",
+      "sourceId": "char_4137_udflow",
+      "stableId": "chess_char_3_10_a"
+    },
+    "深靛": {
+      "aliases": ["深靛"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_469_indigo_Indigo.webp",
+      "englishCode": "Indigo",
+      "name": "深靛",
+      "sourceId": "char_469_indigo",
+      "stableId": "chess_char_1_08_a"
+    },
+    "渡桥": {
+      "aliases": ["渡桥"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4147_mitm_Mitm.webp",
+      "englishCode": "Mitm",
+      "name": "渡桥",
+      "sourceId": "char_4147_mitm",
+      "stableId": "chess_char_2_17_a"
+    },
+    "温蒂": {
+      "aliases": ["温蒂"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_400_weedy_Weedy.webp",
+      "englishCode": "Weedy",
+      "name": "温蒂",
+      "sourceId": "char_400_weedy",
+      "stableId": "chess_char_4_05_a"
+    },
+    "溯光星源": {
+      "aliases": ["溯光星源"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1047_halo2_Astgenne the Lightchaser.webp",
+      "englishCode": "Astgenne the Lightchaser",
+      "name": "溯光星源",
+      "sourceId": "char_1047_halo2",
+      "stableId": "chess_char_5_18_a"
+    },
+    "灰喉": {
+      "aliases": ["灰喉"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_367_swllow_GreyThroat.webp",
+      "englishCode": "GreyThroat",
+      "name": "灰喉",
+      "sourceId": "char_367_swllow",
+      "stableId": "chess_char_1_07_a"
+    },
+    "灵知": {
+      "aliases": ["灵知"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_206_gnosis_Gnosis.webp",
+      "englishCode": "Gnosis",
+      "name": "灵知",
+      "sourceId": "char_206_gnosis",
+      "stableId": "chess_char_4_09_a"
+    },
+    "烈夏": {
+      "aliases": ["烈夏"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_194_leto_Лето.webp",
+      "englishCode": "Лето",
+      "name": "烈夏",
+      "sourceId": "char_194_leto",
+      "stableId": "chess_char_1_16_a"
+    },
+    "烛煌": {
+      "aliases": ["烛煌"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1040_blaze2_Blaze the Igniting Spark.webp",
+      "englishCode": "Blaze the Igniting Spark",
+      "name": "烛煌",
+      "sourceId": "char_1040_blaze2",
+      "stableId": "chess_char_6_02_a"
+    },
+    "焰尾": {
+      "aliases": ["焰尾"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_420_flamtl_Flametail.webp",
+      "englishCode": "Flametail",
+      "name": "焰尾",
+      "sourceId": "char_420_flamtl",
+      "stableId": "chess_char_5_24_a"
+    },
+    "玛恩纳": {
+      "aliases": ["玛恩纳"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4064_mlynar_Młynar.webp",
+      "englishCode": "Młynar",
+      "name": "玛恩纳",
+      "sourceId": "char_4064_mlynar",
+      "stableId": "chess_char_4_13_a"
+    },
+    "瑕光": {
+      "aliases": ["瑕光"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_423_blemsh_Blemishine.webp",
+      "englishCode": "Blemishine",
+      "name": "瑕光",
+      "sourceId": "char_423_blemsh",
+      "stableId": "chess_char_3_12_a"
+    },
+    "瑰盐": {
+      "aliases": ["瑰盐"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4163_rosesa_Rose Salt.webp",
+      "englishCode": "Rose Salt",
+      "name": "瑰盐",
+      "sourceId": "char_4163_rosesa",
+      "stableId": "chess_char_2_20_a"
+    },
+    "白铁": {
+      "aliases": ["白铁"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4072_ironmn_Stainless.webp",
+      "englishCode": "Stainless",
+      "name": "白铁",
+      "sourceId": "char_4072_ironmn",
+      "stableId": "chess_char_4_15_a"
+    },
+    "盟约·辅助干员": {
+      "aliases": ["盟约·辅助干员"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_616_pithst_Alliance/Supportive Opertator.webp",
+      "englishCode": "Alliance/Supportive Opertator",
+      "name": "盟约·辅助干员",
+      "sourceId": "char_616_pithst",
+      "stableId": "chess_char_3_23_a"
+    },
+    "真理": {
+      "aliases": ["真理"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_195_glassb_Истина.webp",
+      "englishCode": "Истина",
+      "name": "真理",
+      "sourceId": "char_195_glassb",
+      "stableId": "chess_char_2_21_a"
+    },
+    "真言": {
+      "aliases": ["真言"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4204_mantra_Mantra.webp",
+      "englishCode": "Mantra",
+      "name": "真言",
+      "sourceId": "char_4204_mantra",
+      "stableId": "chess_char_6_09_a"
+    },
+    "矩": {
+      "aliases": ["矩"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4221_ju_Ju.webp",
+      "englishCode": "Ju",
+      "name": "矩",
+      "sourceId": "char_4221_ju",
+      "stableId": "chess_char_2_18_a"
+    },
+    "砾": {
+      "aliases": ["砾"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_237_gravel_Gravel.webp",
+      "englishCode": "Gravel",
+      "name": "砾",
+      "sourceId": "char_237_gravel",
+      "stableId": "chess_char_2_06_a"
+    },
+    "空弦": {
+      "aliases": ["空弦"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_332_archet_Archetto.webp",
+      "englishCode": "Archetto",
+      "name": "空弦",
+      "sourceId": "char_332_archet",
+      "stableId": "chess_char_3_16_a"
+    },
+    "纯烬艾雅法拉": {
+      "aliases": ["纯烬艾雅法拉"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1016_agoat2_Eyjafjalla the Hvít Aska.webp",
+      "englishCode": "Eyjafjalla the Hvít Aska",
+      "name": "纯烬艾雅法拉",
+      "sourceId": "char_1016_agoat2",
+      "stableId": "chess_char_5_01_a"
+    },
+    "维伊": {
+      "aliases": ["维伊"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4226_veen_Вий.webp",
+      "englishCode": "Вий",
+      "name": "维伊",
+      "sourceId": "char_4226_veen",
+      "stableId": "chess_char_4_04_a"
+    },
+    "维娜·维多利亚": {
+      "aliases": ["维娜·维多利亚"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1019_siege2_Vina Victoria.webp",
+      "englishCode": "Vina Victoria",
+      "name": "维娜·维多利亚",
+      "sourceId": "char_1019_siege2",
+      "stableId": "chess_char_5_14_a"
+    },
+    "缪尔赛思": {
+      "aliases": ["缪尔赛思"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_249_mlyss_Muelsyse.webp",
+      "englishCode": "Muelsyse",
+      "name": "缪尔赛思",
+      "sourceId": "char_249_mlyss",
+      "stableId": "chess_char_6_19_a"
+    },
+    "罗比菈塔": {
+      "aliases": ["罗比菈塔"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_484_robrta_Roberta.webp",
+      "englishCode": "Roberta",
+      "name": "罗比菈塔",
+      "sourceId": "char_484_robrta",
+      "stableId": "chess_char_3_19_a"
+    },
+    "耀骑士临光": {
+      "aliases": ["耀骑士临光"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1014_nearl2_Nearl the Radiant Knight.webp",
+      "englishCode": "Nearl the Radiant Knight",
+      "name": "耀骑士临光",
+      "sourceId": "char_1014_nearl2",
+      "stableId": "chess_char_6_05_a"
+    },
+    "老鲤": {
+      "aliases": ["老鲤"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_322_lmlee_Lee.webp",
+      "englishCode": "Lee",
+      "name": "老鲤",
+      "sourceId": "char_322_lmlee",
+      "stableId": "chess_char_5_19_a"
+    },
+    "耶拉": {
+      "aliases": ["耶拉"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4013_kjera_Kjera.webp",
+      "englishCode": "Kjera",
+      "name": "耶拉",
+      "sourceId": "char_4013_kjera",
+      "stableId": "chess_char_3_08_a"
+    },
+    "至简": {
+      "aliases": ["至简"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4054_malist_Minimalist.webp",
+      "englishCode": "Minimalist",
+      "name": "至简",
+      "sourceId": "char_4054_malist",
+      "stableId": "chess_char_3_25_a"
+    },
+    "艾丝黛尔": {
+      "aliases": ["艾丝黛尔"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_127_estell_Estelle.webp",
+      "englishCode": "Estelle",
+      "name": "艾丝黛尔",
+      "sourceId": "char_127_estell",
+      "stableId": "chess_char_1_02_a"
+    },
+    "艾丽妮": {
+      "aliases": ["艾丽妮"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4009_irene_Irene.webp",
+      "englishCode": "Irene",
+      "name": "艾丽妮",
+      "sourceId": "char_4009_irene",
+      "stableId": "chess_char_5_03_a"
+    },
+    "艾雅法拉": {
+      "aliases": ["艾雅法拉"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_180_amgoat_Eyjafjalla.webp",
+      "englishCode": "Eyjafjalla",
+      "name": "艾雅法拉",
+      "sourceId": "char_180_amgoat",
+      "stableId": "chess_char_4_02_a"
+    },
+    "荒芜拉普兰德": {
+      "aliases": ["荒芜拉普兰德"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1038_whitw2_Lappland the Decadenza.webp",
+      "englishCode": "Lappland the Decadenza",
+      "name": "荒芜拉普兰德",
+      "sourceId": "char_1038_whitw2",
+      "stableId": "chess_char_6_06_a"
+    },
+    "莎草": {
+      "aliases": ["莎草"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4139_papyrs_Papyrus.webp",
+      "englishCode": "Papyrus",
+      "name": "莎草",
+      "sourceId": "char_4139_papyrs",
+      "stableId": "chess_char_2_04_a"
+    },
+    "蓝毒": {
+      "aliases": ["蓝毒"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_129_bluep_Blue Poison.webp",
+      "englishCode": "Blue Poison",
+      "name": "蓝毒",
+      "sourceId": "char_129_bluep",
+      "stableId": "chess_char_2_02_a"
+    },
+    "蕾缪安": {
+      "aliases": ["蕾缪安"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4193_lemuen_Lemuen.webp",
+      "englishCode": "Lemuen",
+      "name": "蕾缪安",
+      "sourceId": "char_4193_lemuen",
+      "stableId": "chess_char_6_18_a"
+    },
+    "薇薇安娜": {
+      "aliases": ["薇薇安娜"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4098_vvana_Viviana.webp",
+      "englishCode": "Viviana",
+      "name": "薇薇安娜",
+      "sourceId": "char_4098_vvana",
+      "stableId": "chess_char_5_11_a"
+    },
+    "蛇屠箱": {
+      "aliases": ["蛇屠箱"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_150_snakek_Cuora.webp",
+      "englishCode": "Cuora",
+      "name": "蛇屠箱",
+      "sourceId": "char_150_snakek",
+      "stableId": "chess_char_2_12_a"
+    },
+    "褐果": {
+      "aliases": ["褐果"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4041_chnut_Chestnut.webp",
+      "englishCode": "Chestnut",
+      "name": "褐果",
+      "sourceId": "char_4041_chnut",
+      "stableId": "chess_char_1_15_a"
+    },
+    "角峰": {
+      "aliases": ["角峰"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_199_yak_Matterhorn.webp",
+      "englishCode": "Matterhorn",
+      "name": "角峰",
+      "sourceId": "char_199_yak",
+      "stableId": "chess_char_1_06_a"
+    },
+    "贝洛内": {
+      "aliases": ["贝洛内"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4037_demetr_Bellone.webp",
+      "englishCode": "Bellone",
+      "name": "贝洛内",
+      "sourceId": "char_4037_demetr",
+      "stableId": "chess_char_5_13_a"
+    },
+    "赫德雷": {
+      "aliases": ["赫德雷"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4088_hodrer_Hoederer.webp",
+      "englishCode": "Hoederer",
+      "name": "赫德雷",
+      "sourceId": "char_4088_hodrer",
+      "stableId": "chess_char_4_21_a"
+    },
+    "赫拉格": {
+      "aliases": ["赫拉格"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_188_helage_Hellagur.webp",
+      "englishCode": "Hellagur",
+      "name": "赫拉格",
+      "sourceId": "char_188_helage",
+      "stableId": "chess_char_4_03_a"
+    },
+    "车尔尼": {
+      "aliases": ["车尔尼"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4047_pianst_Czerny.webp",
+      "englishCode": "Czerny",
+      "name": "车尔尼",
+      "sourceId": "char_4047_pianst",
+      "stableId": "chess_char_3_01_a"
+    },
+    "远牙": {
+      "aliases": ["远牙"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_430_fartth_Fartooth.webp",
+      "englishCode": "Fartooth",
+      "name": "远牙",
+      "sourceId": "char_430_fartth",
+      "stableId": "chess_char_4_12_a"
+    },
+    "迷迭香": {
+      "aliases": ["迷迭香"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_391_rosmon_Rosmontis.webp",
+      "englishCode": "Rosmontis",
+      "name": "迷迭香",
+      "sourceId": "char_391_rosmon",
+      "stableId": "chess_char_5_15_a"
+    },
+    "逻各斯": {
+      "aliases": ["逻各斯"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4133_logos_Logos.webp",
+      "englishCode": "Logos",
+      "name": "逻各斯",
+      "sourceId": "char_4133_logos",
+      "stableId": "chess_char_6_08_a"
+    },
+    "遥": {
+      "aliases": ["遥"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4202_haruka_Haruka.webp",
+      "englishCode": "Haruka",
+      "name": "遥",
+      "sourceId": "char_4202_haruka",
+      "stableId": "chess_char_6_11_a"
+    },
+    "酒神": {
+      "aliases": ["酒神"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1042_phatm2_Tragodia.webp",
+      "englishCode": "Tragodia",
+      "name": "酒神",
+      "sourceId": "char_1042_phatm2",
+      "stableId": "chess_char_6_07_a"
+    },
+    "野鬃": {
+      "aliases": ["野鬃"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_496_wildmn_Wild Mane.webp",
+      "englishCode": "Wild Mane",
+      "name": "野鬃",
+      "sourceId": "char_496_wildmn",
+      "stableId": "chess_char_1_04_a"
+    },
+    "铃兰": {
+      "aliases": ["铃兰"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_358_lisa_Suzuran.webp",
+      "englishCode": "Suzuran",
+      "name": "铃兰",
+      "sourceId": "char_358_lisa",
+      "stableId": "chess_char_5_12_a"
+    },
+    "铸铁": {
+      "aliases": ["铸铁"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_333_sidero_Sideroca.webp",
+      "englishCode": "Sideroca",
+      "name": "铸铁",
+      "sourceId": "char_333_sidero",
+      "stableId": "chess_char_2_22_a"
+    },
+    "锏": {
+      "aliases": ["锏"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4116_blkkgt_Degenbrecher.webp",
+      "englishCode": "Degenbrecher",
+      "name": "锏",
+      "sourceId": "char_4116_blkkgt",
+      "stableId": "chess_char_6_14_a"
+    },
+    "锡人": {
+      "aliases": ["锡人"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4151_tinman_Tin Man.webp",
+      "englishCode": "Tin Man",
+      "name": "锡人",
+      "sourceId": "char_4151_tinman",
+      "stableId": "chess_char_2_15_a"
+    },
+    "阿米娅": {
+      "aliases": ["阿米娅"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_1037_amiya3_Amiya.webp",
+      "englishCode": "Amiya",
+      "name": "阿米娅",
+      "sourceId": "char_1037_amiya3",
+      "stableId": "chess_char_5_26_a"
+    },
+    "陨星": {
+      "aliases": ["陨星"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_219_meteo_Meteorite.webp",
+      "englishCode": "Meteorite",
+      "name": "陨星",
+      "sourceId": "char_219_meteo",
+      "stableId": "chess_char_1_17_a"
+    },
+    "隐德来希": {
+      "aliases": ["隐德来希"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4010_etlchi_Entelechia.webp",
+      "englishCode": "Entelechia",
+      "name": "隐德来希",
+      "sourceId": "char_4010_etlchi",
+      "stableId": "chess_char_5_16_a"
+    },
+    "雪猎": {
+      "aliases": ["雪猎"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4211_snhunt_Snow Hunter.webp",
+      "englishCode": "Snow Hunter",
+      "name": "雪猎",
+      "sourceId": "char_4211_snhunt",
+      "stableId": "chess_char_2_05_a"
+    },
+    "霍尔海雅": {
+      "aliases": ["霍尔海雅"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4027_heyak_Ho'olheyak.webp",
+      "englishCode": "Ho'olheyak",
+      "name": "霍尔海雅",
+      "sourceId": "char_4027_heyak",
+      "stableId": "chess_char_4_18_a"
+    },
+    "霜叶": {
+      "aliases": ["霜叶"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_193_frostl_Frostleaf.webp",
+      "englishCode": "Frostleaf",
+      "name": "霜叶",
+      "sourceId": "char_193_frostl",
+      "stableId": "chess_char_1_13_a"
+    },
+    "青枳": {
+      "aliases": ["青枳"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_488_buildr_Poncirus.webp",
+      "englishCode": "Poncirus",
+      "name": "青枳",
+      "sourceId": "char_488_buildr",
+      "stableId": "chess_char_3_27_a"
+    },
+    "风丸": {
+      "aliases": ["风丸"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4016_kazema_Kazemaru.webp",
+      "englishCode": "Kazemaru",
+      "name": "风丸",
+      "sourceId": "char_4016_kazema",
+      "stableId": "chess_char_3_24_a"
+    },
+    "风絮": {
+      "aliases": ["风絮"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4222_taraxa_Taraxacum.webp",
+      "englishCode": "Taraxacum",
+      "name": "风絮",
+      "sourceId": "char_4222_taraxa",
+      "stableId": "chess_char_3_06_a"
+    },
+    "魔王": {
+      "aliases": ["魔王"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4134_cetsyr_Civilight Eterna.webp",
+      "englishCode": "Civilight Eterna",
+      "name": "魔王",
+      "sourceId": "char_4134_cetsyr",
+      "stableId": "chess_char_6_12_a"
+    },
+    "鸿雪": {
+      "aliases": ["鸿雪"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4055_bgsnow_Позёмка.webp",
+      "englishCode": "Позёмка",
+      "name": "鸿雪",
+      "sourceId": "char_4055_bgsnow",
+      "stableId": "chess_char_5_23_a"
+    },
+    "黍": {
+      "aliases": ["黍"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_2025_shu_Shu.webp",
+      "englishCode": "Shu",
+      "name": "黍",
+      "sourceId": "char_2025_shu",
+      "stableId": "chess_char_5_05_a"
+    },
+    "黑键": {
+      "aliases": ["黑键"],
+      "avatarUrl": "https://static.closure.wiki/v3/charavatars/char_4046_ebnhlz_Ebenholz.webp",
+      "englishCode": "Ebenholz",
+      "name": "黑键",
+      "sourceId": "char_4046_ebnhlz",
+      "stableId": "chess_char_4_01_a"
+    }
+  },
+  "schemaVersion": 1,
+  "source": {
+    "clientData": "Kengxxiao/ArknightsGameData act3autochess@V3_1",
+    "clientVersion": "CN 79.2.0 / 2026-11-09",
+    "commit": "55f528e9fc4872388360ee85e13eca8594856204",
+    "note": "Seed crosswalk migrated from the terminal client snapshot; PRTS remains semantic authority.",
+    "repo": "https://github.com/sganggs/Stronghold-Protocol"
+  },
+  "strategies": {
+    "“神秘顾客”": {
+      "aliases": ["“神秘顾客”"],
+      "name": "“神秘顾客”",
+      "sourceId": "band_ducklord",
+      "stableId": "band_ducklord"
+    },
+    "不稳定要素": {
+      "aliases": ["不稳定要素"],
+      "name": "不稳定要素",
+      "sourceId": "band_mess",
+      "stableId": "band_mess"
+    },
+    "不融信念": {
+      "aliases": ["不融信念"],
+      "name": "不融信念",
+      "sourceId": "band_kjerag2",
+      "stableId": "band_kjerag2"
+    },
+    "专享情报": {
+      "aliases": ["专享情报"],
+      "name": "专享情报",
+      "sourceId": "band_high",
+      "stableId": "band_high"
+    },
+    "业务指标": {
+      "aliases": ["业务指标"],
+      "name": "业务指标",
+      "sourceId": "band_mlynar",
+      "stableId": "band_mlynar"
+    },
+    "东之极道": {
+      "aliases": ["东之极道"],
+      "name": "东之极道",
+      "sourceId": "band_sell",
+      "stableId": "band_sell"
+    },
+    "二重奏": {
+      "aliases": ["二重奏"],
+      "name": "二重奏",
+      "sourceId": "band_bonus",
+      "stableId": "band_bonus"
+    },
+    "人才盲盒": {
+      "aliases": ["人才盲盒"],
+      "name": "人才盲盒",
+      "sourceId": "band_harold",
+      "stableId": "band_harold"
+    },
+    "人才锁定": {
+      "aliases": ["人才锁定"],
+      "name": "人才锁定",
+      "sourceId": "band_support",
+      "stableId": "band_support"
+    },
+    "以己之长": {
+      "aliases": ["以己之长"],
+      "name": "以己之长",
+      "sourceId": "band_weakness",
+      "stableId": "band_weakness"
+    },
+    "众志合一": {
+      "aliases": ["众志合一"],
+      "name": "众志合一",
+      "sourceId": "band_amiya",
+      "stableId": "band_amiya"
+    },
+    "优等生": {
+      "aliases": ["优等生"],
+      "name": "优等生",
+      "sourceId": "band_pith",
+      "stableId": "band_pith"
+    },
+    "全力熔铸": {
+      "aliases": ["全力熔铸"],
+      "name": "全力熔铸",
+      "sourceId": "band_smith",
+      "stableId": "band_smith"
+    },
+    "全场聚焦": {
+      "aliases": ["全场聚焦"],
+      "name": "全场聚焦",
+      "sourceId": "band_evolve",
+      "stableId": "band_evolve"
+    },
+    "内部货源": {
+      "aliases": ["内部货源"],
+      "name": "内部货源",
+      "sourceId": "band_price",
+      "stableId": "band_price"
+    },
+    "出航时刻": {
+      "aliases": ["出航时刻"],
+      "name": "出航时刻",
+      "sourceId": "band_iberia",
+      "stableId": "band_iberia"
+    },
+    "利滚利": {
+      "aliases": ["利滚利"],
+      "name": "利滚利",
+      "sourceId": "band_cannot",
+      "stableId": "band_cannot"
+    },
+    "加急调派": {
+      "aliases": ["加急调派"],
+      "name": "加急调派",
+      "sourceId": "band_emperor",
+      "stableId": "band_emperor"
+    },
+    "协力共进": {
+      "aliases": ["协力共进"],
+      "name": "协力共进",
+      "sourceId": "band_fang",
+      "stableId": "band_fang"
+    },
+    "博学多通": {
+      "aliases": ["博学多通"],
+      "name": "博学多通",
+      "sourceId": "band_pepe",
+      "stableId": "band_pepe"
+    },
+    "变形同构": {
+      "aliases": ["变形同构"],
+      "name": "变形同构",
+      "sourceId": "band_damaztic",
+      "stableId": "band_damaztic"
+    },
+    "团伙行动": {
+      "aliases": ["团伙行动"],
+      "name": "团伙行动",
+      "sourceId": "band_bond",
+      "stableId": "band_bond"
+    },
+    "坚不可摧": {
+      "aliases": ["坚不可摧"],
+      "name": "坚不可摧",
+      "sourceId": "band_sarkazb",
+      "stableId": "band_sarkazb"
+    },
+    "外勤医疗": {
+      "aliases": ["外勤医疗"],
+      "name": "外勤医疗",
+      "sourceId": "band_amedic",
+      "stableId": "band_amedic"
+    },
+    "好多委托！": {
+      "aliases": ["好多委托！"],
+      "name": "好多委托！",
+      "sourceId": "band_random",
+      "stableId": "band_random"
+    },
+    "宝藏探机": {
+      "aliases": ["宝藏探机"],
+      "name": "宝藏探机",
+      "sourceId": "band_treasure",
+      "stableId": "band_treasure"
+    },
+    "崇高牺牲": {
+      "aliases": ["崇高牺牲"],
+      "name": "崇高牺牲",
+      "sourceId": "band_clementia",
+      "stableId": "band_clementia"
+    },
+    "幻画为真": {
+      "aliases": ["幻画为真"],
+      "name": "幻画为真",
+      "sourceId": "band_copy",
+      "stableId": "band_copy"
+    },
+    "广交豪杰": {
+      "aliases": ["广交豪杰"],
+      "name": "广交豪杰",
+      "sourceId": "band_yan",
+      "stableId": "band_yan"
+    },
+    "强制休整": {
+      "aliases": ["强制休整"],
+      "name": "强制休整",
+      "sourceId": "band_prepfin",
+      "stableId": "band_prepfin"
+    },
+    "得闲饮茶": {
+      "aliases": ["得闲饮茶"],
+      "name": "得闲饮茶",
+      "sourceId": "band_lmlee",
+      "stableId": "band_lmlee"
+    },
+    "御守之力": {
+      "aliases": ["御守之力"],
+      "name": "御守之力",
+      "sourceId": "band_gain",
+      "stableId": "band_gain"
+    },
+    "意志鼓舞": {
+      "aliases": ["意志鼓舞"],
+      "name": "意志鼓舞",
+      "sourceId": "band_survive",
+      "stableId": "band_survive"
+    },
+    "打包速递": {
+      "aliases": ["打包速递"],
+      "name": "打包速递",
+      "sourceId": "band_closeout",
+      "stableId": "band_closeout"
+    },
+    "无惧风雪": {
+      "aliases": ["无惧风雪"],
+      "name": "无惧风雪",
+      "sourceId": "band_ursus",
+      "stableId": "band_ursus"
+    },
+    "暴躁铁皮": {
+      "aliases": ["暴躁铁皮"],
+      "name": "暴躁铁皮",
+      "sourceId": "band_mech",
+      "stableId": "band_mech"
+    },
+    "替身娃娃": {
+      "aliases": ["替身娃娃"],
+      "name": "替身娃娃",
+      "sourceId": "band_substitute",
+      "stableId": "band_substitute"
+    },
+    "最佳品味": {
+      "aliases": ["最佳品味"],
+      "name": "最佳品味",
+      "sourceId": "band_rich",
+      "stableId": "band_rich"
+    },
+    "条文修正": {
+      "aliases": ["条文修正"],
+      "name": "条文修正",
+      "sourceId": "band_jenga",
+      "stableId": "band_jenga"
+    },
+    "正直教官": {
+      "aliases": ["正直教官"],
+      "name": "正直教官",
+      "sourceId": "band_limit",
+      "stableId": "band_limit"
+    },
+    "沙洲梦魇": {
+      "aliases": ["沙洲梦魇"],
+      "name": "沙洲梦魇",
+      "sourceId": "band_sargon",
+      "stableId": "band_sargon"
+    },
+    "流动乐章": {
+      "aliases": ["流动乐章"],
+      "name": "流动乐章",
+      "sourceId": "band_lethania",
+      "stableId": "band_lethania"
+    },
+    "消解空间": {
+      "aliases": ["消解空间"],
+      "name": "消解空间",
+      "sourceId": "band_breakaway",
+      "stableId": "band_breakaway"
+    },
+    "溃心领域": {
+      "aliases": ["溃心领域"],
+      "name": "溃心领域",
+      "sourceId": "band_dance",
+      "stableId": "band_dance"
+    },
+    "猎人战法": {
+      "aliases": ["猎人战法"],
+      "name": "猎人战法",
+      "sourceId": "band_egir",
+      "stableId": "band_egir"
+    },
+    "献身护卫": {
+      "aliases": ["献身护卫"],
+      "name": "献身护卫",
+      "sourceId": "band_protect",
+      "stableId": "band_protect"
+    },
+    "电气化！": {
+      "aliases": ["电气化！"],
+      "name": "电气化！",
+      "sourceId": "band_pudd",
+      "stableId": "band_pudd"
+    },
+    "私募基金": {
+      "aliases": ["私募基金"],
+      "name": "私募基金",
+      "sourceId": "band_fund",
+      "stableId": "band_fund"
+    },
+    "精巧设计": {
+      "aliases": ["精巧设计"],
+      "name": "精巧设计",
+      "sourceId": "band_equipment",
+      "stableId": "band_equipment"
+    },
+    "纸片替身": {
+      "aliases": ["纸片替身"],
+      "name": "纸片替身",
+      "sourceId": "band_transfer",
+      "stableId": "band_transfer"
+    },
+    "统御号令": {
+      "aliases": ["统御号令"],
+      "name": "统御号令",
+      "sourceId": "band_ioleta",
+      "stableId": "band_ioleta"
+    },
+    "自发制造": {
+      "aliases": ["自发制造"],
+      "name": "自发制造",
+      "sourceId": "band_victoria",
+      "stableId": "band_victoria"
+    },
+    "至纯凝结": {
+      "aliases": ["至纯凝结"],
+      "name": "至纯凝结",
+      "sourceId": "band_upgrade",
+      "stableId": "band_upgrade"
+    },
+    "药枚实验": {
+      "aliases": ["药枚实验"],
+      "name": "药枚实验",
+      "sourceId": "band_shield",
+      "stableId": "band_shield"
+    },
+    "重点监护": {
+      "aliases": ["重点监护"],
+      "name": "重点监护",
+      "sourceId": "band_takecare",
+      "stableId": "band_takecare"
+    },
+    "量体裁衣": {
+      "aliases": ["量体裁衣"],
+      "name": "量体裁衣",
+      "sourceId": "band_siracusa",
+      "stableId": "band_siracusa"
+    },
+    "集结指示": {
+      "aliases": ["集结指示"],
+      "name": "集结指示",
+      "sourceId": "band_jesica",
+      "stableId": "band_jesica"
+    },
+    "雪域礼赠": {
+      "aliases": ["雪域礼赠"],
+      "name": "雪域礼赠",
+      "sourceId": "band_kjerag",
+      "stableId": "band_kjerag"
+    },
+    "食腐之蝶": {
+      "aliases": ["食腐之蝶"],
+      "name": "食腐之蝶",
+      "sourceId": "band_qalaisa",
+      "stableId": "band_qalaisa"
+    },
+    "骑士团长": {
+      "aliases": ["骑士团长"],
+      "name": "骑士团长",
+      "sourceId": "band_kazimier",
+      "stableId": "band_kazimier"
+    },
+    "黑白相易": {
+      "aliases": ["黑白相易"],
+      "name": "黑白相易",
+      "sourceId": "band_yan2",
+      "stableId": "band_yan2"
+    }
+  }
+}

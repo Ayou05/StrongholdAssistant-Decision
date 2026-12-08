@@ -1,0 +1,375 @@
+diff --git a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+index 99a2809..04f88a2 100644
+--- a/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
++++ b/resource/tasks/StrongholdProtocol/StrongholdProtocol.json
+@@ -463,6 +463,14 @@
+         "algorithm": "JustReturn",
+         "specialParams": [60, 2, 3, 75, 4, 40, 3]
+     },
++    "StrongholdProtocol@ShopCostBadgeLocate": {
++        "doc": "三种商店主题共用的费用菱形轮廓。参数依次为灰度上限、最小与最大宽度、最小与最大高度、最小轮廓面积百分比。",
++        "algorithm": "OcrDetect",
++        "text": [],
++        "action": "DoNothing",
++        "roi": [120, 510, 1013, 35],
++        "specialParams": [60, 25, 29, 19, 22, 65]
++    },
+     "StrongholdProtocol@BenchDiff": {
+         "doc": "买入或换人后用变暗区域定位新增方牌。参数依次为最小灰度差、闭运算核边长、差分方块最小边长。后两项单位为像素。",
+         "algorithm": "JustReturn",
+@@ -551,12 +559,12 @@
+         "roi": [0, 681, 1, 1]
+     },
+     "StrongholdProtocol@Roi@ShopTierFrame": {
+-        "doc": "商店卡牌左上角的完整等阶方牌。x 相对卡牌中心。参数依次为合并卡位中心的距离、卡面文字与中心的最大水平距离、复核同名卡左边缘的位置容差，单位为像素。",
++        "doc": "商店卡牌左上角的完整等阶方牌。x 相对卡牌中心。参数依次为合并卡位中心的距离、卡面文字与中心的最大水平距离、复核同名卡左边缘的位置容差、盟约与姓名标签相对中心的左限和右限，单位为像素。",
+         "algorithm": "OcrDetect",
+         "text": [],
+         "action": "DoNothing",
+         "roi": [-71, 529, 26, 26],
+-        "specialParams": [12, 60, 8]
++        "specialParams": [12, 60, 8, 110, 30]
+     },
+     "StrongholdProtocol@Roi@ShopCostReread": {
+         "doc": "漏读卡牌费用时单独识别费用徽章。横坐标相对卡牌中心，纵坐标和区域大小固定。",
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index a7c2196..8b5e76c 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1007,6 +1007,40 @@ StrongholdProtocolTaskPlugin::ShopInfo StrongholdProtocolTaskPlugin::read_shop(c
+     return info;
+ }
+ 
++void StrongholdProtocolTaskPlugin::publish_shop_observation(
++    const ShopInfo& shop, int round, bool round_inferred,
++    const std::vector<ShopCard>& cards, const char* stage,
++    std::optional<int> money, const char* money_source, bool used_previous)
++{
++    // This is an observation for later decision replay, not six confirmed shop slots.
++    // The card reader returns only detected x positions, and a missing detection is unknown.
++    auto info = basic_info_with_what("StrongholdShopObservation");
++    auto& details = info["details"];
++    details["schemaVersion"] = 1;
++    details["stage"] = stage;
++    details["round"] = round;
++    details["roundSource"] = round_inferred ? "ledger" : "frame";
++    details["completeShelf"] = false;
++    details["cardSource"] = used_previous ? "frameWithPrevious" : "frame";
++    const bool money_readable = money && *money >= 0 && *money <= 99;
++    details["moneySource"] = money_readable ? money_source : "unknown";
++    if (money_readable) details["money"] = *money;
++    if (shop.upgrade_cost) details["upgradeCost"] = *shop.upgrade_cost;
++    details["maxed"] = shop.maxed;
++
++    json::array observed;
++    for (const auto& card : cards) {
++        json::object item { { "x", card.x }, { "empty", card.empty } };
++        if (card.cost >= 0) item["cost"] = card.cost;
++        if (card.tier > 0) item["tier"] = card.tier;
++        if (card.is_oper && !card.name.empty()) item["operator"] = card.name;
++        item["status"] = card.empty ? "empty" : card.is_oper && !card.name.empty() ? "namedOperator" : "unresolved";
++        observed.emplace_back(std::move(item));
++    }
++    details["observedCards"] = std::move(observed);
++    callback(AsstMsg::SubTaskExtraInfo, info);
++}
++
+ static std::vector<Rect> locate_tier_badges(const cv::Mat& image, const Rect& scan, int width, int height)
+ {
+     const auto task = Task.get("StrongholdProtocol@TierBadgeLocate");
+@@ -1059,6 +1093,38 @@ static std::vector<Rect> locate_tier_badges(const cv::Mat& image, const Rect& sc
+     return badges;
+ }
+ 
++static std::vector<int> locate_shop_cost_badges(const cv::Mat& image)
++{
++    // The cost diamonds retain the same silhouette across the shop skins,
++    // while tier badges can be squares, banners, or tilted cards.
++    const auto task = Task.get("StrongholdProtocol@ShopCostBadgeLocate");
++    if (!task || task->special_params.size() != 6 || image.empty() || image.type() != CV_8UC3) {
++        return {};
++    }
++    const auto roi = make_rect<cv::Rect>(task->roi) & cv::Rect(0, 0, image.cols, image.rows);
++    if (roi.empty()) {
++        return {};
++    }
++    const auto& p = task->special_params;
++    cv::Mat gray, dark;
++    cv::cvtColor(image(roi), gray, cv::COLOR_BGR2GRAY);
++    cv::threshold(gray, dark, p[0], 255, cv::THRESH_BINARY_INV);
++    std::vector<std::vector<cv::Point>> contours;
++    cv::findContours(dark, contours, cv::RETR_LIST, cv::CHAIN_APPROX_SIMPLE);
++    std::vector<int> centers;
++    for (const auto& contour : contours) {
++        const auto face = cv::boundingRect(contour);
++        if (face.width < p[1] || face.width > p[2] || face.height < p[3] || face.height > p[4] ||
++            cv::contourArea(contour) < face.area() * p[5] / 100.0) {
++            continue;
++        }
++        centers.emplace_back(roi.x + face.x + face.width / 2);
++    }
++    std::ranges::sort(centers);
++    centers.erase(std::unique(centers.begin(), centers.end()), centers.end());
++    return centers;
++}
++
+ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+     StrongholdProtocolTaskPlugin::read_shop_cards(const cv::Mat& image, const std::vector<ShopCard>& previous) const
+ {
+@@ -1080,13 +1146,15 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+         return std::nullopt;
+     };
+     const auto frame_task = Task.get("StrongholdProtocol@Roi@ShopTierFrame");
+-    if (results.empty() || !frame_task || frame_task->special_params.size() != 3) {
++    if (!frame_task || frame_task->special_params.size() != 5) {
+         return {};
+     }
+     const auto& tier_frame = frame_task->roi;
+     const int merge_distance = frame_task->special_params[0];
+     const int text_distance = frame_task->special_params[1];
+     const int name_distance = frame_task->special_params[2];
++    const int label_left = frame_task->special_params[3];
++    const int label_right = frame_task->special_params[4];
+     const auto cost_roi = task_roi("StrongholdProtocol@Roi@ShopCostY");
+     std::vector<ShopCard> cards;
+     auto center = [](const Rect& r) {
+@@ -1119,6 +1187,11 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+     for (const auto& frame : locate_tier_badges(image, strip, tier_frame.width, tier_frame.height)) {
+         card_xs.emplace_back(frame.x - tier_frame.x);
+     }
++    for (int x : locate_shop_cost_badges(image)) {
++        if (std::ranges::none_of(card_xs, [&](int current) { return std::abs(current - x) <= merge_distance; })) {
++            card_xs.emplace_back(x);
++        }
++    }
+     // 费用徽章在卡槽中央，可补全等阶方牌被遮住的卡位。
+     for (const auto& row : results) {
+         const int x = center(row.rect);
+@@ -1166,7 +1239,9 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+         for (const auto& tr : results) {
+             const int cx = center(tr.rect);
+             const int cy = center_y(tr.rect);
+-            if (std::abs(cx - x) > text_distance) {
++            const bool label_row = (cy >= pact_lo && cy <= pact_hi) || (cy >= name_lo2 && cy <= name_hi2);
++            const bool label_belongs_to_card = cx >= x - label_left && cx <= x + label_right;
++            if (label_row ? !label_belongs_to_card : std::abs(cx - x) > text_distance) {
+                 continue;
+             }
+             LogTrace << "shop tr card" << x << "text" << tr.text << "cx" << cx << "cy" << cy;
+@@ -1444,11 +1519,13 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     std::tuple<bool, bool, std::pair<Group, int>, bool, int> best_score;
+     for (const auto& card : cards) {
+         const bool free = card.cost == 0;
+-        if (!card.is_oper || card.empty || card.cost < 0 || card.cost > gold || (!free && card.tier < 5)) {
++        // 其他主题的卡面等阶可能未读出；先点开详情，再由购买前校验确认等阶。
++        if (!card.is_oper || card.empty || card.cost < 0 || card.cost > gold ||
++            (!free && card.tier > 0 && card.tier < 5)) {
+             continue;
+         }
+         const bool suitable = can_buy_card(board, card, ShopPhase::Maxed, slots);
+-        if (!free && !card.name.empty() && !suitable) {
++        if (!free && card.tier > 0 && !card.name.empty() && !suitable) {
+             continue;
+         }
+         const auto copies = board.purchases.find(card.name);
+@@ -1539,7 +1616,9 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+ {
+     const bool reward = phase == ShopPhase::PromotionReward;
+     const int slots = card.cost > 0 && phase != ShopPhase::Opening ? slots_left(before).value_or(-1) : -1;
+-    if ((phase == ShopPhase::FillVacancy || !card.name.empty()) && !can_buy_card(board, card, phase, slots)) {
++    const bool inspect_unknown_tier = phase == ShopPhase::Maxed && card.tier == 0;
++    if ((phase == ShopPhase::FillVacancy || (!card.name.empty() && !inspect_unknown_tier)) &&
++        !can_buy_card(board, card, phase, slots)) {
+         return PurchaseResult::Skipped;
+     }
+     const auto gold0 = card.cost == 0 ? std::nullopt : read_gold(before);
+@@ -1602,7 +1681,9 @@ StrongholdProtocolTaskPlugin::PurchaseResult StrongholdProtocolTaskPlugin::buy_o
+         }
+         const auto cards = read_shop_cards(shop);
+         const auto still_on_shelf = std::ranges::any_of(cards, [&](const ShopCard& c) {
+-            return c.is_oper && !c.empty && std::abs(c.x - card.x) < 30 && c.cost == card.cost &&
++            // The selected card may lose its name/role OCR immediately after closing the panel.
++            // The unchanged slot badge, price and balance still prove no purchase happened.
++            return !c.empty && std::abs(c.x - card.x) < 30 && c.cost == card.cost &&
+                    (c.name.empty() || c.name == selected_name || c.name == card.name);
+         });
+         return still_on_shelf ? PurchaseResult::Skipped : PurchaseResult::Failed;
+@@ -1659,7 +1740,7 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+     const BoardState& board)
+ {
+     std::optional<ShopCard> best;
+-    std::tuple<int, int, int, int> best_score {};
++    std::tuple<int, int, bool, int, int, int> best_score {};
+     const auto eligible = [&](const ShopCard& c) {
+         return c.is_oper && !c.empty && c.cost > 0 &&
+                (c.name.empty() || can_buy_card(board, c, ShopPhase::Opening, -1));
+@@ -1679,7 +1760,12 @@ std::optional<StrongholdProtocolTaskPlugin::ShopCard> StrongholdProtocolTaskPlug
+                 (opening_front_priority(first.name) > 0) + (second && opening_front_priority(second->name) > 0);
+             // 匿名卡可能在详情面板被限购，优先采用两名都已确认的组合。评分相同保留商店顺序。
+             const int known = !first.name.empty() + (second && !second->name.empty());
+-            const auto score = std::tuple { second ? 2 : 1, known, gold < 0 ? -cost : 0, melee };
++            // 同名副本不增加盟约人数。确保至少有一名前排后，优先买尚未拥有的不同干员。
++            const int new_names = (!first.name.empty() && !board.purchases.contains(first.name)) +
++                                  (second && !second->name.empty() && second->name != first.name &&
++                                   !board.purchases.contains(second->name));
++            const auto score = std::tuple { second ? 2 : 1, known, melee > 0, new_names,
++                                            gold < 0 ? -cost : 0, melee };
+             if (!best || score > best_score) {
+                 best = first;
+                 best_score = score;
+@@ -1889,9 +1975,12 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+     auto image = ctrler()->get_image();
+     auto shop = read_shop(image, board);
+     int round = shop.round.value_or(-1);
+-    if (round < 0) {
+-        // 回合号识别失败：按已完成回合 +1 推进（首回合保底为 1），不因失败卡死在同一回合
++    bool round_inferred = false;
++    if (round < 0 || round < board.round_done) {
++        // 回合号未读出或倒退：按已完成回合 +1 推进，不把 OCR 错读的旧回合重新处理。
++        LogWarn << "round OCR invalid or regressed" << round << "previous" << board.round_done;
+         round = std::max(1, board.round_done + 1);
++        round_inferred = true;
+     }
+     if (round == board.round_done) {
+         // 本回合已处理但仍停在准备界面：说明上次 ｢准备就绪｣ 未生效，
+@@ -1928,9 +2017,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         int budget = shop.gold.value_or(-1);
+         std::vector<int> failed_slots;
+         std::vector<ShopCard> previous;
++        int unreadable_shelf_retries = 0;
+         while (opening.size() < 2 && !need_exit()) {
+             const int remaining = 2 - static_cast<int>(opening.size());
+             auto cards = read_shop_cards(image, previous);
++            publish_shop_observation(shop, round, round_inferred, cards, "opening",
++                                     budget >= 0 ? std::optional(budget) : std::nullopt,
++                                     previous.empty() ? "shopReaderMayRetry" : "postActionReadMayRetry", !previous.empty());
+             const bool reward_shop = is_reward_shop(cards);
+             std::erase_if(cards, [&](const ShopCard& c) {
+                 return (reward_shop && c.cost != 0) ||
+@@ -1938,6 +2031,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             });
+             auto pick = reward_shop ? shop_pick(cards, board, 0, -1) : opening_pick(cards, budget, remaining, board);
+             if (!pick) {
++                // A single frame can miss every cost badge or label. Give the
++                // opening shelf one fresh read before treating it as unusable.
++                if (opening.empty() && cards.empty() && unreadable_shelf_retries++ < 1) {
++                    sleep(200);
++                    image = ctrler()->get_image();
++                    continue;
++                }
+                 break;
+             }
+             previous = std::move(cards);
+@@ -1978,6 +2078,12 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         reconcile_bench_copies(board);
+         shop = read_shop(image, board);
+     }
++    if (!need_exit() && empty_field && opening.empty() && board.occ.empty() &&
++        slots_left(ctrler()->get_image()) == MaxDeploymentSlots) {
++        LogError << "opening shop yielded no deployable operator; leave money and preparation to the player";
++        save_img(utils::path("debug") / utils::path("stronghold"), false);
++        return false;
++    }
+     if (!shop.maxed) {
+         // 关闭干员详情或升级后，整排商店会横移。连续两帧文字与位置一致后才使用按钮和费用。
+         const auto settled_button = [&](bool after_confirm) -> std::optional<TextRect> {
+@@ -2037,6 +2143,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             }
+             upgrade_pending = true;
+             if (!confirm.set_task_delay(150).set_retry_times(4).run()) {
++                // The button can still say "upgrade" when its cost is unreadable or
++                // unaffordable. No confirmation means no upgrade was started; keep
++                // the remaining preparation time for buying available operators.
++                upgrade_pending = false;
++                image = ctrler()->get_image();
++                shop = read_shop(image, board);
++                LogInfo << "shop upgrade unavailable; continue with operator cards";
+                 break;
+             }
+             for (int retry = 0; retry < 2 && !need_exit(); ++retry) {
+@@ -2059,7 +2172,10 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         }
+         if (!shop.maxed && !upgrade_pending && shop.gold != 0) {
+             // 剩余资金买干员（资金不跨回合，不买装备）
+-            for (const auto& card : read_shop_cards(image)) {
++            const auto cards = read_shop_cards(image);
++            publish_shop_observation(shop, round, round_inferred, cards, "afterUpgrade", shop.gold,
++                                     "shopReaderMayRetry");
++            for (const auto& card : cards) {
+                 image = ctrler()->get_image();
+                 const auto gold = read_gold(image);
+                 if (gold == 0) {
+@@ -2078,14 +2194,24 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+ 
+     if (shop.maxed) {
+         // 满级先领赠卡，再按本局偏好购买 V/VI 阶干员。
++        // 未知等阶逐卡点开核对时，一轮可能反复花数分钟检查低阶卡。
++        // 休整期有倒计时，留出时间部署并准备，而不是耗尽整轮再开战。
++        constexpr auto MaxedShopBudget = std::chrono::seconds(90);
++        const auto maxed_shop_started = std::chrono::steady_clock::now();
+         std::string last_signature;
+         std::vector<int> skipped_slots;
+         bool refreshed = false;
+         int same_count = 0;
+         for (int i = 0; i < 40 && !need_exit(); ++i) {
++            if (std::chrono::steady_clock::now() - maxed_shop_started >= MaxedShopBudget) {
++                LogWarn << "maxed shop time budget reached; deploy and ready";
++                break;
++            }
+             image = ctrler()->get_image();
+             const auto gold = read_gold(image);
+             auto cards = read_shop_cards(image);
++            publish_shop_observation(shop, round, round_inferred, cards, "maxed", gold,
++                                     "shopReaderMayRetry");
+             std::string signature;
+             for (const auto& card : cards) {
+                 signature += card.name + ":" + std::to_string(card.cost) + ",";
+@@ -2153,6 +2279,13 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+     if (m_bench_shop_unconfirmed) {
+         return false;
+     }
++    // A failed opening read must not spend the whole first round with an empty field.
++    // Stop at the shop so the player can place operators before starting combat.
++    if (!need_exit() && round == 1 && board.occ.empty() && slots_left(ctrler()->get_image()) == MaxDeploymentSlots) {
++        LogError << "first-round shop produced no deployed operators; keep preparation open";
++        save_img(utils::path("debug") / utils::path("stronghold"), false);
++        return false;
++    }
+     board.round_done = round;
+     // 等 ｢资金不足｣ 等提示消散，避免挡住准备按钮（≤1.5s）
+     for (int i = 0; i < 8 && !need_exit(); ++i) {
+@@ -3326,6 +3459,20 @@ std::optional<Point> StrongholdProtocolTaskPlugin::new_bench_slot(const cv::Mat&
+             LogTrace << "new bench slot" << *badge << "press" << pt;
+             return pt;
+         }
++        // 部分主题的高阶方牌边缘不是规则深色方框，差分能看到新牌，轮廓定位却会漏掉。
++        // 后续部署必须先点开详情核对刚买入的名字；仅凭这个坐标绝不直接拖人。
++        const auto bench = Task.get("StrongholdProtocol@Roi@BenchScan");
++        if (bench && bench->special_params.size() == 3) {
++            const int width = bench->special_params[0], height = bench->special_params[1];
++            const Rect estimated { center.x - width / 2, center.y - height / 2, width, height };
++            if (scan.contains(cv::Point(estimated.x, estimated.y)) &&
++                scan.contains(cv::Point(estimated.x + width - 1, estimated.y + height - 1))) {
++                const auto press = task_roi("StrongholdProtocol@Roi@BenchPressOffset");
++                const Point pt { estimated.x + press.x, estimated.y + press.y };
++                LogInfo << "new bench slot from verified diff, awaiting identity" << estimated << "press" << pt;
++                return pt;
++            }
++        }
+     }
+ 
+     cv::Mat diff_vis;
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index 53794a8..26fe1fb 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -157,6 +157,9 @@ private:
+     std::optional<int> read_gold(const cv::Mat& image);
+     ShopInfo read_shop(const cv::Mat& image, BoardState& board);
+     std::vector<ShopCard> read_shop_cards(const cv::Mat& image, const std::vector<ShopCard>& previous = {}) const;
++    void publish_shop_observation(const ShopInfo& shop, int round, bool round_inferred,
++                                  const std::vector<ShopCard>& cards, const char* stage,
++                                  std::optional<int> money, const char* money_source, bool used_previous = false);
+     static bool is_reward_shop(const std::vector<ShopCard>& cards);
+     static void record_promotion(BoardState& board, const ShopCard& card, std::optional<int> slots_freed);
+     static void resolve_promotion_tile(BoardState& board, const std::string& key, bool occupied);

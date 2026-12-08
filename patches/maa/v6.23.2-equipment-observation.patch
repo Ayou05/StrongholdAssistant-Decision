@@ -1,0 +1,165 @@
+diff --git a/resource/stronghold_protocol/regulation/purchase.json b/resource/stronghold_protocol/regulation/purchase.json
+index 9e3968f..c94c619 100644
+--- a/resource/stronghold_protocol/regulation/purchase.json
++++ b/resource/stronghold_protocol/regulation/purchase.json
+@@ -22,3 +22,75 @@
+     ],
+-    "forms": ["char_1037_amiya3"]
++    "forms": ["char_1037_amiya3"],
++    "equipment_names": [
++        "M3茧甲",
++        "一次性促销券",
++        "不屈弹射器",
++        "不退者之盾",
++        "不退者力场",
++        "不退者卫护系统",
++        "乌萨斯呼吸器",
++        "人事部文档",
++        "人事部记录",
++        "伊比利亚骨刺刀",
++        "伪装服",
++        "佣兵名牌",
++        "信标",
++        "加速维式重锤",
++        "动能加速器",
++        "动能单手弩",
++        "动能轰击弩",
++        "博士投影",
++        "卡西米尔竞技旗",
++        "卫戍推荐信",
++        "双模机械臂",
++        "变形同构体",
++        "叙拉古正装",
++        "可靠怀表",
++        "坚固维式重锤",
++        "坚守盾牌",
++        "多功能补剂",
++        "天马之枪",
++        "天马之盔",
++        "天马之耀",
++        "奥术法阵",
++        "定期存折",
++        "寻呼模块",
++        "战栗维式重锤",
++        "投机骰子",
++        "护盾无人机",
++        "拟态物质",
++        "歌利亚头盔",
++        "汲取者之喙",
++        "汲取者之心",
++        "汲取者之镰",
++        "源石溶剂",
++        "灵巧涡轮手套",
++        "灼燃维式重锤",
++        "炎国短刀",
++        "瓶装烈性反应",
++        "电流维式重锤",
++        "盟约之币",
++        "突袭手雷",
++        "简易通讯机",
++        "精准狙击镜",
++        "精打细算玩偶",
++        "紧急调度券",
++        "终极维式重锤",
++        "维式重锤",
++        "聚合急救箱",
++        "莱塔尼亚小鼓",
++        "萨尔贡浓茶",
++        "虹彩活血饮料",
++        "蜂鸣器",
++        "见钱眼开玩偶",
++        "谢拉格不融冰",
++        "迅捷作战粮",
++        "阿戈尔重刃",
++        "随身身份牌",
++        "雪祀之衣",
++        "驮兽储蓄罐",
++        "驱逐者瓦斯",
++        "驱逐者警棍",
++        "驱逐者防暴装备"
++    ]
+ }
+diff --git a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
+index 3db5172..8383a8a 100644
+--- a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
++++ b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.cpp
+@@ -115,2 +115,16 @@ bool asst::StrongholdProtocolConfig::parse_purchase(const json::value& json, boo
+     }
++    if (const auto entries = json.find("equipment_names")) {
++        if (!entries->is_array()) {
++            LogError << __FUNCTION__ << "equipment_names must be an array";
++            return false;
++        }
++        std::unordered_set<std::string> names;
++        for (const auto& entry : entries->as_array()) {
++            if (!entry.is_string() || entry.as_string().empty() || !names.emplace(entry.as_string()).second) {
++                LogError << __FUNCTION__ << "invalid equipment name" << entry;
++                return false;
++            }
++        }
++        m_equipment_names = std::move(names);
++    }
+     m_purchase = std::move(purchase);
+diff --git a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
+index d93a77a..52b178f 100644
+--- a/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
++++ b/src/MaaCore/Config/StrongholdProtocol/StrongholdProtocolConfig.h
+@@ -34,2 +34,4 @@ public:
+ 
++    bool is_equipment_name(const std::string& name) const { return m_equipment_names.contains(name); }
++
+     bool is_squad_blacklisted(const std::string& name) const { return m_purchase.squad_blacklist.contains(name); }
+@@ -64,2 +66,3 @@ private:
+     Purchase m_purchase;
++    std::unordered_set<std::string> m_equipment_names;
+     StrongholdTierBadgeConfig m_tier_badges;
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 30d1b64..011a208 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -1024,3 +1024,13 @@ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+     details["roundSource"] = round_inferred ? "ledger" : "frame";
+-    details["completeShelf"] = false;
++    bool six_slots = cards.size() == 6;
++    for (size_t slot = 1; slot < cards.size(); ++slot) {
++        const int gap = cards[slot].x - cards[slot - 1].x;
++        six_slots &= gap >= 145 && gap <= 180;
++    }
++    const bool complete_shelf = shop.maxed && !used_previous && six_slots &&
++        !cards.front().empty && !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
++        std::ranges::all_of(cards.begin() + 1, cards.end(), [](const ShopCard& card) {
++            return !card.empty && card.is_oper && !card.name.empty() && card.cost >= 0;
++        });
++    details["completeShelf"] = complete_shelf;
+     details["cardSource"] = used_previous ? "frameWithPrevious" : "frame";
+@@ -1033,4 +1043,6 @@ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+     json::array observed;
+-    for (const auto& card : cards) {
++    for (size_t slot = 0; slot < cards.size(); ++slot) {
++        const auto& card = cards[slot];
+         json::object item { { "x", card.x }, { "empty", card.empty } };
++        if (complete_shelf) item["shopSlot"] = static_cast<int>(slot);
+         if (card.cost >= 0) item["cost"] = card.cost;
+@@ -1038,3 +1050,5 @@ void StrongholdProtocolTaskPlugin::publish_shop_observation(
+         if (card.is_oper && !card.name.empty()) item["operator"] = card.name;
+-        item["status"] = card.empty ? "empty" : card.is_oper && !card.name.empty() ? "namedOperator" : "unresolved";
++        if (!card.is_oper && !card.equipment_name.empty()) item["equipment"] = card.equipment_name;
++        item["status"] = card.empty ? "empty" : card.is_oper && !card.name.empty() ? "namedOperator"
++            : !card.is_oper && !card.equipment_name.empty() ? "namedEquipment" : "unresolved";
+         observed.emplace_back(std::move(item));
+@@ -1268,2 +1282,7 @@ std::vector<StrongholdProtocolTaskPlugin::ShopCard>
+             }
++            else if (cy >= name_lo2 && cy <= name_hi2 && card.equipment_name.empty() &&
++                     StrongholdProtocol.is_equipment_name(tr.text)) {
++                card.equipment_name = tr.text;
++                LogTrace << "shop equipment matched" << tr.text << "card" << x;
++            }
+         }
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index 26fe1fb..da1b8b1 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -59,2 +59,3 @@ private:
+         std::string name;     // 干员名（可能为空）
++        std::string equipment_name; // 已核对目录中的装备名；不参与自动购买
+         int name_left = -1;   // 卡面全名的左边界，用于比对同一架上的卡槽

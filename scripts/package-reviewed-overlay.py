@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Make a small, checked update from one Windows portable ZIP to another."""
+
+import argparse
+import hashlib
+from pathlib import Path
+import zipfile
+
+
+MANAGED = {
+    'ASPAssistant.Core.dll', 'StrongholdAssistant.dll', 'ASSETS.md', 'NOTICE',
+    'HOST-REVISION.txt', 'UI-REVISION.txt', 'DATA-REVISION.txt',
+}
+
+
+def package(base: Path, candidate: Path, output: Path, revision: str,
+            ui_only: bool = False) -> tuple[int, str]:
+    if output.exists():
+        raise FileExistsError(output)
+    with zipfile.ZipFile(base) as old, zipfile.ZipFile(candidate) as new:
+        roots = {name.split('/', 1)[0] for name in new.namelist() if name.endswith('/StrongholdAssistant.exe')}
+        if len(roots) != 1:
+            raise ValueError('候选包缺少唯一的 Windows 启动文件')
+        root = roots.pop() + '/'
+        if root + 'StrongholdAssistant.exe' not in old.namelist():
+            raise ValueError('旧包与候选包根目录不同')
+        before = {item.filename: item for item in old.infolist()}
+        after = {item.filename: item for item in new.infolist()}
+        changed = [name for name, item in after.items() if name not in before
+                   or (item.CRC, item.file_size) != (before[name].CRC, before[name].file_size)]
+        allowed = lambda name: name.startswith(root + 'ui/') or name.startswith(root + 'data/') and name.endswith('.json') \
+            or name.removeprefix(root) in MANAGED
+        unsupported = [name for name in changed if not allowed(name)]
+        if unsupported:
+            raise ValueError(f'候选包更改了更新包未覆盖的启动或运行文件：{unsupported[:5]}')
+        if root + 'ui/index.html' not in changed:
+            raise ValueError('更新包缺少界面入口变化')
+        if ui_only:
+            if any(not (name.startswith(root + 'ui/') or name == root + 'UI-REVISION.txt')
+                   for name in changed):
+                raise ValueError('纯界面更新不能改动宿主或数据')
+        elif root + 'StrongholdAssistant.dll' not in changed:
+            raise ValueError('宿主更新包缺少主程序变化')
+        readme = (
+            f'仅适用于 {base.name}。\r\n'
+            '先完整解压旧包，再将本更新包解压到同一位置，覆盖同名文件。\r\n'
+            '当前是 Windows 实机待验收版本。重新解压旧包即可回退。\r\n'
+        )
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as result:
+            for name in changed:
+                result.writestr(name, new.read(name))
+            result.writestr(root + 'REVIEW-REVISION.txt', revision + '\r\n')
+            result.writestr(root + 'REVIEW-READ-ME.txt', readme)
+        with zipfile.ZipFile(output) as result:
+            if result.testzip() is not None or len(result.namelist()) != len(set(result.namelist())):
+                raise ValueError('更新包完整性检查失败')
+            if any(result.read(name) != new.read(name) for name in changed):
+                raise ValueError('更新包内容与候选完整包不同')
+    digest = hashlib.sha256(output.read_bytes()).hexdigest()
+    output.with_suffix(output.suffix + '.sha256').write_text(f'{digest}  {output.name}\n', encoding='ascii')
+    return len(changed), digest
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('base', type=Path)
+    parser.add_argument('candidate', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--revision', required=True)
+    parser.add_argument('--ui-only', action='store_true', help='只覆盖界面与 UI 版本标记')
+    args = parser.parse_args()
+    count, digest = package(args.base, args.candidate, args.output, args.revision, args.ui_only)
+    print(f'{args.output} ({args.output.stat().st_size} bytes; {count} changed files; SHA-256 {digest})')

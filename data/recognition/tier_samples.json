@@ -1,0 +1,1028 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "match": "android-terminal-20261201-233922",
+      "theme": "terminal",
+      "image": "docs/testing/evidence/maa-terminal-shop-capture.png",
+      "sha256": "7ba0e59d412b320caa9270e41b3dd6ba584e8c8928c63c7ec4006545fe4bf822",
+      "cards": [
+        {
+          "box": [
+            680,
+            785,
+            70,
+            62
+          ],
+          "tier": 1,
+          "kind": "item"
+        },
+        {
+          "box": [
+            925,
+            785,
+            70,
+            62
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1170,
+            785,
+            70,
+            62
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1415,
+            785,
+            70,
+            62
+          ],
+          "tier": 1,
+          "kind": "operator"
+        }
+      ],
+      "id": "android-terminal-20261201-233922-round-01"
+    },
+    {
+      "match": "android-ursus-20261201-221259",
+      "theme": "ursus",
+      "image": "docs/testing/evidence/maa-ursus-shop-no-buy.png",
+      "sha256": "e4a13c13d994641e589f49cb70db0088346d12325468b9c61bd5fc68639e8c4c",
+      "cards": [
+        {
+          "box": [
+            438,
+            765,
+            90,
+            70
+          ],
+          "tier": 3,
+          "kind": "item"
+        },
+        {
+          "box": [
+            685,
+            765,
+            90,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            930,
+            765,
+            90,
+            70
+          ],
+          "tier": 2,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1175,
+            765,
+            90,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1420,
+            765,
+            90,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ],
+      "id": "android-ursus-20261201-221259-round-01"
+    },
+    {
+      "match": "pc-closure-reference-202611",
+      "theme": "closure",
+      "image": "src/StrongholdAssistant.Tests/TestData/shop-ui100-2000x1125.png",
+      "sha256": "2be07b5f604b920495ca225b8ffd4b758dc3f4eb0a45b1dc6300aeabc146e749",
+      "cards": [
+        {
+          "box": [
+            700,
+            800,
+            96,
+            78
+          ],
+          "tier": 1,
+          "kind": "item"
+        },
+        {
+          "box": [
+            946,
+            800,
+            96,
+            78
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1190,
+            800,
+            96,
+            78
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1436,
+            800,
+            96,
+            78
+          ],
+          "tier": 1,
+          "kind": "operator"
+        }
+      ],
+      "id": "pc-closure-reference-202611-round-01"
+    },
+    {
+      "id": "android-terminal-20261201-235450-round-02",
+      "match": "android-terminal-20261201-235450",
+      "theme": "terminal",
+      "image": "docs/testing/evidence/maa-terminal-tier-round-02.png",
+      "sha256": "e644ca86265edf0b949b6872892049ae6b4d6ecab1a1e472bf942c9e726f21f5",
+      "cards": [
+        {
+          "box": [
+            430,
+            785,
+            70,
+            62
+          ],
+          "tier": 3,
+          "kind": "item"
+        },
+        {
+          "box": [
+            675,
+            785,
+            70,
+            62
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            920,
+            785,
+            70,
+            62
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1165,
+            785,
+            70,
+            62
+          ],
+          "tier": 2,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1410,
+            785,
+            70,
+            62
+          ],
+          "tier": 2,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-terminal-20261201-235450-round-04",
+      "match": "android-terminal-20261201-235450",
+      "theme": "terminal",
+      "image": "docs/testing/evidence/maa-terminal-tier-round-04.png",
+      "sha256": "fff20991f7dcd78c8b6134a6a66ea3724ad266d78ff637b23c7b7e0658b5c97c",
+      "cards": [
+        {
+          "box": [
+            430,
+            785,
+            70,
+            62
+          ],
+          "tier": 5,
+          "kind": "item"
+        },
+        {
+          "box": [
+            675,
+            785,
+            70,
+            62
+          ],
+          "tier": 2,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            920,
+            785,
+            70,
+            62
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1165,
+            785,
+            70,
+            62
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1410,
+            785,
+            70,
+            62
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-terminal-20261201-235450-round-06",
+      "match": "android-terminal-20261201-235450",
+      "theme": "terminal",
+      "image": "docs/testing/evidence/maa-terminal-tier-round-06.png",
+      "sha256": "630bb17da7c8f2d73add23b866efa0d7e77490b4aff21e7ab8eb8427e0175320",
+      "cards": [
+        {
+          "box": [
+            430,
+            785,
+            70,
+            62
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            675,
+            785,
+            70,
+            62
+          ],
+          "tier": 6,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            920,
+            785,
+            70,
+            62
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1165,
+            785,
+            70,
+            62
+          ],
+          "tier": 2,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1410,
+            785,
+            70,
+            62
+          ],
+          "tier": 4,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-terminal-20261201-235450-round-07",
+      "match": "android-terminal-20261201-235450",
+      "theme": "terminal",
+      "image": "docs/testing/evidence/maa-terminal-tier-round-07.png",
+      "sha256": "f7b1d938e79426dfe667f6252548d3509e344be4e518acda6e5e549a09c74d4e",
+      "cards": [
+        {
+          "box": [
+            430,
+            785,
+            70,
+            62
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            675,
+            785,
+            70,
+            62
+          ],
+          "tier": 5,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            920,
+            785,
+            70,
+            62
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1165,
+            785,
+            70,
+            62
+          ],
+          "tier": 6,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1410,
+            785,
+            70,
+            62
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "theme-preview-terminal-20261202",
+      "match": "theme-preview-20261202",
+      "source_kind": "theme_preview",
+      "theme": "terminal",
+      "image": "docs/testing/evidence/theme-preview-terminal-badges.png",
+      "sha256": "5b12146e82024eaf2c77aa296a493b527c3cba1731158a2c7758d1016c645f89",
+      "cards": [
+        {
+          "box": [
+            10,
+            3,
+            65,
+            65
+          ],
+          "tier": 1,
+          "kind": "item"
+        },
+        {
+          "box": [
+            210,
+            3,
+            65,
+            65
+          ],
+          "tier": 5,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            410,
+            3,
+            65,
+            65
+          ],
+          "tier": 6,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            610,
+            3,
+            65,
+            65
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            810,
+            3,
+            65,
+            65
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "theme-preview-ursus-20261202",
+      "match": "theme-preview-20261202",
+      "source_kind": "theme_preview",
+      "theme": "ursus",
+      "image": "docs/testing/evidence/theme-preview-ursus-badges.png",
+      "sha256": "3bf2828e2e849dddeec5483bea49bf7ceccd831196b5801b9a3eb41dd7feb7bd",
+      "cards": [
+        {
+          "box": [
+            10,
+            3,
+            65,
+            65
+          ],
+          "tier": 1,
+          "kind": "item"
+        },
+        {
+          "box": [
+            210,
+            3,
+            65,
+            65
+          ],
+          "tier": 5,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            410,
+            3,
+            65,
+            65
+          ],
+          "tier": 6,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            610,
+            3,
+            65,
+            65
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            810,
+            3,
+            65,
+            65
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "theme-preview-closure-20261202",
+      "match": "theme-preview-20261202",
+      "source_kind": "theme_preview",
+      "theme": "closure",
+      "image": "docs/testing/evidence/theme-preview-closure-badges.png",
+      "sha256": "d199479182372f2d5029db3130a3fbbdd85f4758293545acb5a68a0dfc863920",
+      "cards": [
+        {
+          "box": [
+            10,
+            3,
+            65,
+            65
+          ],
+          "tier": 1,
+          "kind": "item"
+        },
+        {
+          "box": [
+            210,
+            3,
+            65,
+            65
+          ],
+          "tier": 5,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            410,
+            3,
+            65,
+            65
+          ],
+          "tier": 6,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            610,
+            3,
+            65,
+            65
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            810,
+            3,
+            65,
+            65
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-closure-20261202-002216-round-01",
+      "match": "android-closure-20261202-002216",
+      "source_kind": "gameplay",
+      "theme": "closure",
+      "image": "docs/testing/evidence/maa-closure-shop-no-buy.png",
+      "sha256": "ca2e6ee4013a62bb64bf92f255cccc98755e65ee7aaffbeac055524e0c431057",
+      "cards": [
+        {
+          "box": [
+            680,
+            785,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "item"
+        },
+        {
+          "box": [
+            925,
+            785,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1170,
+            785,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1415,
+            785,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-closure-20261202-021756-round-05",
+      "match": "android-closure-20261202-021756",
+      "source_kind": "gameplay",
+      "theme": "closure",
+      "image": "docs/testing/evidence/maa-closure-round-05-shop-strip.png",
+      "sha256": "1f92d6fd3b533bc6b76cd802df62dc2744d40efdc5356c2c6bdddec4b9b65472",
+      "cards": [
+        {
+          "box": [
+            10,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "item"
+        },
+        {
+          "box": [
+            255,
+            25,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            500,
+            25,
+            75,
+            70
+          ],
+          "tier": 6,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            745,
+            25,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            990,
+            25,
+            75,
+            70
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1235,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-closure-20261202-021756-round-06",
+      "match": "android-closure-20261202-021756",
+      "source_kind": "gameplay",
+      "theme": "closure",
+      "image": "docs/testing/evidence/maa-closure-round-06-shop-strip.png",
+      "sha256": "3bbab0bbb3285b1f44dc0de3eb60db40575cb7a35397d24fc44d0bcd1ba92b39",
+      "cards": [
+        {
+          "box": [
+            10,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "item"
+        },
+        {
+          "box": [
+            255,
+            25,
+            75,
+            70
+          ],
+          "tier": 2,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            500,
+            25,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            745,
+            25,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            990,
+            25,
+            75,
+            70
+          ],
+          "tier": 4,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1235,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-closure-20261202-021756-round-07",
+      "match": "android-closure-20261202-021756",
+      "source_kind": "gameplay",
+      "theme": "closure",
+      "image": "docs/testing/evidence/maa-closure-round-07-shop-strip.png",
+      "sha256": "07595cf6243747dd3df050d69913ce1fef830d87dbc1d305b285d8c9008e881e",
+      "cards": [
+        {
+          "box": [
+            10,
+            25,
+            75,
+            70
+          ],
+          "tier": 2,
+          "kind": "item"
+        },
+        {
+          "box": [
+            255,
+            25,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            500,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            745,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            990,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1235,
+            25,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-closure-20261202-021756-round-08",
+      "match": "android-closure-20261202-021756",
+      "source_kind": "gameplay",
+      "theme": "closure",
+      "image": "docs/testing/evidence/maa-closure-round-08-shop-strip.png",
+      "sha256": "7ed237ad14a05a32e627b496edc5c35eaf54e0e89072f1766858aa230bb147e0",
+      "cards": [
+        {
+          "box": [
+            10,
+            25,
+            75,
+            70
+          ],
+          "tier": 4,
+          "kind": "item"
+        },
+        {
+          "box": [
+            255,
+            25,
+            75,
+            70
+          ],
+          "tier": 5,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            500,
+            25,
+            75,
+            70
+          ],
+          "tier": 6,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            745,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            990,
+            25,
+            75,
+            70
+          ],
+          "tier": 5,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1235,
+            25,
+            75,
+            70
+          ],
+          "tier": 1,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-closure-20261202-021756-round-09",
+      "match": "android-closure-20261202-021756",
+      "source_kind": "gameplay",
+      "theme": "closure",
+      "image": "docs/testing/evidence/maa-closure-round-09-shop-strip.png",
+      "sha256": "642624e33b469500a5e1c5f65380d9c36b872c81e7a412d2c47cb4c2a6843f3d",
+      "cards": [
+        {
+          "box": [
+            10,
+            25,
+            75,
+            70
+          ],
+          "tier": 5,
+          "kind": "item"
+        },
+        {
+          "box": [
+            255,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            500,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            745,
+            25,
+            75,
+            70
+          ],
+          "tier": 2,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            990,
+            25,
+            75,
+            70
+          ],
+          "tier": 3,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            1235,
+            25,
+            75,
+            70
+          ],
+          "tier": 5,
+          "kind": "operator"
+        }
+      ]
+    },
+    {
+      "id": "android-ursus-20261202-030242-round-01",
+      "match": "android-ursus-20261202-030242",
+      "source_kind": "gameplay",
+      "theme": "ursus",
+      "image": "docs/testing/evidence/maa-ursus-candidate-round-01-shop-strip.png",
+      "sha256": "ce844dc7c3c0b72256145cfe384d8c82955bdfbefb6ee42d9135bf20c926e210",
+      "cards": [
+        {
+          "box": [
+            10,
+            10,
+            80,
+            65
+          ],
+          "tier": 1,
+          "kind": "item"
+        },
+        {
+          "box": [
+            250,
+            10,
+            80,
+            65
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            495,
+            10,
+            80,
+            65
+          ],
+          "tier": 1,
+          "kind": "operator"
+        },
+        {
+          "box": [
+            735,
+            10,
+            80,
+            65
+          ],
+          "tier": 1,
+          "kind": "operator"
+        }
+      ]
+    }
+  ]
+}

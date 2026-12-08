@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weishu-data-etl"
+version = "0.2.0"
+description = "PRTS/Torappu data pipeline for the Weishu protocol platform"
+requires-python = ">=3.11"
+dependencies = ["lxml>=5.0"]
+
+[project.scripts]
+data-etl = "data_etl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

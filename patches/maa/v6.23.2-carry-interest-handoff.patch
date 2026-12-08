@@ -1,0 +1,56 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 6b951ac..0742b3d 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2731,6 +2731,12 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 if (!current_cards.empty()) cards = current_cards;
+                 if (current_gold) shop.gold = current_gold;
+             }
++            const bool external_hold = same_shelf && external && shop.gold &&
++                external->get("kind", std::string {}) == "hold" &&
++                external->get("money", -1) == *shop.gold && m_current_strategy == "利滚利";
++            if (external_hold) {
++                LogInfo << "external after-upgrade decision: carry funds" << decision_request << *shop.gold;
++            }
+             bool external_bought = false;
+             if (same_shelf && external && shop.gold && external->get("kind", std::string {}) == "buy" &&
+                 external->get("money", -1) == *shop.gold) {
+@@ -2753,21 +2759,25 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                     cards = read_shop_cards(image);
+                 }
+             }
+-            if (decision_request && !external_bought) {
++            if (decision_request && !external_bought && !external_hold) {
+                 LogInfo << "external after-upgrade decision declined; use MAA picker" << decision_request;
+             }
+-            for (const auto& card : cards) {
+-                image = ctrler()->get_image();
+-                const auto gold = read_gold(image);
+-                if (gold == 0) {
+-                    break;
+-                }
+-                if (!card.is_oper || card.cost < 0 || (gold && card.cost > *gold)) {
+-                    continue;
+-                }
+-                buy_and_deploy(board, card, ShopPhase::Early);
+-                if (m_bench_shop_unconfirmed) {
+-                    return false;
++            // A reviewed 利滚利 decision must keep the remaining balance for the
++            // next round. Native extra buys after a successful handoff would undo it.
++            if (!external_hold && !(external_bought && m_current_strategy == "利滚利")) {
++                for (const auto& card : cards) {
++                    image = ctrler()->get_image();
++                    const auto gold = read_gold(image);
++                    if (gold == 0) {
++                        break;
++                    }
++                    if (!card.is_oper || card.cost < 0 || (gold && card.cost > *gold)) {
++                        continue;
++                    }
++                    buy_and_deploy(board, card, ShopPhase::Early);
++                    if (m_bench_shop_unconfirmed) {
++                        return false;
++                    }
+                 }
+             }
+         }

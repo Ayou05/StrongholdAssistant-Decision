@@ -1,0 +1,55 @@
+From 01130660356e032bb79fed57ab4d488101e64788 Mon Sep 17 00:00:00 2001
+From: Ayou05 <Ayou05@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 08:51:53 +0800
+Subject: [PATCH] Report observed speedy HUD once per attempt
+
+---
+ .../Task/Stronghold/StrongholdProtocolTaskPlugin.cpp | 12 ++++++++++++
+ .../Task/Stronghold/StrongholdProtocolTaskPlugin.h   |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index afa6a02..d354598 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -91,6 +91,7 @@ bool StrongholdProtocolTaskPlugin::_run()
+ 
+     BoardState board;
+     m_opening_frame_attempt = -1;
++    m_mode_observed_attempt = -1;
+     m_bench_shop_unconfirmed = false;
+     m_last_tile.reset();
+     // 选定策略、推进到新回合或结算时刷新进度，战斗和过场保留原来的计时。
+@@ -116,6 +117,17 @@ bool StrongholdProtocolTaskPlugin::_run()
+             continue;
+         }
+         Scene scene = detect_scene(image);
++        // Battle 只会在 SimulationHud 的“极速模拟”OCR 命中后返回。
++        // 向外报告实读证据，避免把请求进入的模式当成已核对的结果。
++        const int attempt = m_attempted + 1;
++        if (scene == Scene::Battle && m_mode_observed_attempt != attempt) {
++            auto info = basic_info_with_what("StrongholdModeObserved");
++            info["details"]["attempt"] = attempt;
++            info["details"]["modeId"] = "mode_single_funny";
++            info["details"]["source"] = "SimulationHud";
++            callback(AsstMsg::SubTaskExtraInfo, info);
++            m_mode_observed_attempt = attempt;
++        }
+         if (scene != Scene::Unknown) {
+             last_in_garrison = std::chrono::steady_clock::now();
+         }
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+index 5f5afce..890b587 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.h
+@@ -308,6 +308,7 @@ private:
+     int m_cleared = 0;
+     int m_attempted = 0;
+     int m_opening_frame_attempt = -1; // 每局确认信息页只保存一张，供外部读取禁用盟约。
++    int m_mode_observed_attempt = -1;  // 每局只报告一次战斗 HUD 实读的极速模式。
+     std::string m_current_strategy;
+     bool m_bench_shop_unconfirmed = false; // 点选备战席后，商店恢复前不能按原布局操作。
+     std::optional<Point> m_last_tile;      // 最近部署的格子，朝向设置卡住时补设用
+-- 
+2.54.0 (Apple Git-156)
+

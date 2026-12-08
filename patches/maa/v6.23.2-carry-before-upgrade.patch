@@ -1,0 +1,89 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 0742b3d..afa6a02 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2579,6 +2579,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         save_img(utils::path("debug") / utils::path("stronghold"), false);
+         return false;
+     }
++    bool external_shelf_changed = false;
+     if (!shop.maxed) {
+         // 关闭干员详情或升级后，整排商店会横移。连续两帧文字与位置一致后才使用按钮和费用。
+         const auto settled_button = [&](bool after_confirm) -> std::optional<TextRect> {
+@@ -2605,6 +2606,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+             return read_shop_level(image, button.rect.x + button.rect.width / 2).value_or(0);
+         };
+         bool upgrade_pending = false;
++        bool carry_hold_before_upgrade = false;
+         auto button = settled_button(false);
+         shop = read_shop(image, board);
+         for (int i = 0; i < 8 && button && !shop.maxed && !need_exit(); ++i) {
+@@ -2659,6 +2661,50 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                     continue;
+                 }
+             }
++            if (m_external_shop_decisions && m_current_strategy == "利滚利" &&
++                visible_level >= 3 && visible_level <= 5 && shop.gold && shop.upgrade_cost &&
++                tracked_identities_complete(board) && !board.pending_deploy) {
++                const auto cards = read_shop_cards(image);
++                const bool named_shelf = cards.size() == 5 && !cards.front().empty &&
++                    !cards.front().equipment_name.empty() && cards.front().cost >= 0 &&
++                    std::ranges::all_of(cards.begin() + 1, cards.end(), [](const ShopCard& card) {
++                        return card.is_oper && !card.empty && !card.name.empty() && card.cost > 0;
++                    });
++                if (named_shelf) {
++                    const int request = ++m_shop_decision_request;
++                    publish_shop_observation(image, shop, board, round, round_inferred, cards,
++                                             "beforeUpgrade", shop.gold, "shopReaderMayRetry", false, request);
++                    const auto external = wait_external_shop_decision(request);
++                    image = ctrler()->get_image();
++                    const auto current_shop = read_shop(image, board);
++                    const auto current_cards = read_shop_cards(image);
++                    const bool same_shelf = current_shop.gold == shop.gold &&
++                        current_shop.upgrade_cost == shop.upgrade_cost && current_shop.upgrade_x &&
++                        read_shop_level(image, *current_shop.upgrade_x) == visible_level &&
++                        current_cards.size() == cards.size() &&
++                        std::ranges::equal(current_cards, cards, [](const ShopCard& now, const ShopCard& before) {
++                            return now.empty == before.empty && now.is_oper == before.is_oper &&
++                                now.name == before.name && now.equipment_name == before.equipment_name &&
++                                now.cost == before.cost && std::abs(now.x - before.x) < 30;
++                        });
++                    shop = current_shop;
++                    if (!same_shelf) {
++                        LogWarn << "before-upgrade shelf changed while waiting for advice; stop shop actions" << request;
++                        external_shelf_changed = true;
++                        break;
++                    }
++                    if (external && external->get("kind", std::string {}) == "hold" &&
++                        external->get("money", -1) == *shop.gold) {
++                        LogInfo << "external before-upgrade decision: carry funds" << request << *shop.gold;
++                        carry_hold_before_upgrade = true;
++                        break;
++                    }
++                    if (external && external->get("kind", std::string {}) == "upgrade" &&
++                        external->get("money", -1) == *shop.gold) {
++                        LogInfo << "external before-upgrade decision: upgrade" << request;
++                    }
++                }
++            }
+             if (shop.gold && shop.upgrade_cost && *shop.gold < *shop.upgrade_cost) {
+                 break;
+             }
+@@ -2700,7 +2746,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                 break;
+             }
+         }
+-        if (!shop.maxed && !upgrade_pending && shop.gold != 0) {
++        if (!shop.maxed && !upgrade_pending && !carry_hold_before_upgrade && !external_shelf_changed && shop.gold != 0) {
+             // 剩余资金买干员（资金不跨回合，不买装备）
+             auto cards = read_shop_cards(image);
+             const int observed_level = shop.upgrade_x
+@@ -2783,7 +2829,7 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         }
+     }
+ 
+-    if (shop.maxed) {
++    if (shop.maxed && !external_shelf_changed) {
+         // 满级先领赠卡，再按本局偏好购买 V/VI 阶干员。
+         // 未知等阶逐卡点开核对时，一轮可能反复花数分钟检查低阶卡。
+         // 休整期有倒计时，留出时间部署并准备，而不是耗尽整轮再开战。
