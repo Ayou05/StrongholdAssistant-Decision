@@ -32,7 +32,8 @@ class PublicDesktopSelectionTests(unittest.TestCase):
                      'tools/BadgeNightStrategyReplay/Program.cs',
                      'data/models/garrison-sp3/sp3.onnx', 'branding/icon.ico',
                      'third_party_licenses/NotoSansSC-OFL.txt',
-                     'third_party_licenses/MAA-v6.23.2-AGPL-3.0.txt', 'LICENSE.upstream'):
+                     'third_party_licenses/MAA-v6.23.2-AGPL-3.0.txt', 'LICENSE.upstream',
+                     '.github/workflows/maa-patched-windows.yml'):
             with self.subTest(path=path):
                 self.assertTrue(module.included(path))
 

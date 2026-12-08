@@ -519,6 +519,11 @@ internal static class Program
                 var round = details.TryGetProperty("round", out var roundValue) ? roundValue.GetRawText() : "null";
                 var attemptNumber = details.TryGetProperty("attempt", out var attemptField) && attemptField.TryGetInt32(out var number)
                     ? number : -1;
+                var roundNumber = details.TryGetProperty("round", out var roundField) && roundField.TryGetInt32(out var currentRound)
+                    ? currentRound : -1;
+                var confirmedRoundRefreshes = attemptNumber > 0 && roundNumber > 0 &&
+                    refreshCounts.TryGetValue((attemptNumber, roundNumber), out var refreshState) && refreshState.Exact
+                    ? refreshState.Count : (int?)null;
                 var requestId = -1;
                 var hasRequest = details.TryGetProperty("decisionRequestId", out var requestValue) &&
                     requestValue.TryGetInt32(out requestId) && requestId > 0;
@@ -549,7 +554,7 @@ internal static class Program
                     openingTask.Result.Json is { } openingJson
                         ? JsonDocument.Parse(openingJson) : null;
                 var canCompare = ShopObservationBridge.TryBuild(details, dataDirectory, out var input, out var missing,
-                    opening?.RootElement);
+                    opening?.RootElement, confirmedRoundRefreshes);
                 if (openingStatus == "opening_pending_timeout")
                 {
                     missing = ["开局识别还没完成，本次买牌退回 MAA 原流程。", ..missing];
@@ -565,6 +570,7 @@ internal static class Program
                 await writer.WriteLineAsync(JsonSerializer.Serialize(new
                 {
                     at = DateTimeOffset.UtcNow, attempt, round, stage, openingStatus, openingWaitMs, openingFrameAgeMs,
+                    confirmedRoundRefreshes,
                     responseMs = responseClock.ElapsedMilliseconds,
                     status = handoff is null ? canCompare ? "diagnostic_only" : "needs_read"
                         : handoff == "none" ? "fallback" : $"handoff_{handoff}",

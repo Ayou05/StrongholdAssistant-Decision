@@ -14,7 +14,7 @@ public static class ShopObservationBridge
     /// Returns false with actionable missing items whenever a required fact or catalog entry is absent.
     /// </summary>
     public static bool TryBuild(JsonElement observation, string dataDirectory, out string inputJson, out string[] missing,
-        JsonElement? openingRecognition = null)
+        JsonElement? openingRecognition = null, int? confirmedRoundRefreshes = null)
     {
         inputJson = "";
         var gaps = new List<string>();
@@ -215,6 +215,11 @@ public static class ShopObservationBridge
             var kjeragStrategy = strategyName == "雪域礼赠" && strategy.ValueKind == JsonValueKind.Object &&
                 S(strategy, "id") == "band_kjerag" &&
                 S(strategy, "description") == "被动效果：每回合首次购买的【谢拉格】干员消耗资金为1";
+            // This known PRTS effect may be compared in logs, but reward delivery
+            // and the fourth refresh still need game confirmation before handoff.
+            var bondDiagnostic = strategyName == "团伙行动" && strategy.ValueKind == JsonValueKind.Object &&
+                S(strategy, "id") == "band_bond" &&
+                S(strategy, "description") == "被动效果：每回合内主动刷新4次调度中心后，获得1名【叙拉古】干员（等阶不高于当前调度中心），每回合至多触发1次";
             if (carryStrategy && !inactiveInSpeedy) rule = "carry";
             if (inactiveInSpeedy)
                 gaps.Add($"策略「{strategyName}」不属于极速模拟，需核对当前模式与策略识别。");
@@ -226,11 +231,12 @@ public static class ShopObservationBridge
                 economy = new { round, money, startMoney = (int?)null, level, upgradeCost,
                     readAt = DateTimeOffset.UtcNow.ToString("O"), next = (int?)null, extra = 0, incomes = Array.Empty<object>(), rule },
                 facts = new { shelfComplete = true, visibleOffers = offers, money, round, rosterFresh = true,
-                    benchFull, refreshCost, freeRefresh = refreshCost == 0, thirdCopies = thirds, secondCopies = seconds,
+                    benchFull, refreshCost, freeRefresh = refreshCost == 0, confirmedRoundRefreshes,
+                    thirdCopies = thirds, secondCopies = seconds,
                     confirmedOpeningSecond = openingVacancyValid,
                     targetLineupId = (string?)null },
                 field = new { round, units }, operators = catalog, covenants, blockedBonds,
-                strategyId = !inactiveInSpeedy && (neutralStrategy || carryStrategy || kjeragStrategy)
+                strategyId = !inactiveInSpeedy && (neutralStrategy || carryStrategy || kjeragStrategy || bondDiagnostic)
                     ? S(strategy, "id") : null
             };
             inputJson = JsonSerializer.Serialize(input, JsonOptions);

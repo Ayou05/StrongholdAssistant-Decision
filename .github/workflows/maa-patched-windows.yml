@@ -1,0 +1,115 @@
+name: Patched MAA Windows test bundle
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fork
+      - uses: actions/checkout@v4
+        with:
+          repository: MaaAssistantArknights/MaaAssistantArknights
+          ref: v6.23.2
+          path: maa-source
+          submodules: false
+      - name: Normalize MAA source line endings for patches
+        shell: bash
+        working-directory: maa-source
+        run: |
+          git config core.autocrlf false
+          git checkout-index --force --all
+      - name: Fetch MAA build dependencies
+        shell: bash
+        working-directory: maa-source
+        run: |
+          bash ./.github/scripts/sync-optional-submodules.sh --init --depth 1 src/MaaUtils 3rdparty/EmulatorExtras
+          python tools/maadeps-download.py x64-windows
+      - name: Apply reviewed Stronghold patches
+        shell: bash
+        working-directory: maa-source
+        run: |
+          python ../fork/scripts/apply-maa-windows-patches.py .
+          python ../fork/scripts/check-maa-equipment-catalog.py ../fork/data/equipment.json resource/stronghold_protocol/regulation/purchase.json
+      - name: Build patched MaaCore
+        shell: pwsh
+        working-directory: maa-source
+        run: |
+          cmake -B build --preset windows-x64
+          cmake --build --preset windows-x64-Release --target MaaCore --parallel $env:NUMBER_OF_PROCESSORS
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build BadgeNight
+        shell: pwsh
+        run: |
+          python fork/scripts/check-badge-decision-bundle.py
+          dotnet publish fork/src/StrongholdAssistant.BadgeNight -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o bundle
+      - name: Verify strategy progress attribution
+        shell: pwsh
+        run: dotnet run --project fork/tools/BadgeNightStrategyReplay/BadgeNightStrategyReplay.csproj -c Release
+      - name: Build opening information recognizer
+        shell: pwsh
+        run: |
+          dotnet publish fork/src/StrongholdAssistant.OpeningRecognizer -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o bundle/recognizer
+          Get-ChildItem bundle/recognizer/runtimes -Directory | Where-Object Name -ne 'win-x64' | Remove-Item -Recurse -Force
+      - name: Assemble patched portable bundle
+        shell: pwsh
+        run: |
+          New-Item bundle/data/model/ocr -ItemType Directory -Force | Out-Null
+          Copy-Item fork/data/operators.json, fork/data/covenants.json, fork/data/covenant_ids.json, fork/data/codex_extra.json, fork/data/bosses.json, fork/data/strategies.json bundle/data/
+          Copy-Item fork/data/model/ocr/* bundle/data/model/ocr/
+          $url = 'https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.23.2/MAA-v6.23.2-win-x64.zip'
+          Invoke-WebRequest $url -OutFile maa-official.zip
+          $actual = (Get-FileHash maa-official.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne 'a368dea09acca7c4ea2ad85cab0ba7c196c0b15b4bf2f5e023cf1552e42df6b3') { throw 'Official MAA archive checksum mismatch' }
+          Expand-Archive maa-official.zip -DestinationPath bundle/maa-patched
+          $root = Get-ChildItem bundle/maa-patched -Filter MaaCore.dll -Recurse | Select-Object -First 1 -ExpandProperty DirectoryName
+          if (-not $root) { throw 'Official MAA archive has no MaaCore.dll' }
+          $core = Get-ChildItem maa-source/build -Filter MaaCore.dll -Recurse | Where-Object { $_.FullName -match 'Release' } | Select-Object -First 1
+          if (-not $core) { throw 'Patched MaaCore.dll not built' }
+          Copy-Item $core.FullName (Join-Path $root 'MaaCore.dll') -Force
+          Set-Content (Join-Path $root 'STRONGHOLD-EXTERNAL-SHOP-V1') 'External shop request v1; opt-in only.' -Encoding ascii
+          Copy-Item maa-source/resource/tasks/StrongholdProtocol/StrongholdProtocol.json (Join-Path $root 'resource/tasks/StrongholdProtocol/StrongholdProtocol.json') -Force
+          Copy-Item maa-source/resource/stronghold_protocol/regulation/purchase.json (Join-Path $root 'resource/stronghold_protocol/regulation/purchase.json') -Force
+          $relative = [IO.Path]::GetRelativePath((Resolve-Path bundle/maa-patched).Path, $root)
+          $lines = @('@echo off', 'cd /d "%~dp0"', ('BadgeNight.exe --maa-dir "%~dp0maa-patched\{0}" %*' -f $relative))
+          $lines | Set-Content bundle/Run-Patched-BadgeNight.cmd -Encoding ascii
+          Copy-Item fork/scripts/overnight/带补丁测试包说明.md bundle/
+          Get-FileHash (Join-Path $root 'MaaCore.dll') -Algorithm SHA256 | Format-List | Out-File bundle/PATCHED-CORE-SHA256.txt
+      - name: Verify bundled executable uses patched MAA
+        shell: pwsh
+        working-directory: bundle
+        run: |
+          $output = & ./BadgeNight.exe --prepare-only 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $output -notmatch 'maa-patched') { throw "Bundled MAA was not selected: $output" }
+      - name: Verify native opening recognition
+        shell: pwsh
+        run: |
+          $frame = 'fork/src/StrongholdAssistant.Tests/TestData/ban-sample-2-1920x1080.png'
+          if (Test-Path $frame) {
+            & ./bundle/recognizer/OpeningRecognizer.exe $frame opening-smoke.json bundle/data
+            if ($LASTEXITCODE -ne 0) { throw "Opening recognition failed: $(Get-Content opening-smoke.json -Raw)" }
+            $result = Get-Content opening-smoke.json -Raw | ConvertFrom-Json
+            if (-not $result.result -or $result.failure -or $result.result.CoreCovenants.Count -ne 10 -or $result.result.AdditionalCovenants.Count -ne 16) { throw 'Opening recognition did not return the complete covenant pool' }
+            $actualCoreBans = @($result.result.CoreCovenants | Where-Object { $_.IsBanned } | ForEach-Object Name | Sort-Object)
+            $expectedCoreBans = @('维多利亚', '阿戈尔', '叙拉古', '乌萨斯', '莱塔尼亚') | Sort-Object
+            $actualExtraBans = @($result.result.AdditionalCovenants | Where-Object { $_.IsBanned } | ForEach-Object Name | Sort-Object)
+            $expectedExtraBans = @('精准', '助力', '不屈', '聚合', '奥术') | Sort-Object
+            if (Compare-Object $actualCoreBans $expectedCoreBans) { throw 'Opening core covenant ban states differ from the saved frame' }
+            if (Compare-Object $actualExtraBans $expectedExtraBans) { throw 'Opening extra covenant ban states differ from the saved frame' }
+          } else {
+            Write-Host 'Private game frame absent; native image recognition smoke skipped.'
+          }
+      - name: Verify bundled shop reference data
+        shell: pwsh
+        run: dotnet run --project fork/tools/tests/ShopObservationBridgeSmoke -- bundle/data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patched-maa-badge-night-windows
+          path: bundle/
+          retention-days: 7

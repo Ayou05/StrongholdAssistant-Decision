@@ -1,7 +1,12 @@
 {
-  "source_head": "552c7ee198225a5b3d206a39781a4dfec3031bad",
+  "source_head": "90a0180904b76e2624c89c25e16b0b42427b465d",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
+    {
+      "path": ".github/workflows/maa-patched-windows.yml",
+      "size": 7153,
+      "sha256": "f1aee516914c8c3a16ae44470c77ccf8c93c2b9b0a736131ed48085b9a8654e3"
+    },
     {
       "path": ".gitignore",
       "size": 192,
@@ -12369,8 +12374,8 @@
     },
     {
       "path": "scripts/prepare-public-desktop-source.py",
-      "size": 10032,
-      "sha256": "b791cdd7eddeff81825509d71f88ceb443715408c85e774df3259da67499c87d"
+      "size": 10081,
+      "sha256": "dc5050e2d51400e8eb5d8904f58e8a531ac5bcce2bf856737a3b2dce1dcfec5e"
     },
     {
       "path": "scripts/prepare-public-source.py",
@@ -13274,8 +13279,8 @@
     },
     {
       "path": "src/StrongholdAssistant.BadgeNight/Program.cs",
-      "size": 51840,
-      "sha256": "ea40d1a1aee25757e315b9a561453dc39c5f187ddfa68e05baaa7170a1769581"
+      "size": 52346,
+      "sha256": "408320be21adee810b15d5a9cbeb5ec9f8ea52874b2b05239e6ee8e1a52663c5"
     },
     {
       "path": "src/StrongholdAssistant.BadgeNight/ShopExecutionLedger.cs",
@@ -13284,8 +13289,8 @@
     },
     {
       "path": "src/StrongholdAssistant.BadgeNight/ShopObservationBridge.cs",
-      "size": 25255,
-      "sha256": "6fd99bbb73174a1b37f7d878da0ef2696fb6fae31ca1b5a5c0e3b17deb18ba1a"
+      "size": 25895,
+      "sha256": "2ea915eaa7e12f158a5de95054a2f752441ec9470e87e6b81c0495c8017644c1"
     },
     {
       "path": "src/StrongholdAssistant.BadgeNight/StrategyLedger.cs",
@@ -24429,8 +24434,8 @@
     },
     {
       "path": "tools/tests/check-refresh-action-ledger.py",
-      "size": 2245,
-      "sha256": "a5a501b626ff14c1f780f9e47e7da7f8400c7219d2b26400b1a621fe21b42cde"
+      "size": 5458,
+      "sha256": "2a5486a90d7341725b13221f433259580fd6f5b9a252647f4cf333bfdbbf208f"
     },
     {
       "path": "tools/tests/check_maa_refresh_cost_frames.py",
@@ -24499,8 +24504,8 @@
     },
     {
       "path": "tools/tests/test_prepare_public_desktop_source.py",
-      "size": 2906,
-      "sha256": "e3918e6a5c6ba605fbf19dcc404662d228e38deddb98ad0f665c390f59713b46"
+      "size": 2972,
+      "sha256": "dc22e8c754c2a7b60f6eea9c1efb260e3b5cd302e51c6f7a95b27a21268746ea"
     },
     {
       "path": "tools/tests/test_prepare_public_source.py",

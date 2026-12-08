@@ -22,6 +22,7 @@ ROOT_FILES = {
     ".gitignore", "ASSETS.md", "Directory.Build.props", "LICENSE",
     "LICENSE.upstream", "NOTICE", "StrongholdAssistant.sln",
     "branding/icon.ico",
+    ".github/workflows/maa-patched-windows.yml",
 }
 SOURCE_ROOTS = (
     "data/", "scripts/", "tools/", "patches/maa/", "installer/",
