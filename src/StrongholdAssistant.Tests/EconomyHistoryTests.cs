@@ -212,7 +212,7 @@ public sealed class EconomyHistoryTests : IDisposable
     {
         int? Basis(int round) => round switch { 1 => 4, 2 => 6, 3 => 8, _ => null };
         var e = new Economy(1, 5, 7, 1, 5, "", null, 0, [], null, "none");
-        Assert.Equal(2, HostApi.Predict(e, null, Basis).Extra);
+        Assert.Equal(3, HostApi.Predict(e, null, Basis).Extra);
         Assert.Equal(6, HostApi.Predict(e, null, Basis).Next);
         Assert.Equal(12, HostApi.Predict(e, "band_cannot", Basis).Next);
         Assert.Equal(10, HostApi.Predict(e with { Money = 4 }, "band_cannot", Basis).Next);
@@ -234,7 +234,8 @@ public sealed class EconomyHistoryTests : IDisposable
         Assert.Equal(new[] {
             new IncomeSource("精打细算玩偶", "equipment", "each", 1, 2),
             new IncomeSource("见钱眼开玩偶", "equipment", "once", 2, 4),
-            new IncomeSource("波登可", "sell", "once", 1, 2)
+            new IncomeSource("波登可", "sell", "once", 1, 2),
+            new IncomeSource("褐果", "sell", "once", 1, 2)
         }, api.Catalog.GetProperty("incomeSources").Deserialize<IncomeSource[]>(HostApi.JsonOptions));
         // 收入命令只需要当前回合；录入开局还会异步发布与收入无关的策略建议事件。
         Read(api, 1, 4);
