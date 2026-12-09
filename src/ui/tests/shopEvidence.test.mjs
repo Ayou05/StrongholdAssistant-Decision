@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { confirmedAvailableCovenants, reviewedVisibleRouteCards, reviewedVisibleThirdCopy, routeFreeShopFacts, shopAdviceContext } from '../src/lib/shopEvidence.ts'
+import { confirmedAvailableCovenants, freshShopFacts, reviewedVisibleRouteCards, reviewedVisibleThirdCopy, routeFreeShopFacts, shopAdviceContext } from '../src/lib/shopEvidence.ts'
 import { openShopDecision } from '../src/lib/openShopDecision.ts'
 
 test('an unusable guide does not block a same-target, observed shop choice', () => {
@@ -87,4 +87,13 @@ test('shop advice context changes with decision inputs but not a repeated HUD re
   assert.notEqual(shopAdviceContext({ ...base, strategyId: 'strategy-b' }), key)
   assert.notEqual(shopAdviceContext({ ...base, bannedOperators: ['guard-a'] }), key)
   assert.notEqual(shopAdviceContext({ ...base, economy: { ...base.economy, level: 3 } }), key)
+})
+
+test('shop details withdraw purchase hints when the HUD read expires', () => {
+  const now = Date.parse('2026-12-09T12:00:00.000Z')
+  const advice = { facts: { round: 6, money: 4, visibleOffers: [{ shopSlot: 0, name: '甲', price: 2 }] } }
+  const economy = { round: 6, money: 4, readAt: new Date(now - 19_999).toISOString() }
+  assert.equal(freshShopFacts(advice, economy, now)?.visibleOffers?.[0].name, '甲')
+  assert.equal(freshShopFacts(advice, economy, now + 1), null)
+  assert.equal(freshShopFacts(advice, { ...economy, readAt: 'invalid' }, now), null)
 })
