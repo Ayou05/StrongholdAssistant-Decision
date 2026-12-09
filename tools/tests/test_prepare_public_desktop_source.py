@@ -13,6 +13,7 @@ class PublicDesktopSelectionTests(unittest.TestCase):
     def test_public_ci_builds_auxiliary_desktop_tools(self):
         self.assertIn('npm run check --prefix src/ui', module.SOURCE_CHECK)
         self.assertIn('Replay interface decisions', module.SOURCE_CHECK)
+        self.assertIn('Replay collected match summary', module.SOURCE_CHECK)
         self.assertIn('dotnet build StrongholdAssistant.sln -c Release', module.SOURCE_CHECK)
         self.assertIn('./scripts/Check-WindowsRuntime.ps1', module.SOURCE_CHECK)
         self.assertIn('Run source-only decision and catalog tests', module.SOURCE_CHECK)

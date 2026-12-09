@@ -28,6 +28,8 @@ jobs:
       - name: Replay interface decisions
         working-directory: src/ui
         run: node --test
+      - name: Replay collected match summary
+        run: python -m unittest tools.tests.test_summarize_collection tools.tests.test_prepare_public_desktop_source
       - name: Compile desktop source
         run: dotnet build StrongholdAssistant.sln -c Release
       - name: Smoke Windows interface and native OCR without game
