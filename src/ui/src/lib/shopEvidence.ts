@@ -23,6 +23,14 @@ export function currentShopFacts(advice: ShopAdvice | null, economy: Economy | n
 
 type ShopFacts = NonNullable<ShopAdvice['facts']>
 
+/** If a tracked guide is unusable, keep the observed shelf available for a
+ * route-free, current-turn choice. A shelf read for another target is stale. */
+export function routeFreeShopFacts(facts: ShopFacts | null, targetId: string | null,
+  targetUsable: boolean): ShopFacts | null {
+  if (!facts || (targetId !== null && targetUsable) || facts.targetLineupId !== targetId) return null
+  return { ...facts, targetLineupId: null }
+}
+
 /** Facts can outlive a catalog refresh; only show purchase-shaped hints for reviewed operators on this shelf. */
 export function reviewedVisibleThirdCopy(facts: ShopFacts | null, operators: readonly Operator[]) {
   if (!facts || facts.rosterFresh !== true || facts.shelfComplete !== true) return null
