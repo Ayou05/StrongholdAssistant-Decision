@@ -11,7 +11,7 @@ import zipfile
 MANAGED = {
     'ASPAssistant.Core.dll', 'StrongholdAssistant.dll', 'ASSETS.md', 'NOTICE',
     'HOST-REVISION.txt', 'UI-REVISION.txt', 'DATA-REVISION.txt',
-    'UI-BUILD-RECEIPT.json',
+    'UI-BUILD-RECEIPT.json', 'CANDIDATE-READ-ME.txt',
 }
 
 
