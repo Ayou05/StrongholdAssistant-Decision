@@ -1,11 +1,11 @@
 {
-  "source_head": "f68f3d83317da94458e560c2dfbbeddb690af6de",
+  "source_head": "ab2e0974a310bdb28e541a7e3dc6b5ccd21dcbea",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
       "path": ".github/workflows/maa-patched-windows.yml",
-      "size": 7185,
-      "sha256": "7abe28eb1728c19f13542eef24e0779571742433568bfa91b212928dd2e526f9"
+      "size": 8473,
+      "sha256": "16189caa0ea02a596fe091d58c599a5ef4110c32a65fb07e6c569e2fcefcf577"
     },
     {
       "path": ".gitignore",

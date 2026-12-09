@@ -64,7 +64,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item bundle/data/model/ocr -ItemType Directory -Force | Out-Null
-          Copy-Item fork/data/operators.json, fork/data/covenants.json, fork/data/covenant_ids.json, fork/data/codex_extra.json, fork/data/bosses.json, fork/data/strategies.json bundle/data/
+          Copy-Item fork/data/operators.json, fork/data/operator_profiles.json, fork/data/covenants.json, fork/data/covenant_ids.json, fork/data/codex_extra.json, fork/data/bosses.json, fork/data/strategies.json bundle/data/
           Copy-Item fork/data/model/ocr/* bundle/data/model/ocr/
           $url = 'https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v6.23.2/MAA-v6.23.2-win-x64.zip'
           Invoke-WebRequest $url -OutFile maa-official.zip
@@ -79,11 +79,26 @@ jobs:
           Set-Content (Join-Path $root 'STRONGHOLD-EXTERNAL-SHOP-V1') 'External shop request v1; opt-in only.' -Encoding ascii
           Copy-Item maa-source/resource/tasks/StrongholdProtocol/StrongholdProtocol.json (Join-Path $root 'resource/tasks/StrongholdProtocol/StrongholdProtocol.json') -Force
           Copy-Item maa-source/resource/stronghold_protocol/regulation/purchase.json (Join-Path $root 'resource/stronghold_protocol/regulation/purchase.json') -Force
+          Copy-Item maa-source/resource/stronghold_protocol/regulation/tier_badges.json (Join-Path $root 'resource/stronghold_protocol/regulation/tier_badges.json') -Force
           $relative = [IO.Path]::GetRelativePath((Resolve-Path bundle/maa-patched).Path, $root)
           $lines = @('@echo off', 'cd /d "%~dp0"', ('BadgeNight.exe --maa-dir "%~dp0maa-patched\{0}" %*' -f $relative))
           $lines | Set-Content bundle/Run-Patched-BadgeNight.cmd -Encoding ascii
           Copy-Item fork/scripts/overnight/带补丁测试包说明.md bundle/
+          Copy-Item fork/scripts/overnight/Collect-BadgeNight-Report.cmd bundle/
+          Copy-Item fork/LICENSE, fork/LICENSE.upstream, fork/NOTICE, fork/ASSETS.md bundle/
           Get-FileHash (Join-Path $root 'MaaCore.dll') -Algorithm SHA256 | Format-List | Out-File bundle/PATCHED-CORE-SHA256.txt
+          $receipt = @{
+            purpose = 'Windows x64 opt-in badge test bundle; game execution unverified'
+            assistantSource = $env:GITHUB_SHA
+            maaTag = 'v6.23.2'
+            maaSource = (& git -C maa-source rev-parse HEAD)
+            patchManifestSha256 = (Get-FileHash fork/patches/maa/windows-bundle-manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
+            officialMaaZipSha256 = $actual
+            patchedCoreSha256 = (Get-FileHash (Join-Path $root 'MaaCore.dll') -Algorithm SHA256).Hash.ToLowerInvariant()
+            badgeNightSha256 = (Get-FileHash bundle/BadgeNight.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+            openingRecognizerSha256 = (Get-FileHash bundle/recognizer/OpeningRecognizer.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $receipt | ConvertTo-Json -Depth 4 | Set-Content bundle/BUILD-RECEIPT.json -Encoding utf8
       - name: Verify bundled executable uses patched MAA
         shell: pwsh
         working-directory: bundle
