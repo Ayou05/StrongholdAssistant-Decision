@@ -1,5 +1,6 @@
 import { api } from './api'
 import type { PrtsReferenceDocument } from './api/types'
+import { prtsReferenceCheckDue } from './prtsReferenceSchedule'
 
 class PrtsReferenceState {
   data = $state<PrtsReferenceDocument | null>(null)
@@ -8,6 +9,7 @@ class PrtsReferenceState {
   private loaded = false
   private pending: Promise<void> | null = null
   private checked = false
+  private lastCheckedAt = 0
   private pendingCheck: Promise<PrtsReferenceDocument['updateCheck']> | null = null
 
   set(data: PrtsReferenceDocument | null) {
@@ -27,7 +29,8 @@ class PrtsReferenceState {
 
   check(force = false) {
     if (this.pendingCheck) return this.pendingCheck
-    if (this.checked && !force) return Promise.resolve(this.updateCheck)
+    if (!prtsReferenceCheckDue(this.checked, this.lastCheckedAt, this.updateCheck, Date.now(), force))
+      return Promise.resolve(this.updateCheck)
     return this.pendingCheck ??= (async () => {
       this.checking = true
       try {
@@ -39,6 +42,7 @@ class PrtsReferenceState {
         this.updateCheck = 'unavailable'
       } finally {
         this.checked = true
+        this.lastCheckedAt = Date.now()
         this.checking = false
         this.pendingCheck = null
       }

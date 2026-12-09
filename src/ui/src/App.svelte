@@ -43,9 +43,17 @@
   let upH = $state(0)
   control.init()
   onMount(() => {
-    void prtsReference.check().then(status => {
-      if (status === 'updated') app.showToast('干员图鉴已更新')
+    let announcedHash = ''
+    const checkCatalog = () => void prtsReference.check().then(status => {
+      const hash = prtsReference.data?.operatorsSha256 ?? ''
+      if (status === 'updated' && hash && hash !== announcedHash) {
+        announcedHash = hash
+        app.showToast('干员图鉴已更新')
+      }
     })
+    checkCatalog()
+    const timer = setInterval(checkCatalog, 10 * 60_000)
+    return () => clearInterval(timer)
   })
   $effect(() => {
     if (app.collapsed === 'up' && upH) api.collapseUp(upH)
