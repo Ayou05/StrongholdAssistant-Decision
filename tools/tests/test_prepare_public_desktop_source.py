@@ -33,7 +33,9 @@ class PublicDesktopSelectionTests(unittest.TestCase):
                      'data/models/garrison-sp3/sp3.onnx', 'branding/icon.ico',
                      'third_party_licenses/NotoSansSC-OFL.txt',
                      'third_party_licenses/MAA-v6.23.2-AGPL-3.0.txt', 'LICENSE.upstream',
-                     '.github/workflows/maa-patched-windows.yml'):
+                     '.github/workflows/maa-patched-windows.yml',
+                     '.github/workflows/opening-runtime-smoke.yml',
+                     'scripts/overnight/Check-OpeningRecognizer-Native.ps1'):
             with self.subTest(path=path):
                 self.assertTrue(module.included(path))
 

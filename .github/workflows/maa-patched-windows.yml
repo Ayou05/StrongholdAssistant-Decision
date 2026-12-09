@@ -115,6 +115,9 @@ jobs:
         run: |
           $output = & ./BadgeNight.exe --prepare-only 2>&1 | Out-String
           if ($LASTEXITCODE -ne 0 -or $output -notmatch 'maa-patched') { throw "Bundled MAA was not selected: $output" }
+      - name: Verify opening recognizer native runtime loads
+        shell: pwsh
+        run: ./fork/scripts/overnight/Check-OpeningRecognizer-Native.ps1 bundle
       - name: Verify native opening recognition
         shell: pwsh
         run: |

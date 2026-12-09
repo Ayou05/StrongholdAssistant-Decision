@@ -1,11 +1,16 @@
 {
-  "source_head": "4d0b054fd3a9b8e00b35ac6d10f3dc87fab00fd7",
+  "source_head": "89b313734f9ea223f928c1e7b8a6f33a1f6d4ecf",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
       "path": ".github/workflows/maa-patched-windows.yml",
-      "size": 9376,
-      "sha256": "fb935758aa3a04a1082d0bb7997f3cb3cc69cc4156ad75ddf14757b6bff9c48c"
+      "size": 9537,
+      "sha256": "e8f97312c219334400d627c9018856c1d0c5bcc66bafe478fcbcbe132b824675"
+    },
+    {
+      "path": ".github/workflows/opening-runtime-smoke.yml",
+      "size": 752,
+      "sha256": "391c9e6ebc4e07658f5b1f0ae406059476f135da97bd86a6d7c76be541fa2ff4"
     },
     {
       "path": ".gitignore",
@@ -12313,6 +12318,11 @@
       "sha256": "80e2c7073955227679a5acc82ba3cf145d540f67b48b27178bfc804e418b37ae"
     },
     {
+      "path": "scripts/overnight/Check-OpeningRecognizer-Native.ps1",
+      "size": 1405,
+      "sha256": "d84e65eabb1a591584df29dda1a7178ce875d80e18f4a7ab73cbbab61358384e"
+    },
+    {
       "path": "scripts/overnight/Collect-BadgeNight-Report.cmd",
       "size": 889,
       "sha256": "3215005f821742755084e9eaec2b7dc1ff19a6f1290de11ee43de8a01b0d351f"
@@ -12374,8 +12384,8 @@
     },
     {
       "path": "scripts/prepare-public-desktop-source.py",
-      "size": 10081,
-      "sha256": "dc5050e2d51400e8eb5d8904f58e8a531ac5bcce2bf856737a3b2dce1dcfec5e"
+      "size": 10132,
+      "sha256": "8f949111e2b66e5fcd17520f4fd834340ea45682fccfaa7b9fb7649b36f73471"
     },
     {
       "path": "scripts/prepare-public-source.py",
@@ -24504,8 +24514,8 @@
     },
     {
       "path": "tools/tests/test_prepare_public_desktop_source.py",
-      "size": 2972,
-      "sha256": "dc22e8c754c2a7b60f6eea9c1efb260e3b5cd302e51c6f7a95b27a21268746ea"
+      "size": 3117,
+      "sha256": "614196ecb0bf8f200f4d2d97f2c04abd17338b6de81e76183a8f98e2eebf32e5"
     },
     {
       "path": "tools/tests/test_prepare_public_source.py",

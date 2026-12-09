@@ -23,6 +23,7 @@ ROOT_FILES = {
     "LICENSE.upstream", "NOTICE", "StrongholdAssistant.sln",
     "branding/icon.ico",
     ".github/workflows/maa-patched-windows.yml",
+    ".github/workflows/opening-runtime-smoke.yml",
 }
 SOURCE_ROOTS = (
     "data/", "scripts/", "tools/", "patches/maa/", "installer/",
