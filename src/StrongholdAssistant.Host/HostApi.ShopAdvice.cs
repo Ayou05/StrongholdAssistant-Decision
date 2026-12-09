@@ -205,6 +205,13 @@ public sealed partial class HostApi
             _equipmentSlot, _roundActionsComplete);
     }
 
+    internal string CurrentShopAdviceKey(MatchState state) => JsonSerializer.Serialize(new
+    {
+        state,
+        context = ShopInputs(state),
+        shopFacts = ReadShopFacts(state)
+    }, JsonOptions);
+
     private ShopFacts ReadShopFacts(MatchState state)
     {
         var keys = _trackingStage?.Members.Where(m => m.Key == true).Select(m => m.Name).ToArray() ?? [];
@@ -256,6 +263,7 @@ public sealed partial class HostApi
                 return Task.CompletedTask;
             }
             var context = ShopInputs(state);
+            shopFacts = ReadShopFacts(state);
             var key = JsonSerializer.Serialize(new { state, context, shopFacts }, JsonOptions);
             if (_shopAdviceKey == key) return Task.CompletedTask;
             ClearShopAdvice();
@@ -272,8 +280,13 @@ public sealed partial class HostApi
                     { advice = new(revision, ShopPolicy.ModelId, "unavailable", ["model"], null, null); }
                 }
                 lock (_fieldGate)
-                    if (revision == _shopRevision && !_shopClosed)
+                    if (revision == _shopRevision && !_shopClosed && _shopAdviceKey == key)
                     {
+                        if (CurrentShopAdviceKey(CurrentShopState()) != key)
+                        {
+                            ClearShopAdvice();
+                            return;
+                        }
                         _currentAdvice = advice;
                         _currentAdviceState = JsonSerializer.Serialize(state, JsonOptions);
                         _adviceDiagnostics.Record("商店计算结果", shopFacts?.Round, advice.Action?.Kind ?? string.Join(",", advice.MissingInputs));
@@ -289,7 +302,8 @@ public sealed partial class HostApi
         lock (_fieldGate)
         {
             if (!AdviceMode || _phase != "rest" || _currentAdvice is not { Status: "ready", Action: { } choice } advice
-                || advice.StateRevision != revision || _currentAdviceState != JsonSerializer.Serialize(CurrentShopState(), JsonOptions))
+                || advice.StateRevision != revision || _currentAdviceState != JsonSerializer.Serialize(CurrentShopState(), JsonOptions)
+                || _shopAdviceKey != CurrentShopAdviceKey(CurrentShopState()))
                 throw new InvalidOperationException("商店情况变了，请等新建议出来再操作。");
             if (advice.MissingInputs.Contains(ShopPolicy.RuleReviewPending))
                 throw new InvalidOperationException("商店模型尚未按 12 月 2 日规则复核；可以参考建议，暂不能自动操作。");
