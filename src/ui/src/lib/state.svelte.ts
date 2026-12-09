@@ -9,6 +9,7 @@ import { currentStage, stageView, editStage } from './stages'
 import { ELITE_COVENANT, fillDefaults, defaultsFromLineup } from './opconfig'
 import { lineupEvidenceKey } from './lineupEvidence'
 import { routeMemoryAfterMatch, type RouteMemory } from './routePivot'
+import { shopAdviceContext } from './shopEvidence'
 import type { AppInfo, Catalog, Connection, Covenant, CovenantGoal, Equipment, Lineup, LineupGroup, LineupMember, MatchInfo, Operator, ScanStatus, Session, Settings, ShopAdvice, UpdateStatus } from './api'
 
 export type Tab = 'match' | 'lineup' | 'codex' | 'history'
@@ -70,6 +71,7 @@ export class AppState {
   match = $state<MatchInfo>(match)
   /** 商店已读事实默认推送；设置 shopAdvice 只控制实验性单人买牌模型 */
   shopAdvice = $state<ShopAdvice | null>(null)
+  private acceptedShopRevision = 0
   /** 本局商店轨迹留在应用内；切换页面后仍可继续比较路线。 */
   routeMemory = $state<RouteMemory>({ id: '', keyOwned: null, observations: [] })
   lineups = $state<Lineup[]>(lineups)
@@ -204,12 +206,15 @@ export class AppState {
     // 宿主识别到新的开局信息页时推送
     api.onMatch((m) => {
       this.routeMemory = routeMemoryAfterMatch(this.routeMemory, this.match.economy?.round, m.economy?.round)
-      this.match = m
+      this.applyMatch(m)
     })
     api.onConnection((c) => (this.connection = c))
     // 单人规程商店建议（409）：按 stateRevision 只留最新一条
     api.onShopAdvice((a) => {
-      if (!this.shopAdvice || a.stateRevision > this.shopAdvice.stateRevision) this.shopAdvice = a
+      if (a.stateRevision > this.acceptedShopRevision) {
+        this.acceptedShopRevision = a.stateRevision
+        this.shopAdvice = a
+      }
     })
     api.onScan((s) => {
       if (!s.source || s.source === 'information') this.scanning = s.busy
@@ -230,6 +235,11 @@ export class AppState {
     this.autoCheckUpdate()
     setInterval(() => this.autoCheckUpdate(), 60_000)
     cloud.init(this)
+  }
+
+  private applyMatch(next: MatchInfo) {
+    if (shopAdviceContext(this.match) !== shopAdviceContext(next)) this.shopAdvice = null
+    this.match = next
   }
 
   saveSettings() {
@@ -363,7 +373,7 @@ export class AppState {
     this.scanning = true
     this.scanNote = null
     try {
-      this.match = await api.rescan()
+      this.applyMatch(await api.rescan())
       this.matchEdit = false
     } catch (e) {
       this.scanNote = { busy: false, ok: false, message: (e as Error).message }
@@ -373,20 +383,20 @@ export class AppState {
   }
   /** 资金行「+ 收入」：点上识别不了的收入，从下回合起算进预计 */
   async addIncome(source: string, elite: boolean) {
-    this.match = await api.addIncome(source, elite)
+    this.applyMatch(await api.addIncome(source, elite))
   }
   async removeIncome(id: string) {
-    this.match = await api.removeIncome(id)
+    this.applyMatch(await api.removeIncome(id))
   }
   async setMatchStrategy(id: string | null) {
-    this.match = await api.setMatchStrategy(id)
+    this.applyMatch(await api.setMatchStrategy(id))
   }
   async toggleCovenantIncomplete(id: string) {
-    this.match = await api.setCovenantIncomplete(id, !this.matchCovenant(id)!.incomplete)
+    this.applyMatch(await api.setCovenantIncomplete(id, !this.matchCovenant(id)!.incomplete))
   }
   resetMatch() {
     return this.attempt(async () => {
-      this.match = await api.resetMatch()
+      this.applyMatch(await api.resetMatch())
       this.routeMemory = { id: '', keyOwned: null, observations: [] }
       this.matchEdit = false
       this.scanNote = null
@@ -394,17 +404,17 @@ export class AppState {
     })
   }
   async toggleBanned(name: string) {
-    this.match = await api.setOperatorBanned(name, !this.banned.has(name))
+    this.applyMatch(await api.setOperatorBanned(name, !this.banned.has(name)))
   }
   /** 本回合敌人手动补上 / 去掉（任务 200） */
   setRoundEnemy(name: string, present: boolean) {
     return this.attempt(async () => {
-      this.match = await api.setRoundEnemy(name, present)
+      this.applyMatch(await api.setRoundEnemy(name, present))
     })
   }
   /** 明确设成禁用 / 不禁用：确认推测、说「不是他」、从候选里选 */
   async setBanned(name: string, v: boolean) {
-    this.match = await api.setOperatorBanned(name, v)
+    this.applyMatch(await api.setOperatorBanned(name, v))
   }
 
   /** 切换顶部标签：所有弹层（详情、编辑器、添加禁用、导入、设置）一起关掉 */

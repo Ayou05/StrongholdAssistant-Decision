@@ -1,0 +1,39 @@
+{
+  "scope": "Two saved B-server speedy opening shops. Cards, prices, money and mode were visible; empty tracked roster and complete-shelf status are corroborated by MAA run records and later offline replay. Opening bans and strategy effects were not captured with these frames.",
+  "cases": [
+    {
+      "run": "20261202-142042",
+      "frame": "out/maa-probe/20261202-142042/shop-frames/round-01.png",
+      "frameSha256": "738fbb748cf721d6da8eaf95c08f29c003d3a5ceba0ecd6b7f48c8a799569470",
+      "mode": "speedy",
+      "round": 1,
+      "money": 6,
+      "level": 1,
+      "upgradeCost": 1,
+      "refreshCost": 1,
+      "offers": [
+        { "shopSlot": 1, "name": "慕斯", "price": 2 },
+        { "shopSlot": 2, "name": "夏栎", "price": 2 },
+        { "shopSlot": 3, "name": "夏栎", "price": 2 }
+      ],
+      "maaActualPurchases": ["慕斯", "夏栎"]
+    },
+    {
+      "run": "20261202-160528",
+      "frame": "out/maa-probe/20261202-160528/shop-frames/round-01.png",
+      "frameSha256": "9282e3507492cdfcec055df1dd11324a1806c0a762e670ee62d5644a8a0c7cd4",
+      "mode": "speedy",
+      "round": 1,
+      "money": 6,
+      "level": 1,
+      "upgradeCost": 1,
+      "refreshCost": 1,
+      "offers": [
+        { "shopSlot": 1, "name": "灰喉", "price": 2 },
+        { "shopSlot": 2, "name": "褐果", "price": 2 },
+        { "shopSlot": 3, "name": "灰喉", "price": 2 }
+      ],
+      "maaActualPurchases": ["灰喉", "褐果"]
+    }
+  ]
+}
