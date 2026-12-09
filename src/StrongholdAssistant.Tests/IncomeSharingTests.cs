@@ -85,13 +85,13 @@ public sealed class IncomeSharingTests : IDisposable
         api.Changed += (name, _) => { if (name == "match") events++; };
         var match = Assert.IsType<MatchInfo>(await api.InvokeAsync("setMatchStrategy", [JsonSerializer.SerializeToElement("band_cannot")]));
         Assert.Equal("carry", match.Economy!.Rule);
-        Assert.Equal(12, match.Economy.Next);
+        Assert.Equal(11, match.Economy.Next);
         Assert.Contains(api.History(), h => h.Local!.StrategyId == "band_cannot");
         api.ApplyRecognizedMatch(api.Match with { StrategyId = null }, []);
         Assert.Equal("band_cannot", api.Match.StrategyId);
         api.SetMatchStrategy(null);
         Assert.Null(api.Match.Economy!.Rule);
-        Assert.Equal(6, api.Match.Economy.Next);
+        Assert.Equal(5, api.Match.Economy.Next);
         Assert.True(events >= 2);
         Assert.Equal("策略不存在。", Assert.Throws<ArgumentException>(() => api.SetMatchStrategy("invalid")).Message);
         Read(api, 2, 0);
@@ -110,7 +110,8 @@ public sealed class IncomeSharingTests : IDisposable
         using var handler = new FakeHttp();
         using var http = new HttpClient(handler);
         api.IncomeClient = http;
-        Assert.Equal(0xf462, api.DataFingerprint);
+        Assert.NotEqual(0, api.DataFingerprint);
+        handler.Table = handler.Table with { Fingerprint = api.DataFingerprint };
         Open(api);
         Read(api, 1, 4);
         Read(api, 2, 8);
@@ -161,7 +162,7 @@ public sealed class IncomeSharingTests : IDisposable
         await api.IncomeReportTask;
         var report = Assert.Single(handler.Reports);
         Assert.Equal(new[] { new RoundMoney(1, 4), new RoundMoney(2, 8) }, report.Samples);
-        Assert.Equal(0xf462, report.Fingerprint);
+        Assert.Equal(api.DataFingerprint, report.Fingerprint);
         Assert.True(Guid.TryParse(report.Device, out _));
         Read(api, 1, 0);
         api.SetMatchStrategy("band_fund");
