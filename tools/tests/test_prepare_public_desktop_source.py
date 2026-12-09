@@ -12,7 +12,10 @@ spec.loader.exec_module(module)
 class PublicDesktopSelectionTests(unittest.TestCase):
     def test_public_ci_builds_auxiliary_desktop_tools(self):
         self.assertIn('npm run check --prefix src/ui', module.SOURCE_CHECK)
+        self.assertIn('Replay interface decisions', module.SOURCE_CHECK)
         self.assertIn('dotnet build StrongholdAssistant.sln -c Release', module.SOURCE_CHECK)
+        self.assertIn('./scripts/Check-WindowsRuntime.ps1', module.SOURCE_CHECK)
+        self.assertIn('Run source-only decision and catalog tests', module.SOURCE_CHECK)
         self.assertIn('dotnet build src/StrongholdAssistant.BadgeNight/StrongholdAssistant.BadgeNight.csproj -c Release', module.SOURCE_CHECK)
         self.assertIn('dotnet build src/StrongholdAssistant.OpeningRecognizer/StrongholdAssistant.OpeningRecognizer.csproj -c Release', module.SOURCE_CHECK)
 
@@ -35,7 +38,8 @@ class PublicDesktopSelectionTests(unittest.TestCase):
                      'third_party_licenses/MAA-v6.23.2-AGPL-3.0.txt', 'LICENSE.upstream',
                      '.github/workflows/maa-patched-windows.yml',
                      '.github/workflows/opening-runtime-smoke.yml',
-                     'scripts/overnight/Check-OpeningRecognizer-Native.ps1'):
+                     'scripts/overnight/Check-OpeningRecognizer-Native.ps1',
+                     'scripts/Check-WindowsRuntime.ps1', 'scripts/public-source-check.yml'):
             with self.subTest(path=path):
                 self.assertTrue(module.included(path))
 
