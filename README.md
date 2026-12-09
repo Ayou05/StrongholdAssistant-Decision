@@ -17,7 +17,7 @@ dotnet build src/StrongholdAssistant.OpeningRecognizer/StrongholdAssistant.Openi
 
 维护或回放时可另构建命令行工具：`dotnet build src/StrongholdAssistant.Cli/StrongholdAssistant.Cli.csproj -c Release`。
 
-界面构建完成后也可运行 `dotnet build StrongholdAssistant.sln -c Release`。其中部分识别回归测试需要未公开的实战截图，源码包可编译测试工程，但不能独立跑完这些用例。
+界面构建完成后也可运行 `dotnet build StrongholdAssistant.sln -c Release`。公开仓库的 Windows 检查会运行不依赖私有样本的商店决策测试。完整测试集包含未公开的实战截图和模型样本，源码包可编译测试工程，但不能独立跑完这些用例；公开检查通过不代表完整识别回归通过。
 
 Mac 可交叉编译，但不能代替 Windows 启动和游戏内验收。`SOURCE-MANIFEST.json` 列出所有文件的 SHA-256 和来源提交。这份桌面源码不含原仓库历史、玩家实录、游戏截图测试夹具、网站和服务器部署配置；图像回归测试需要另备夹具。MAA 的代码在其[上游仓库](https://github.com/MaaAssistantArknights/MaaAssistantArknights)，本项目对它的修改保存在 `patches/maa/`；BadgeNight 源码和打包脚本随这份快照保留，完整自动玩法仍需要按补丁构建 MAA 本体。
 
