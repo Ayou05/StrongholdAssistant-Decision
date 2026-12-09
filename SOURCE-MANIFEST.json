@@ -1,5 +1,5 @@
 {
-  "source_head": "89b313734f9ea223f928c1e7b8a6f33a1f6d4ecf",
+  "source_head": "607dd1f1d57488a9c4dc37774bd20ae92185e14e",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -12319,8 +12319,8 @@
     },
     {
       "path": "scripts/overnight/Check-OpeningRecognizer-Native.ps1",
-      "size": 1405,
-      "sha256": "d84e65eabb1a591584df29dda1a7178ce875d80e18f4a7ab73cbbab61358384e"
+      "size": 2788,
+      "sha256": "75c1d6257ad36789d9d210ecf93781c7b6328bfee606e3f4f84c51a2787cf1e0"
     },
     {
       "path": "scripts/overnight/Collect-BadgeNight-Report.cmd",
