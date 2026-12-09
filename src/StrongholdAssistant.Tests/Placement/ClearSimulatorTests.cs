@@ -104,7 +104,9 @@ public class ClearSimulatorTests
             var unit = sixMembers ? shooter with { SiracusaUpperTrue = 5000, SiracusaWindow = 100 } : shooter;
             return ClearSimulator.Run([unit], [Straight], wave).Damage[unit.Key];
         }
-        Damage(0, true).Should().BeApproximately(Damage(0, false), .01);
+        // The durable target receives enough hits to trigger true damage on its own.
+        // It cannot serve as a no-proc baseline for the six-member effect.
+        Damage(0, true).Should().BeGreaterThan(Damage(0, false));
         Damage(10, true).Should().BeGreaterThan(Damage(10, false) + 4000,
             "lethal ordinary hits must advance the shared proc sequence for the next enemy");
     }
