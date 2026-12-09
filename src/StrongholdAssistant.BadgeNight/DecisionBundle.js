@@ -1,4 +1,4 @@
-// decision-source-sha256: 2304fa3ad4e3835d491fa4b9b1c8e2954aad06683d1144b7e741bae0a4b08a66
+// decision-source-sha256: 9a50a2ed285f5a21505314682742d9da464de2127bdc995529f0ec46d03d7a98
 "use strict";
 var StrongholdDecision = (() => {
   var __defProp = Object.defineProperty;
@@ -188,7 +188,7 @@ var StrongholdDecision = (() => {
         priority: refresh === 0 && !facts.benchFull ? 30 : 10,
         cost: refresh,
         title: refresh === 0 ? "\u70B9\u5546\u5E97\u7684\u514D\u8D39\u5237\u65B0" : "\u70B9\u5546\u5E97\u5237\u65B0",
-        note: `\u6362\u6389\u5F53\u524D\u5546\u54C1\uFF0C\u82B1 ${refresh}\uFF0C${effect.note}\u4F59 ${e.money - refresh + effect.refund}\u3002${miracleTier === e.level ? `PRTS\uFF1A\u5947\u8FF9\u5DF2\u8BFB\u5230 100 \u5C42\uFF0C\u81F3\u5C11\u6709\u4E00\u540D ${miracleTier} \u9636\u5E72\u5458\uFF1B\u4E0D\u4FDD\u8BC1\u662F\u76EE\u6807\u5361\u3002` : ""}${refresh === 0 ? "\u514D\u8D39\u5237\u65B0\u6B21\u6570\u53EF\u7559\u5230\u540E\u7EED\u56DE\u5408\u3002" : ""}\u5176\u4F59\u65B0\u5546\u54C1\u672A\u77E5\u3002`
+        note: `\u6362\u6389\u5F53\u524D\u5546\u54C1\uFF0C\u82B1 ${refresh}\uFF0C${effect.note}\u4F59 ${e.money - refresh + effect.refund}\u3002${miracleTier === e.level ? `\u5947\u8FF9\u4E8C\u9636\u6BB5\u5DF2\u8FBE 100 \u5C42\uFF1A\u5237\u65B0\u540E\u6700\u53F3\u4FA7\u56FA\u5B9A\u4E3A ${miracleTier} \u9636\u5E72\u5458\uFF0C\u5177\u4F53\u662F\u8C01\u672A\u77E5\u3002` : ""}${refresh === 0 ? "\u514D\u8D39\u5237\u65B0\u6B21\u6570\u53EF\u7559\u5230\u540E\u7EED\u56DE\u5408\u3002" : ""}\u5176\u4F59\u65B0\u5546\u54C1\u672A\u77E5\u3002`
       });
     } else if (!facts.freeRefresh && refresh == null) {
       missing.push("\u5237\u65B0\u8D39\u7528\u672A\u8BFB\u5230\uFF0C\u672C\u6B21\u672A\u6BD4\u8F83\u4ED8\u8D39\u5237\u65B0\u3002");

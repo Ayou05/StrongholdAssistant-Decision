@@ -4,7 +4,7 @@ repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 input="$repo_root/src/ui/src/lib/openShopDecision.ts"
 output="$repo_root/src/StrongholdAssistant.BadgeNight/DecisionBundle.js"
 if [[ ! -f "$input" ]]; then echo "Missing decision source: $input" >&2; exit 2; fi
-npm exec --yes --package=esbuild -- esbuild "$input" --bundle --format=iife --global-name=StrongholdDecision --target=es2020 --outfile="$output"
+npm exec --yes --package=esbuild@0.28.2 -- esbuild "$input" --bundle --format=iife --global-name=StrongholdDecision --target=es2020 --outfile="$output"
 python3 - "$input" "$output" <<'PY'
 import hashlib
 import sys
