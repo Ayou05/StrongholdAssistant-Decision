@@ -34,6 +34,32 @@ public sealed class ShopAdviceTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public async Task DisplayedShopActionCannotRunAfterStrategyChanges()
+    {
+        var dir = Directory.CreateTempSubdirectory();
+        var api = await HostApi.CreateAsync(Data, dir.FullName);
+        try
+        {
+            api.ApplyRecognizedMatch(api.Match with { Mode = new("mode_single_12", "规程12") }, [], opening: true);
+            for (int i = 0; i < 3; i++) api.ObserveEconomy(new(1, 8, 1, 5, true));
+            api.SaveSettings(api.Settings with { ShopAdvice = true });
+            var state = api.GetMatchState();
+            Assert.Equal(1, state.Round.Value);
+            void Set(string field, object value) => typeof(HostApi).GetField(field,
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(api, value);
+            Set("_phase", "rest");
+            Set("_shopAdviceKey", api.CurrentShopAdviceKey(state));
+            Set("_currentAdviceState", JsonSerializer.Serialize(state, HostApi.JsonOptions));
+            Set("_currentAdvice", new ShopAdvice(7, ShopPolicy.ModelId, "ready", [], new("refresh"), null));
+            Assert.IsType<ASPAssistant.Core.Control.RefreshAction>(api.RecommendedShopAction(7));
+
+            api.SetMatchStrategy("band_fund");
+            Assert.Throws<InvalidOperationException>(() => api.RecommendedShopAction(7));
+        }
+        finally { api.CloseShopAdvice(); dir.Delete(true); }
+    }
+
+    [Fact]
     public void OpeningSecondRequiresOneFreshConfirmedReserveAndCompleteShelf()
     {
         var operatorCard = new MatchEntity { Id = MatchFact<string?>.Of("char_ranged"),
