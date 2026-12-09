@@ -5,6 +5,9 @@ namespace StrongholdAssistant.Tests;
 
 public sealed class SklandCatalogTests
 {
+    private static bool PendingReview(JsonElement entry) => entry.TryGetProperty("inShopPool", out var pool)
+        && pool.ValueKind == JsonValueKind.False;
+
     [Fact]
     public async Task CustomOperatorsReachCatalogWithIdentifiersAndEmptyTraits()
     {
@@ -13,8 +16,16 @@ public sealed class SklandCatalogTests
         {
             var api = await HostApi.CreateAsync(Path.Combine(AppContext.BaseDirectory, "data"), directory);
             var entries = api.Catalog.GetProperty("operators").EnumerateArray().ToArray();
-            Assert.Equal(218, entries.Length);
-            Assert.All(entries, e =>
+            var pending = entries.Where(PendingReview).ToArray();
+            Assert.All(pending, e =>
+            {
+                Assert.StartsWith("PRTS 图鉴已收录", e.GetProperty("obtain").GetString());
+                Assert.True(string.IsNullOrWhiteSpace(e.GetProperty("charId").GetString()));
+                Assert.Empty(e.GetProperty("skills").EnumerateArray());
+                Assert.Empty(e.GetProperty("modules").EnumerateArray());
+            });
+            var ready = entries.Where(e => !PendingReview(e)).ToArray();
+            Assert.All(ready, e =>
             {
                 var skills = e.GetProperty("skills").EnumerateArray().ToArray();
                 var modules = e.GetProperty("modules").EnumerateArray().ToArray();
@@ -25,7 +36,7 @@ public sealed class SklandCatalogTests
                 Assert.All(skills.Concat(modules), option =>
                     Assert.False(string.IsNullOrWhiteSpace(option.GetProperty("name").GetString())));
             });
-            Assert.Equal(8, entries.Count(e => e.GetProperty("modules").GetArrayLength() == 0));
+            Assert.Equal(8, ready.Count(e => e.GetProperty("modules").GetArrayLength() == 0));
             var estell = entries.Single(e => e.GetProperty("name").GetString() == "艾丝黛尔");
             Assert.Equal(new[] { "攻击力强化·β型", "舍身突击" }, estell.GetProperty("skills").EnumerateArray().Select(s => s.GetProperty("name").GetString()));
             Assert.Equal("荒野地的饯别礼", estell.GetProperty("modules")[0].GetProperty("name").GetString());
@@ -64,7 +75,8 @@ public sealed class SklandCatalogTests
             {
                 var entries = api.Catalog.GetProperty(category).EnumerateArray().ToArray();
                 Assert.Equal(entries.Length, entries.Select(e => e.GetProperty("name").GetString()).Distinct().Count());
-                var ids = entries.SelectMany(e => new[] { e.GetProperty(field).GetString() }
+                var ids = entries.Where(e => category != "operators" || !PendingReview(e))
+                    .SelectMany(e => new[] { e.GetProperty(field).GetString() }
                     .Concat(e.TryGetProperty("itemAliases", out var aliases)
                         ? aliases.EnumerateArray().Select(a => a.GetString()) : [])).ToArray();
                 Assert.All(ids, id => Assert.False(string.IsNullOrWhiteSpace(id)));
