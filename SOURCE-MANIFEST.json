@@ -1,5 +1,5 @@
 {
-  "source_head": "7a854cddfaa9863551401429e11d7f0d3ee4a756",
+  "source_head": "4d0b054fd3a9b8e00b35ac6d10f3dc87fab00fd7",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -12424,8 +12424,8 @@
     },
     {
       "path": "scripts/replace-combined-badge.py",
-      "size": 7733,
-      "sha256": "aad89c8b4a50d78cc0bc69009187e5b5e60f8658cff60f9aa7ddd0c9a1f3a124"
+      "size": 7962,
+      "sha256": "7e62efd6958dabfc8a5e84e72b729e567717e6d739ba77df219e292253442070"
     },
     {
       "path": "scripts/review-prts-runtime-membership.py",
@@ -24544,8 +24544,8 @@
     },
     {
       "path": "tools/tests/test_replace_combined_badge.py",
-      "size": 3627,
-      "sha256": "7d5cf3e92af3a8deafc1479fa8f9ea9add916f3733703bc96453e35a629dd937"
+      "size": 4097,
+      "sha256": "cb7c46e13e3849ddf49f61d24aa65cec73ddbf14f2961371eb66bacea0b0ea34"
     },
     {
       "path": "tools/tests/test_review_prts_runtime_membership.py",

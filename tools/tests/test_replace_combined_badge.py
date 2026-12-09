@@ -30,6 +30,12 @@ class ReplaceCombinedBadgeTests(unittest.TestCase):
                 archive.writestr("Collect-BadgeNight-Report.cmd", b"report collector")
                 archive.writestr("maa-patched/MaaCore.dll", core)
                 archive.writestr("BUILD-RECEIPT.json", json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError, "recognizer/OpeningRecognizer.exe"):
+                replace(base, badge, result)
+            with ZipFile(badge, "a") as archive:
+                archive.writestr("recognizer/OpeningRecognizer.exe", b"recognizer")
+                archive.writestr("recognizer/runtimes/win-x64/native/MaaFramework.dll", b"native")
+                archive.writestr("recognizer/runtimes/win-x64/native/fastdeploy_ppocr_maa.dll", b"ocr")
             report = replace(base, badge, result)
             self.assertEqual(report["badge"], receipt)
             with ZipFile(result) as archive:

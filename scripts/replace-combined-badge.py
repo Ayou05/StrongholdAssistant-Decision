@@ -81,7 +81,10 @@ def replace(base: Path, badge: Path, output: Path) -> dict[str, object]:
             if f"{root}/{required}" not in old_names:
                 raise ValueError(f"Combined ZIP lacks {required}")
         for required in ("BadgeNight.exe", "Run-Patched-BadgeNight.cmd", "Collect-BadgeNight-Report.cmd",
-                         "maa-patched/MaaCore.dll", "BUILD-RECEIPT.json"):
+                         "maa-patched/MaaCore.dll", "recognizer/OpeningRecognizer.exe",
+                         "recognizer/runtimes/win-x64/native/MaaFramework.dll",
+                         "recognizer/runtimes/win-x64/native/fastdeploy_ppocr_maa.dll",
+                         "BUILD-RECEIPT.json"):
             if required not in badge_names:
                 raise ValueError(f"BadgeNight ZIP lacks {required}")
         receipt = json.loads(new.read("BUILD-RECEIPT.json"))
