@@ -24,3 +24,18 @@ test('direct shop action stops when the route or operator is no longer verified'
   const upgrade = { kind: 'upgrade', shopSlot: null, targetId: null }
   assert.equal(actionableShopStep(upgrade, true, [known]), upgrade)
 })
+
+test('a live model purchase needs an open slot or a matching immediate promotion', () => {
+  const known = { charId: 'char_1', name: '甲' }
+  const buy = { kind: 'buy', shopSlot: 2, targetId: 'char_1' }
+  const facts = { shelfComplete: true, rosterFresh: true, benchFull: null,
+    visibleOffers: [{ shopSlot: 2, name: '甲', price: 3 }], thirdCopies: [], secondCopies: [] }
+  assert.equal(actionableShopStep(buy, true, [known], facts), null)
+  assert.equal(actionableShopStep(buy, true, [known], { ...facts, benchFull: false }), buy)
+  assert.equal(actionableShopStep(buy, true, [known], { ...facts, benchFull: true }), null)
+  const third = { ...facts, thirdCopies: [{ shopSlot: 2, targetId: 'char_1', name: '甲',
+    price: 3, normalCopies: 2 }] }
+  assert.equal(actionableShopStep(buy, true, [known], third), buy)
+  assert.equal(actionableShopStep(buy, true, [known], { ...third,
+    visibleOffers: [{ shopSlot: 2, name: '甲', price: 4 }] }), null)
+})

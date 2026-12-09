@@ -60,7 +60,7 @@ export function manualShopStep(
   field: FieldState | null = null,
 ): ManualShopStep | null {
   if (!targetUsable || !facts || facts.rosterFresh !== true || facts.shelfComplete !== true
-    || !facts.visibleOffers || facts.benchFull == null || !economy || facts.money == null
+    || !facts.visibleOffers || !economy || facts.money == null
     || facts.money !== economy.money || !ownedNames || !stageNames) return null
   const offerAt = (shopSlot: number) => facts.visibleOffers!.find(offer => offer.shopSlot === shopSlot)
   const recommendable = (name: string) => recommendableOperators === null
@@ -135,7 +135,7 @@ export function manualShopStep(
     // Held copies are eligible only when the host can distinguish a second or third copy.
     .filter(card => !ownedNames.has(card.name) || promotionSlots.has(card.shopSlot) || secondSlots.has(card.shopSlot))
     // A third copy can merge immediately; other purchases need an open bench slot.
-    .filter(card => facts.benchFull !== true || promotionSlots.has(card.shopSlot))
+    .filter(card => facts.benchFull === false || promotionSlots.has(card.shopSlot))
     .sort((a, b) => {
       const rank = (card: typeof a) => (stageNames.has(card.name) ? 10 : 0)
         + (card.relation === 'key' ? 4 : card.relation === 'tracked' ? 2 : 1)
@@ -256,6 +256,15 @@ export function manualShopStep(
       kind: 'hold', reason: 'bench', shopSlot: null, target: 'match-field-board',
       title: '整备区已满，先处理位置',
       note: `本店有符合目标的卡，但整备区已满；普通买入不能当作可执行建议。可先看场上与整备区，再决定是否挪位或腾出位置。当前资金 ${money}。`,
+      alternative: null,
+    }
+  }
+  if (facts.benchFull == null && (facts.routeCards ?? []).some(card => card.price <= money
+    && recommendable(card.name) && !promotionSlots.has(card.shopSlot))) {
+    return {
+      kind: 'hold', reason: 'capacity', shopSlot: null, target: 'match-field-board',
+      title: '先确认整备区空位',
+      note: `本店有目标牌，但空位还没读清，暂时不能确认能否买入。当前资金 ${money}；核对场上与整备区后立即重新判断。`,
       alternative: null,
     }
   }
