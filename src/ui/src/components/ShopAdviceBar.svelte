@@ -10,7 +10,7 @@
   const a = $derived(app.shopAdvice)
   let now = $state(Date.now())
   $effect(() => {
-    const timer = setInterval(() => (now = Date.now()), 5000)
+    const timer = setInterval(() => (now = Date.now()), 1000)
     return () => clearInterval(timer)
   })
   const name = (charId: string | null) => (charId ? app.catalog.operators.find((o) => o.charId === charId)?.name : undefined)
@@ -45,17 +45,20 @@
   const targetAssessment = $derived(app.target ? assessLineupCandidate(app.target, app.catalog, app.match) : null)
   const targetReady = $derived(!app.target || (targetAssessment?.status !== 'blocked'
     && lineupRecommendationReady(app.target, app.catalog)))
-  const act = $derived(a?.status === 'ready' && facts?.targetLineupId === app.target?.id
-    ? actionableShopStep(a.action, targetReady, app.catalog.operators) : null)
-  const displayReason = $derived(reason ?? (a?.status === 'ready' && facts?.targetLineupId === app.target?.id && !act
-    ? !targetReady ? `追踪阵容暂不可用：${targetAssessment?.label ?? '待确认'}`
-      : a.action?.kind === 'buy' ? '这张牌还不能核对为可招募干员，先看货架' : null : null))
+  const ruleReviewPending = $derived(a?.missingInputs.includes('rulesUnreviewedAfterDec02') ?? false)
+  const act = $derived(a?.status === 'ready' && !ruleReviewPending && !!facts && facts.targetLineupId === app.target?.id
+    ? actionableShopStep(a.action, targetReady, app.catalog.operators, facts) : null)
+  const displayReason = $derived(reason ?? (a?.status === 'ready' && !!facts && facts.targetLineupId === app.target?.id && !act
+    ? ruleReviewPending ? '当前规则还在核对，先看已读信息'
+      : !targetReady ? `追踪阵容暂不可用：${targetAssessment?.label ?? '待确认'}`
+      : a.action?.kind === 'buy' ? facts.benchFull == null ? '整备区空位还没读清，先看场上'
+        : facts.benchFull ? '整备区已满，先安排空位或核对能否晋升'
+          : '这张牌与当前货架或图鉴不符，先重读商店' : null : null))
   const alternatives = $derived(a?.alternatives?.filter(option =>
-    actionableShopStep(option.action, targetReady, app.catalog.operators)) ?? [])
+    actionableShopStep(option.action, targetReady, app.catalog.operators, facts)) ?? [])
   const label = $derived(act ? actionLabel(act) : '')
   const share = $derived(a?.preference ? Math.round(a.preference.topShare * 100) : null)
   const ledger = $derived(a?.status === 'ready' ? a.tradeoff : null)
-  const ruleReviewPending = $derived(a?.missingInputs.includes('rulesUnreviewedAfterDec02') ?? false)
   const dueUpgrade = $derived(dueLineupUpgrade(app.target?.upgrades,
     app.match.economy?.round, app.match.economy?.level))
   const third = $derived(reviewedVisibleThirdCopy(facts, app.catalog.operators))
@@ -83,7 +86,6 @@
     {#if act}
       <span class="k">模型参考</span>
       <b>{label}</b>
-      {#if ruleReviewPending}<span class="r">旧版模型，仅供参考；12 月 2 日规则待复核</span>{/if}
       {#if share !== null}<span class="p" title="模型在当前候选动作中的偏好占比，不是通关概率">偏好 {share}%</span>{/if}
       {#if ledger}
         <span class="ledger">当前 {ledger.moneyBefore} · 本次花 {ledger.actionCost} · 余 {ledger.moneyAfter}{#if act.kind !== 'upgrade' && ledger.upgradeCost !== null} · 升本需 {ledger.upgradeCost}{/if}{#if act.kind === 'buy' && ledger.heldCopies} · 已有同名 {ledger.heldCopies} 张{/if}{#if dueUpgrade && act.kind !== 'upgrade' && ledger.upgradeCost !== null}<strong> · 本轮计划升本，{ledger.moneyAfter >= ledger.upgradeCost ? '买后仍够' : `买后还差 ${ledger.upgradeCost - ledger.moneyAfter}`}</strong>{/if}</span>
@@ -105,7 +107,7 @@
     {:else}
       {#if displayReason}<span class="r">商店建议：{displayReason}</span>{:else}<span class="k">商店线索</span>{/if}
     {/if}
-    {#if !act || ruleReviewPending}
+    {#if !act}
       {#if facts?.rosterFresh === false}<span class="ledger">还有干员没认全。休整时会再看一次，认全后再提示该补哪张牌。</span>{/if}
       {#if third}<span class="ledger">本店第 {third.shopSlot + 1} 格{thirdName ? ` ${thirdName}` : ''}可买；已有 {third.normalCopies} 张普通同名卡，买前可考虑凑第三张（花 {third.price}）。{#if thirdFit}<strong>也符合{routeLabel(thirdFit.relation)}。</strong>{/if}{#if thirdBudget}<strong>本轮升本需 {thirdBudget.upgradeCost}；不买{thirdBudget.before >= thirdBudget.upgradeCost ? '已够' : `还差 ${thirdBudget.upgradeCost - thirdBudget.before}`}，买后{thirdBudget.afterBuy >= thirdBudget.upgradeCost ? '仍够' : `还差 ${thirdBudget.upgradeCost - thirdBudget.afterBuy}`}。</strong>{/if}这是库存提示，不代表一定最值得买。</span>{/if}
       {#each routeCards.filter(card => card.shopSlot !== third?.shopSlot).slice(0, 3) as card (card.shopSlot)}<span class="ledger">{routeLabel(card.relation)}：第 {card.shopSlot + 1} 格 {card.name}，花 {card.price}{#if app.match.economy}，买后余 {app.match.economy.money - card.price}{/if}。{secondSlots.has(card.shopSlot) ? '已有一张普通同名卡；买下第二张仍需第三张才晋升。' : '这张卡符合当前目标，是否购买仍看本局节奏。'}</span>{/each}
