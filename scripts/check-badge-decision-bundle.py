@@ -27,7 +27,7 @@ def main() -> None:
     expected = source_digest()
     if first != PREFIX + expected:
         raise SystemExit('BadgeNight 商店决策脚本已过期；先运行 scripts/build-badge-decision-bundle.sh 再打包。')
-    print('BadgeNight 商店决策脚本与手操源码一致。')
+    print('BadgeNight shop decision bundle matches sidebar source.')
 
 
 if __name__ == '__main__':
