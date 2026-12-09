@@ -49,16 +49,18 @@ class ManualCollectionSummaryTests(unittest.TestCase):
                                   for i, name in enumerate(names) if i != bought_slot],
                 'thirdCopies': confirmed}}}}
 
-    def package(self, events):
+    def package(self, events, round_rows=None):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         path = Path(temp.name) / 'one-match.zip'
         with zipfile.ZipFile(path, 'w') as archive:
             archive.writestr('meta.json', json.dumps({'match': {'mode': '规程'}, 'context': {'theme': 'closure'}}))
-            archive.writestr('rounds.jsonl', json.dumps({
+            default_round = {
                 'round': 1, 'startAt': '2026-12-03T00:00:00Z', 'openingShop': {'0': '角峰'},
                 'purchases': ['角峰'], 'refreshes': 1, 'restEnd': 'round-frames/01-rest-end.jpg',
-            }))
+            }
+            archive.writestr('rounds.jsonl', '\n'.join(json.dumps(row, ensure_ascii=False)
+                for row in (round_rows if round_rows is not None else [default_round])))
             first = [json.dumps(row) for row in events[:1]]
             rest = [json.dumps(row) for row in events[1:]]
             archive.writestr('log.jsonl.gz', gzip.compress(('\n'.join(first) + '\n').encode())
@@ -118,6 +120,44 @@ class ManualCollectionSummaryTests(unittest.TestCase):
             'kind': 'targetLineup', 'data': {'round': 1, 'lineup': lineup}}]))
         self.assertTrue(summary['targets'][0]['originalContent'])
         self.assertIn('还需核对实际操作、难度和结算', module.render(summary))
+
+    def test_stage_coverage_uses_selected_snapshot_and_only_observed_units(self):
+        lineup = {'id': 'one', 'name': '炎开局', 'goals': [], 'members': [{'name': '甲'}, {'name': '乙'}],
+                  'equipment': [], 'strategyId': None,
+                  'stages': [{'name': '开局', 'fromRound': 1, 'toRound': 2,
+                              'members': [{'name': '甲'}], 'groups': [{'need': 1, 'members': [
+                                  {'name': '乙'}, {'name': '丙'}]}]}]}
+        event = {'at': '2026-12-03T00:00:00Z', 'kind': 'targetLineup',
+                 'data': {'round': 1, 'lineup': lineup}}
+        rounds = [{'round': 1, 'endAt': '2026-12-03T00:00:03Z', 'units': [
+            {'zone': 'board', 'operator': '甲', 'confirmed': True},
+            {'zone': 'bench', 'operator': '丙', 'confirmed': False},
+            {'zone': 'board', 'operator': None}]},
+            {'round': 2, 'endAt': '2026-12-03T00:00:10Z', 'units': [
+                {'zone': 'board', 'operator': '甲'}]},
+            {'round': 3, 'endAt': '2026-12-03T00:00:20Z', 'units': [
+                {'zone': 'board', 'operator': '甲'}, {'zone': 'bench', 'operator': '乙'}]}]
+        summary = module.summarize(self.package([event], rounds))
+        self.assertEqual([(2, 2), (1, 2), (2, 2)],
+                         [(item['matched'], item['required']) for item in summary['guideCoverage']])
+        self.assertEqual(1, summary['guideCoverage'][0]['unresolvedCells'])
+        self.assertIn('这里仅对照场上和备战区识别到的干员名单', module.render(summary))
+
+    def test_stage_coverage_follows_the_latest_target_without_crediting_the_old_one(self):
+        first = {'id': 'first', 'name': '原路线', 'members': [{'name': '甲'}],
+                 'goals': [], 'equipment': [], 'strategyId': None}
+        second = {'id': 'second', 'name': '转阵路线', 'members': [{'name': '乙'}],
+                  'goals': [], 'equipment': [], 'strategyId': None}
+        events = [{'at': '2026-12-03T00:00:00Z', 'kind': 'targetLineup',
+                   'data': {'lineup': first}},
+                  {'at': '2026-12-03T00:00:05Z', 'kind': 'targetLineup',
+                   'data': {'lineup': second}}]
+        rounds = [{'round': 1, 'endAt': '2026-12-03T00:00:10Z', 'units': [
+            {'zone': 'board', 'operator': '甲'}]}]
+        summary = module.summarize(self.package(events, rounds))
+        self.assertEqual('转阵路线', summary['guideCoverage'][0]['targetName'])
+        self.assertEqual(0, summary['guideCoverage'][0]['matched'])
+        self.assertIn('本局曾换打法或修改阵容', module.render(summary))
 
     def test_display_receipts_separate_host_output_and_visible_recommendation(self):
         package = self.package([

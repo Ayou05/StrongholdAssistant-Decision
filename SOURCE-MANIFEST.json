@@ -1,5 +1,5 @@
 {
-  "source_head": "7e1bffedf86f44b19f41b4d88b10c4174ed2ce42",
+  "source_head": "66521bee8da32ccb31cc1433642017758d985b20",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -12484,8 +12484,8 @@
     },
     {
       "path": "scripts/summarize_manual_collection.py",
-      "size": 20138,
-      "sha256": "2f4a589944dd9b6308d9be0a9808ae264f77ee3bf5b125391acc60fee1cae8ed"
+      "size": 23117,
+      "sha256": "9b7fbe27b27b60674697138c2ed15be63ffd94e7e56d590e5ab6d60d2968719b"
     },
     {
       "path": "scripts/sync-reviewed-prts-runtime.py",
@@ -24514,8 +24514,8 @@
     },
     {
       "path": "tools/tests/test_manual_collection_summary.py",
-      "size": 12779,
-      "sha256": "64fd94c4600fa43204e09e954f429846ad5b8828c246bf2c97aed6b31c7f079f"
+      "size": 15591,
+      "sha256": "52d2548b01db93e991b89858b47984c031ee0641800848da278e830d4f0bc85d"
     },
     {
       "path": "tools/tests/test_prepare_prts_catalog_release.py",
