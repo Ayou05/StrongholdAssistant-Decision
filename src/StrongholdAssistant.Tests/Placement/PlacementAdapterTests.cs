@@ -151,7 +151,9 @@ public class PlacementAdapterTests(ITestOutputHelper output)
         var planner = new PlacementPlanner(ops.ToDictionary(o => o.Name), []);
         using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(Data, "operators.json")));
         var pending = source.RootElement.GetProperty("operators").EnumerateArray()
-            .Where(entry => entry.TryGetProperty("inShopPool", out var pool) && pool.ValueKind == JsonValueKind.False)
+            .Where(entry => entry.TryGetProperty("obtain", out var obtain)
+                && obtain.ValueKind == JsonValueKind.String
+                && obtain.GetString()?.StartsWith("PRTS 图鉴已收录", StringComparison.Ordinal) == true)
             .Select(entry => entry.GetProperty("name").GetString()!).ToHashSet();
         Assert.All(ops.Where(op => pending.Contains(op.Name)), op => Assert.False(planner.CanPlace(op.Name), op.Name));
         Assert.All(ops.Where(op => !pending.Contains(op.Name)), op => Assert.True(planner.CanPlace(op.Name), op.Name));

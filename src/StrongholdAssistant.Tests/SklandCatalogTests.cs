@@ -5,8 +5,9 @@ namespace StrongholdAssistant.Tests;
 
 public sealed class SklandCatalogTests
 {
-    private static bool PendingReview(JsonElement entry) => entry.TryGetProperty("inShopPool", out var pool)
-        && pool.ValueKind == JsonValueKind.False;
+    private static bool PendingReview(JsonElement entry) => entry.TryGetProperty("obtain", out var obtain)
+        && obtain.ValueKind == JsonValueKind.String
+        && obtain.GetString()?.StartsWith("PRTS 图鉴已收录", StringComparison.Ordinal) == true;
 
     [Fact]
     public async Task CustomOperatorsReachCatalogWithIdentifiersAndEmptyTraits()
