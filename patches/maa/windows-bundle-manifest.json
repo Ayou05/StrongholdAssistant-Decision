@@ -26,7 +26,8 @@
     "v6.23.2-chained-reward-accounting.patch",
     "v6.23.2-asteria-two-copy-promotion.patch",
     "v6.23.2-external-refresh-handoff.patch",
-    "v6.23.2-refresh-action-evidence.patch"
+    "v6.23.2-refresh-action-evidence.patch",
+    "v6.23.2-refresh-settled-readback.patch"
   ],
   "absorbedIntoCumulative": [
     "v6.23.2-bench-diff-identity-fallback.patch",

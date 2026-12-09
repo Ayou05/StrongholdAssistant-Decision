@@ -1,5 +1,5 @@
 {
-  "source_head": "dfab05c80e2ec6d1752ada92e90690983d9b8cae",
+  "source_head": "a6eb67783ab3d77b2b5efc9fbbcfa98c03048043",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -12103,6 +12103,11 @@
       "sha256": "5c8b45c545222b17714c3734d120863ae4a981a553936d1917f01c0a3e4bb94f"
     },
     {
+      "path": "patches/maa/v6.23.2-refresh-settled-readback.patch",
+      "size": 6772,
+      "sha256": "371d39518c94fc3ccc48db9b9d66bde80819aae32748e84a50059def5ab80713"
+    },
+    {
       "path": "patches/maa/v6.23.2-round-ocr-regression.patch",
       "size": 1407,
       "sha256": "658c52f1b77bee56cf69a6a9a4e07f53fd9a2c86792799c6313950be57fe598f"
@@ -12154,8 +12159,8 @@
     },
     {
       "path": "patches/maa/windows-bundle-manifest.json",
-      "size": 1653,
-      "sha256": "e4c1d04efff5330eec942aa82dd771cce8e8ac1beb6bf59bb08a516036e2e8a5"
+      "size": 1699,
+      "sha256": "843b6fa771c0c19ba80a939b3826cd64876c88aea066f0d74b6fac591f83bf43"
     },
     {
       "path": "scripts/GenerateCodexExtra/GenerateCodexExtra.csproj",

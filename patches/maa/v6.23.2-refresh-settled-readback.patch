@@ -1,0 +1,101 @@
+diff --git a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+index 797728b..b278b9b 100644
+--- a/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
++++ b/src/MaaCore/Task/Stronghold/StrongholdProtocolTaskPlugin.cpp
+@@ -2479,6 +2479,22 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+         }
+         callback(AsstMsg::SubTaskExtraInfo, info);
+     };
++    const auto confirm_external_refresh = [&](int before_money, int cost, const std::vector<ShopCard>& before_cards) {
++        std::optional<int> after_money;
++        std::vector<ShopCard> after_cards;
++        for (int retry = 0; retry < 6 && !need_exit(); ++retry) {
++            if (retry) sleep(250);
++            const auto frame = ctrler()->get_image();
++            after_money = read_gold(frame);
++            if (cost == 0) after_cards = read_shop_cards(frame);
++            const bool balance_changed = after_money && *after_money == before_money - cost;
++            const bool shelf_changed = cost > 0 ||
++                (after_cards.size() == before_cards.size() &&
++                 shelf_signature(after_cards) != shelf_signature(before_cards));
++            if (balance_changed && shelf_changed) return std::tuple { after_money, after_cards, true };
++        }
++        return std::tuple { after_money, after_cards, false };
++    };
+ 
+     std::vector<OpeningOper> opening;
+     auto slots = slots_left(image);
+@@ -2996,24 +3012,18 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                         LogWarn << "external after-upgrade refresh was not safe to click" << decision_request;
+                         return false;
+                     }
+-                    const auto after_image = ctrler()->get_image();
+-                    const auto after_gold = read_gold(after_image);
+-                    const auto after_cards = read_shop_cards(after_image);
+-                    if (!after_gold || *after_gold != *shop.gold - expected_cost ||
+-                        (expected_cost == 0 && after_cards.size() == cards.size() &&
+-                         std::ranges::equal(after_cards, cards, same_card))) {
++                    const auto [after_gold, after_cards, refresh_confirmed] =
++                        confirm_external_refresh(*shop.gold, expected_cost, cards);
++                    if (!refresh_confirmed) {
+                         report_refresh("afterUpgrade", "external", expected_cost, shop.gold, after_gold,
+                                        cards, after_cards, "unconfirmed");
+                         report_decision(decision_request, "afterUpgrade", "refresh", "unconfirmed");
+                         LogWarn << "external after-upgrade refresh did not confirm the new shop" << decision_request;
+                         return false;
+                     }
+-                    const bool refresh_confirmed = expected_cost > 0 ||
+-                        (after_cards.size() == cards.size() && !std::ranges::equal(after_cards, cards, same_card));
+                     report_refresh("afterUpgrade", "external", expected_cost, shop.gold, after_gold,
+-                                   cards, after_cards, refresh_confirmed ? "executed" : "unconfirmed");
+-                    report_decision(decision_request, "afterUpgrade", "refresh",
+-                                    refresh_confirmed ? "executed" : "unconfirmed");
++                                   cards, after_cards, "executed");
++                    report_decision(decision_request, "afterUpgrade", "refresh", "executed");
+                     original_shelf.clear();
+                     bought_xs.clear();
+                     native_fallback = false;
+@@ -3173,37 +3183,18 @@ bool StrongholdProtocolTaskPlugin::prep_phase(BoardState& board)
+                                 << decision_request;
+                         return false;
+                     }
+-                    const auto after_image = ctrler()->get_image();
+-                    const auto after_gold = read_gold(after_image);
+-                    const auto after_cards = expected_cost == 0
+-                        ? read_shop_cards(after_image) : std::vector<ShopCard> {};
+-                    if (!after_gold || *after_gold != *gold - expected_cost) {
++                    const auto [after_gold, after_cards, refresh_confirmed] =
++                        confirm_external_refresh(*gold, expected_cost, full_cards);
++                    if (!refresh_confirmed) {
+                         report_refresh("maxed", "external", expected_cost, gold, after_gold,
+                                        full_cards, after_cards, "unconfirmed");
+                         report_decision(decision_request, "maxed", "refresh", "unconfirmed");
+-                        LogWarn << "external refresh balance did not confirm the spend" << decision_request;
++                        LogWarn << "external refresh did not confirm the new shop" << decision_request;
+                         return false;
+                     }
+-                    if (expected_cost == 0) {
+-                        std::string after_signature;
+-                        for (const auto& card : after_cards) {
+-                            after_signature += card.name + ":" + std::to_string(card.cost) + ",";
+-                        }
+-                        if (after_signature == signature) {
+-                            report_refresh("maxed", "external", expected_cost, gold, after_gold,
+-                                           full_cards, after_cards, "unconfirmed");
+-                            report_decision(decision_request, "maxed", "refresh", "unconfirmed");
+-                            LogWarn << "free external refresh did not visibly change the shelf" << decision_request;
+-                            return false;
+-                        }
+-                    }
+-                    const bool refresh_confirmed = expected_cost > 0 ||
+-                        (after_cards.size() == full_cards.size() &&
+-                         shelf_signature(after_cards) != shelf_signature(full_cards));
+                     report_refresh("maxed", "external", expected_cost, gold, after_gold,
+-                                   full_cards, after_cards, refresh_confirmed ? "executed" : "unconfirmed");
+-                    report_decision(decision_request, "maxed", "refresh",
+-                                    refresh_confirmed ? "executed" : "unconfirmed");
++                                   full_cards, after_cards, "executed");
++                    report_decision(decision_request, "maxed", "refresh", "executed");
+                     refreshed = true;
+                     continue;
+                 }
