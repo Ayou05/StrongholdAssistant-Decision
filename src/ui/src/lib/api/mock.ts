@@ -223,6 +223,7 @@ function strategyAdvice(): StrategyAdvice {
 // 回合与资金：?econ=carry|deferred|kazimier|random 换策略规则，?econ=none 没有基础资金数据
 const openingRouteDemo = Number(new URLSearchParams(location.search).get('openingRoutes') ?? 0)
 const promotionDemo = new URLSearchParams(location.search).has('promotion')
+const blockedTargetDemo = new URLSearchParams(location.search).has('blockedTarget')
 const maxListeners = new Set<(m: boolean) => void>()
 let incomes: Income[] = [{ id: 'i-1', source: '精打细算玩偶', elite: false, amount: 1, kind: 'each', round: 4 }]
 function economy(): Economy {
@@ -232,10 +233,10 @@ function economy(): Economy {
   const rule = (['carry', 'deferred', 'kazimier', 'random'] as const).find((r) => r === q) ?? null
   const known = incomes.reduce((n, i) => n + (i.kind === 'each' || i.round === 6 ? i.amount : 0), 0)
   return {
-    round: openingRouteDemo === 1 || openingRouteDemo === 2 ? openingRouteDemo : 6,
+    round: blockedTargetDemo ? 1 : openingRouteDemo === 1 || openingRouteDemo === 2 ? openingRouteDemo : 6,
     money: promotionDemo ? 12 : modelDemo ? 9 : 4,
     startMoney: 14,
-    level: promotionDemo ? 5 : 2,
+    level: blockedTargetDemo ? 1 : promotionDemo ? 5 : 2,
     upgradeCost: promotionDemo ? 9 : modelDemo ? 7 : 5,
     readAt: new Date().toISOString(),
     next: q === 'none' ? null : (rule === 'carry' ? 15 : 11) + known,
@@ -268,6 +269,12 @@ let lineups: Lineup[] = [
   build('l-lethania', '莱塔尼亚 · 叠层', [{ id: 'lethania', level: 1 }, { id: 'visi', level: 1 }]),
   build('l-sargon', '萨尔贡 · 流沙', [{ id: 'sargon', level: 1 }], '后期补伊比利亚'),
 ]
+if (blockedTargetDemo) {
+  match = { ...match, bannedOperators: [...new Set([...match.bannedOperators, lineups[0].members[0].name])],
+    bansScanned: true }
+}
+const blockedTargetOffer = blockedTargetDemo ? catalog.operators.find(operator =>
+  operator.tier === 1 && !operator.obtain && !match.bannedOperators.includes(operator.name)) : null
 const promotionDemoOperator = catalog.operators.find((operator) => operator.tier === 2
   && !lineups[3].members.some((member) => member.name === operator.name))!
 if (promotionDemo) {
@@ -526,6 +533,9 @@ if (openingRouteDemo === 1 || openingRouteDemo === 2) {
     units: openingRouteDemo === 2 ? [sure('board', 2, 2, 2, held, 'purchase')] : [],
     roster: openingRouteDemo === 2 ? [{ operator: held, source: 'purchase', at: new Date().toISOString(), sold: false }] : [] }
 }
+if (blockedTargetDemo) {
+  field = { ...field, round: 1, updatedAt: new Date().toISOString(), units: [], roster: [] }
+}
 if (promotionDemo) {
   field = { ...field, updatedAt: new Date().toISOString(),
     units: [...field.units, ...[4, 5].map((col) => ({ ...sure('bench', col, 0, promotionDemoOperator.tier,
@@ -725,6 +735,10 @@ export const mockApi: Api = {
             shelfComplete: true, benchFull: false, refreshCost: 1, frozen: false,
             thirdCopies: [{ shopSlot: 2, targetId: promotionDemoOperator.charId, name: promotionDemoOperator.name, price: 4, normalCopies: 2 }], routeCards: [],
             visibleOffers: [{ shopSlot: 2, name: promotionDemoOperator.name, price: 4, affordable: true }] }
+            : blockedTargetDemo ? { freeRefresh: false, money: 4, round: 1, targetLineupId: session.targetLineupId,
+              rosterFresh: true, shelfComplete: true, benchFull: false, refreshCost: 1, frozen: false,
+              thirdCopies: [], routeCards: [], visibleOffers: blockedTargetOffer
+                ? [{ shopSlot: 0, name: blockedTargetOffer.name, price: 2, affordable: true }] : [] }
             : openingRouteDemo ? { freeRefresh: false, money: 4, round: openingRouteDemo, targetLineupId: null, rosterFresh: true, thirdCopies: [], routeCards: [],
             visibleOffers: [{ shopSlot: 2, name: lineups[3].members[openingRouteDemo === 2 ? 1 : 0].name, price: 3, affordable: true }] }
             : { freeRefresh: true, money: 4, round: 6, targetLineupId: session.targetLineupId, rosterFresh: true, thirdCopies: [],

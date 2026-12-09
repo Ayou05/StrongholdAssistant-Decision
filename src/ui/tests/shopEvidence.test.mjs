@@ -1,7 +1,25 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { confirmedAvailableCovenants, reviewedVisibleRouteCards, reviewedVisibleThirdCopy } from '../src/lib/shopEvidence.ts'
+import { confirmedAvailableCovenants, reviewedVisibleRouteCards, reviewedVisibleThirdCopy, routeFreeShopFacts } from '../src/lib/shopEvidence.ts'
 import { openShopDecision } from '../src/lib/openShopDecision.ts'
+
+test('an unusable guide does not block a same-target, observed shop choice', () => {
+  const facts = { round: 1, money: 4, targetLineupId: 'banned-guide', freeRefresh: false,
+    refreshCost: 1, rosterFresh: true, benchFull: false, shelfComplete: true,
+    thirdCopies: [], secondCopies: [], visibleOffers: [
+      { shopSlot: 0, name: '守线甲', price: 2, affordable: true },
+    ] }
+  const economy = { round: 1, money: 4, level: 1, upgradeCost: 5, rule: null }
+  const field = { round: 1, units: [] }
+  const operators = [{ name: '守线甲', charId: 'guard', obtain: null, position: '近战', blockCount: 2,
+    core: [], extra: [] }]
+  const fallback = routeFreeShopFacts(facts, 'banned-guide', false)
+  assert.equal(fallback?.targetLineupId, null)
+  assert.equal(openShopDecision(economy, fallback, field, operators, [], new Set()).choices[0]?.kind, 'buy')
+  assert.equal(routeFreeShopFacts(facts, 'banned-guide', true), null)
+  assert.equal(routeFreeShopFacts(facts, 'new-guide', false), null)
+  assert.equal(facts.targetLineupId, 'banned-guide')
+})
 
 test('standard-pool shop does not count a catalog-only or gray covenant as an activation', () => {
   const covenants = ['已选核心', '图鉴里有但本局未出现', '本局灰掉'].map(id => ({

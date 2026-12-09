@@ -9,7 +9,7 @@
   import { manualShopStep } from '../lib/manualShopPolicy'
   import { shopPrimaryGuidance } from '../lib/shopPrimaryGuidance'
   import { dueLineupUpgrade } from '../lib/plannedUpgrade'
-  import { actionableShopStep, confirmedAvailableCovenants, currentShopFacts, reviewedVisibleRouteCards, reviewedVisibleThirdCopy, standardSoloShopMode } from '../lib/shopEvidence'
+  import { actionableShopStep, confirmedAvailableCovenants, currentShopFacts, reviewedVisibleRouteCards, reviewedVisibleThirdCopy, routeFreeShopFacts, standardSoloShopMode } from '../lib/shopEvidence'
   import { miracleRefreshTier } from '../lib/shopRuleContext'
   import { advanceRouteMemory, consecutiveRouteMisses, routePivot } from '../lib/routePivot'
   import { assessLineupCandidate, lineupRecommendationReady } from '../lib/lineupAssessment'
@@ -116,8 +116,9 @@
   const manualStep = $derived(manualShopStep(targetFacts, freshEconomy ? economy : null, upgrade,
     targetUsable, ownedNames, stageNames, sixTierTargets, match.strategyId, strategyMembers, bondContext, miracleTier,
     app.catalog.operators, field.state))
-  const untracked = $derived(!app.session.targetLineupId && facts && freshEconomy && economy
-    ? openShopDecision(economy, facts, field.state, app.catalog.operators, availableCovenants,
+  const routeFreeFacts = $derived(routeFreeShopFacts(facts, app.target?.id ?? null, targetUsable))
+  const untracked = $derived(routeFreeFacts && freshEconomy && economy
+    ? openShopDecision(economy, routeFreeFacts, field.state, app.catalog.operators, availableCovenants,
       new Set(match.covenants.filter(c => c.incomplete).map(c => c.id)),
       currentPlacement, miracleTier, match.strategyId) : null)
   const openingSecond = $derived.by(() => {
@@ -185,12 +186,6 @@
     if (recovery && facts?.shelfComplete !== true) return {
       kind: 'guided', eyebrow: `第 ${economy!.round} 回合 · 站位`, title: recovery.title,
       note: recovery.note, action: '看棋盘', target: 'match-field-board',
-    }
-    if (app.target && !targetUsable && !pivot) return {
-      kind: 'waiting', eyebrow: '当前阵容',
-      title: `${targetAssessment?.label ?? '阵容待核对'}，先换阵容`,
-      note: '这套阵容暂时不能用于本局推荐。打开阵容列表，选一套本局可用的；商店货架读全后再比较买牌。',
-      action: '看可用阵容', target: 'match-lineups',
     }
     if (economy && !reviewedShopMode) return match.mode?.id ? {
       kind: 'waiting', eyebrow: '本局商店', title: facts ? '已读货架，先看资金与场上' : '当前模式买牌建议待验证',
@@ -261,21 +256,17 @@
         ? 'match-shop-advice' : 'match-economy'),
     }
     if (shopSource === 'model' && modelDecision) return modelDecision
-    if (untracked) {
-      const first = untracked.choices[0]
-      if (first) return {
-        kind: 'guided', eyebrow: `第 ${economy!.round} 回合 · ${first.kind === 'move' ? '站位' : '商店'}`, title: first.title,
-        note: first.note, action: first.kind === 'move' ? '看棋盘' : '看本轮资金',
-        target: first.kind === 'move' ? 'match-field-board' : 'match-economy',
-      }
-      const readField = untracked.readField === true
-      return {
-        kind: 'waiting', eyebrow: '当前商店', title: readField ? '先核对场上与备战区' : '先核对这次货架',
-        note: untracked.missing.join(' '), action: readField ? '识别场上' : '重读商店',
-        target: readField ? 'read-field' : 'read-shop',
-      }
+    const routeFreeStep = untracked?.choices[0]
+    if (routeFreeStep) return {
+      kind: 'guided', eyebrow: `第 ${economy!.round} 回合 · ${routeFreeStep.kind === 'move' ? '站位' : '商店'}`,
+      title: routeFreeStep.title,
+      note: `${app.target && !targetUsable ? `原目标${targetAssessment?.label ?? '待核对'}；先按当前牌面处理。` : ''}${routeFreeStep.note}`,
+      action: routeFreeStep.kind === 'move' ? '看棋盘' : '看本轮资金',
+      target: routeFreeStep.kind === 'move' ? 'match-field-board' : 'match-economy',
     }
-    if (openingRoute && economy) {
+    // A reviewed route may lead only after the current shelf and roster are
+    // complete; otherwise the next step is to finish the read.
+    if (openingRoute && economy && facts?.shelfComplete && facts.rosterFresh) {
       const offer = openingRoute.offers.find((item) => item.affordable)
       const held = openingRoute.owned != null ? `当前阶段已拿 ${openingRoute.owned}/${openingRoute.needed}；` : ''
       return {
@@ -284,6 +275,20 @@
         note: `${held}${offer ? `本店可补 ${offer.name}，花 ${offer.price} 后余 ${economy.money - offer.price}。` : ''}${openingRoute.assessment.status === 'needs_review' ? '这套阵容资料还需核对；' : ''}按已拿卡和本店商品排序，下一轮会随新牌重排。`,
         action: '设为本局目标', target: 'match-lineups',
       }
+    }
+    if (untracked?.missing.length) {
+      const readField = untracked.readField === true
+      return {
+        kind: 'waiting', eyebrow: '当前商店', title: readField ? '先核对场上与备战区' : '先核对这次货架',
+        note: untracked.missing.join(' '), action: readField ? '识别场上' : '重读商店',
+        target: readField ? 'read-field' : 'read-shop',
+      }
+    }
+    if (app.target && !targetUsable && !pivot) return {
+      kind: 'waiting', eyebrow: '当前阵容',
+      title: `${targetAssessment?.label ?? '阵容待核对'}，先换阵容`,
+      note: '这套阵容暂时不能用于本局推荐。打开阵容列表，选一套本局可用的；商店货架读全后再比较买牌。',
+      action: '看可用阵容', target: 'match-lineups',
     }
     if (targetRoute && economy && targetRoute.offers.some((item) => item.affordable)) {
       const offer = targetRoute.offers.find((item) => item.affordable)!
