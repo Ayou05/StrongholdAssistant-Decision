@@ -1,5 +1,5 @@
 {
-  "source_head": "607dd1f1d57488a9c4dc37774bd20ae92185e14e",
+  "source_head": "13e3955302e3a43ab56ab2f8ec07589ea8c9c6c3",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -12444,8 +12444,8 @@
     },
     {
       "path": "scripts/server-prts-update.py",
-      "size": 20933,
-      "sha256": "0a657dca0d04690c0e92a73ed181f6785545d48aa163ee58a534c1e5fe14be6a"
+      "size": 21911,
+      "sha256": "759cb715d7b55bedb62571f9b721873b0715da77dabc689bc6bfe8772f961914"
     },
     {
       "path": "scripts/site-font-user-chars.txt",
@@ -24564,8 +24564,8 @@
     },
     {
       "path": "tools/tests/test_server_prts_update.py",
-      "size": 26331,
-      "sha256": "1e9a702537af07c81e28865c043378c9be3934cb3eb11af23179e9fccd758000"
+      "size": 27431,
+      "sha256": "c000c3165fbb197b93d9204c09218425be48e1a163039ab6557ed1f893f28359"
     },
     {
       "path": "tools/tests/test_summarize_badge_run.py",

@@ -205,6 +205,22 @@ class ServerPrtsUpdateTests(unittest.TestCase):
         without_gap = module.review_brief(catalog, review, {**manifest, 'blockers': []}, False)
         self.assertNotIn('另行补证的战斗资料', without_gap)
 
+    def test_rule_brief_links_to_captured_prts_revision(self):
+        source = {'url': 'https://prts.wiki/w/rules?view=table', 'revid': 457327}
+        row = {'name': '叙拉古', 'change': 'modified',
+               'provenance': {'effect': {'source': source}},
+               'reviewFocus': {'kind': 'rule', 'numbersRemoved': ['65'], 'numbersAdded': ['55']}}
+        review = {'releaseId': 'test', 'categories': {
+            'operators': [], 'covenants': [row], 'strategies': []}}
+        brief = module.review_brief(self.document(), review,
+                                    {'releaseId': 'test', 'blockers': []}, False)
+        self.assertIn('[叙拉古](https://prts.wiki/w/rules?view=table&oldid=457327)变动数字：旧 65；新 55', brief)
+        self.assertEqual('叙拉古', module.reviewed_source_link({
+            **row, 'provenance': {'effect': {'source': {
+                'url': 'https://example.com/w/rules', 'revid': 457327}}}}))
+        self.assertIn('文字调整，打开完整差异核对', module.rule_review_hint({
+            **row, 'reviewFocus': {'kind': 'rule'}}))
+
     def test_announced_values_are_visible_but_not_called_active_rules(self):
         lines = module.announced_rule_preview({'pendingUpdates': [{
             'title': '2026/12/02 调整 1.0.1', 'status': 'awaiting-source-sync',

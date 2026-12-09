@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,14 +26,35 @@ def names(rows: list[dict], limit: int = 6) -> str:
     return '、'.join(selected[:limit]) + (f'等 {len(selected)} 项' if len(selected) > limit else '') or '无'
 
 
+def reviewed_source_link(row: dict) -> str:
+    """Point a rule reviewer to the captured PRTS revision, not a moving page."""
+    name = row['name']
+    source = ((row.get('provenance') or {}).get('effect') or {}).get('source') or {}
+    url, revision = source.get('url'), source.get('revid')
+    if not isinstance(url, str) or type(revision) is not int or revision <= 0:
+        return name
+    parts = urlsplit(url)
+    if parts.scheme != 'https' or parts.hostname != 'prts.wiki':
+        return name
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    query['oldid'] = str(revision)
+    frozen = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ''))
+    return f'[{name.replace("]", r"\\]")}]({frozen})'
+
+
 def numeric_review_hint(row: dict) -> str | None:
     focus = row.get('reviewFocus') or {}
     old, new = focus.get('numbersRemoved') or [], focus.get('numbersAdded') or []
     if not old and not new:
         return None
+    name = reviewed_source_link(row)
     if len(old) + len(new) > 6:
-        return f'  - {row["name"]}：数字多处变化，请看完整新旧规则。'
-    return f'  - {row["name"]}变动数字：旧 {"、".join(old) or "无"}；新 {"、".join(new) or "无"}。'
+        return f'  - {name}：数字多处变化，请看完整新旧规则。'
+    return f'  - {name}变动数字：旧 {"、".join(old) or "无"}；新 {"、".join(new) or "无"}。'
+
+
+def rule_review_hint(row: dict) -> str:
+    return numeric_review_hint(row) or f'  - {reviewed_source_link(row)}：文字调整，打开完整差异核对。'
 
 
 def round_page_changes(summary: str) -> list[str]:
@@ -183,7 +205,7 @@ def review_brief(catalog: dict, review: dict, manifest: dict, catalog_changed: b
         *([f'  - 图鉴文字直接对应 PRTS {len(aligned_exact)} 项；另 {len(aligned_detail)} 项引用同页细则补充数值；'
            f'文字未对齐或未检测 {len(text_gaps)} 项：{names(text_gaps)}。'
            '战斗计算仍须另行验证。'] if rules['covenants'] else []),
-        *(hint for row in rules['covenants'][:5] if (hint := numeric_review_hint(row))),
+        *(rule_review_hint(row) for row in rules['covenants'][:5]),
         f'- 策略效果或数值待核 {len(strategy_effects)} 项：{names(strategy_effects)}。',
         f'- 策略「疑似 BUG」旧注释删改 {len(strategy_note_only)} 项：{names(strategy_note_only)}；需确认游戏行为是否也改变。',
         f'- 仅成员归属变化 {len(members)} 项：{names(members)}。', '',
