@@ -26,6 +26,8 @@ class BundleSourceTests(unittest.TestCase):
                 module.BUNDLE = root / 'DecisionBundle.js'
                 module.BUNDLE.write_text(module.PREFIX + module.source_digest() + '\n', encoding='utf-8')
                 module.main()
+                module.SOURCES[0].write_bytes(b'// stable\r\n')
+                module.main()
                 module.SOURCES[-1].write_text('// changed capacity rule\n', encoding='utf-8')
                 with self.assertRaisesRegex(SystemExit, '已过期'):
                     module.main()
