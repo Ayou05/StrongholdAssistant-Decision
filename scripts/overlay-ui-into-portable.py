@@ -7,6 +7,7 @@ ship while a Windows native build is unavailable; keep the source ZIP for rollba
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import zipfile
 
@@ -36,6 +37,8 @@ def package(source: Path, ui: Path, output: Path, revision: str,
         if not data_names <= set(entries):
             raise ValueError('Source ZIP is missing runtime data entries')
         new_ui_names = {ui_prefix + path.relative_to(ui).as_posix() for path in ui_files}
+        with source.open('rb') as stream:
+            source_hash = hashlib.file_digest(stream, 'sha256').hexdigest()
         with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED,
                              compresslevel=1, allowZip64=True) as result:
             for item in original.infolist():
@@ -44,6 +47,8 @@ def package(source: Path, ui: Path, output: Path, revision: str,
                 keep_static = item.filename.startswith(ui_prefix + "assets/data/") and item.filename not in new_ui_names
                 if item.filename == f"{root}/UI-REVISION.txt":
                     continue
+                if item.filename == f"{root}/UI-BUILD-RECEIPT.json":
+                    continue
                 if (data_revision and item.filename == f"{root}/DATA-REVISION.txt") or item.filename in data_names:
                     continue
                 if not item.filename.startswith(ui_prefix) or keep_static:
@@ -51,6 +56,11 @@ def package(source: Path, ui: Path, output: Path, revision: str,
             for path in ui_files:
                 result.write(path, ui_prefix + path.relative_to(ui).as_posix())
             result.writestr(f"{root}/UI-REVISION.txt", revision + "\r\n")
+            result.writestr(f"{root}/UI-BUILD-RECEIPT.json", json.dumps({
+                'uiSource': revision,
+                'baseZipSha256': source_hash,
+                'scope': 'UI files replaced; all other runtime files copied from base ZIP',
+            }, ensure_ascii=False, indent=2) + '\n')
             for name, path in data_files.items():
                 result.write(path, f'{root}/data/{name}')
             if data_revision:
