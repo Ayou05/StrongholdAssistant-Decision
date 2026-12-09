@@ -33,3 +33,15 @@ jobs:
         run: |
           dotnet build src/StrongholdAssistant.BadgeNight/StrongholdAssistant.BadgeNight.csproj -c Release
           dotnet build src/StrongholdAssistant.OpeningRecognizer/StrongholdAssistant.OpeningRecognizer.csproj -c Release
+      - name: Stage Windows host assemblies
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path out/candidate-host -Force | Out-Null
+          Copy-Item src/StrongholdAssistant.Host/bin/Release/net8.0-windows/StrongholdAssistant.dll out/candidate-host/
+          Copy-Item src/ASPAssistant.Core/bin/Release/net8.0-windows/ASPAssistant.Core.dll out/candidate-host/
+          if ((Get-ChildItem out/candidate-host -File).Count -ne 2) { throw 'Windows host assemblies missing' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-host-assemblies-${{ github.sha }}
+          path: out/candidate-host/
+          retention-days: 7
