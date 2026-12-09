@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { confirmedAvailableCovenants, reviewedVisibleRouteCards, reviewedVisibleThirdCopy, routeFreeShopFacts } from '../src/lib/shopEvidence.ts'
+import { confirmedAvailableCovenants, reviewedVisibleRouteCards, reviewedVisibleThirdCopy, routeFreeShopFacts, shopAdviceContext } from '../src/lib/shopEvidence.ts'
 import { openShopDecision } from '../src/lib/openShopDecision.ts'
 
 test('an unusable guide does not block a same-target, observed shop choice', () => {
@@ -74,4 +74,17 @@ test('catalog-only and stale shop cards never become purchase-shaped hints', () 
   assert.deepEqual(reviewedVisibleRouteCards(facts, operators).map(card => card.name), ['已审核'])
   assert.equal(reviewedVisibleThirdCopy({ ...facts, visibleOffers: [{ shopSlot: 1, name: '已审核', price: 3 }] }, operators), null)
   assert.deepEqual(reviewedVisibleRouteCards({ ...facts, rosterFresh: false }, operators), [])
+})
+
+test('shop advice context changes with decision inputs but not a repeated HUD read', () => {
+  const base = { source: 'game', recognizedAt: 'start', mode: { id: 'mode_single_12' },
+    strategyId: 'strategy-a', bossId: 'boss-a', enemyTypes: [], bannedOperators: [],
+    bansScanned: true, covenants: [{ id: 'covenant-a', incomplete: false }],
+    customPicks: [], roundEnemies: [], economy: { round: 6, money: 4, level: 2,
+      upgradeCost: 5, readAt: 'first-read', rule: null, next: null, incomes: [] } }
+  const key = shopAdviceContext(base)
+  assert.equal(shopAdviceContext({ ...base, economy: { ...base.economy, readAt: 'second-read' } }), key)
+  assert.notEqual(shopAdviceContext({ ...base, strategyId: 'strategy-b' }), key)
+  assert.notEqual(shopAdviceContext({ ...base, bannedOperators: ['guard-a'] }), key)
+  assert.notEqual(shopAdviceContext({ ...base, economy: { ...base.economy, level: 3 } }), key)
 })

@@ -21,6 +21,20 @@ export function currentShopFacts(advice: ShopAdvice | null, economy: Economy | n
     ? facts : null
 }
 
+/** A change to any input that can affect a shop choice withdraws the old
+ * recommendation immediately, even if this round's displayed money matches. */
+export function shopAdviceContext(match: MatchInfo): string {
+  const economy = match.economy
+  return JSON.stringify([
+    match.source, match.recognizedAt, match.mode?.id, match.strategyId, match.bossId,
+    [...match.enemyTypes].sort(), [...match.bannedOperators].sort(), match.bansScanned,
+    match.covenants.map(item => [item.id, item.incomplete]).sort((a, b) => String(a[0]).localeCompare(String(b[0]))),
+    match.customPicks, match.roundEnemies,
+    economy?.round, economy?.money, economy?.level, economy?.upgradeCost,
+    economy?.rule, economy?.next, economy?.incomes,
+  ])
+}
+
 type ShopFacts = NonNullable<ShopAdvice['facts']>
 
 /** If a tracked guide is unusable, keep the observed shelf available for a

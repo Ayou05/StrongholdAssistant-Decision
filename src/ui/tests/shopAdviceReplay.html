@@ -136,6 +136,22 @@
     await tick()
     assert(!primary() && title().includes('等本回合资金更新'), '旧资金不能触发任何识别')
     assert(!calls.slice(beforeClick).some(m => ['rescan','runActions','runRecommendedShopAction'].includes(m)), '对局中不得触发开局扫描或代点')
+    send({ event: 'match', data: current })
+    const sameMoneyAdvice = { ...modeled, stateRevision: 11,
+      facts: { ...modeled.facts, money: current.economy.money, targetLineupId: null } }
+    send({ event: 'shopAdvice', data: sameMoneyAdvice })
+    await tick()
+    assert(app.shopAdvice?.stateRevision === 11, '应记录当前商店建议编号')
+    send({ event: 'match', data: { ...current, strategyId: 'changed-strategy' } })
+    await tick()
+    assert(app.shopAdvice === null && !title().includes('升级'), '同回合、同资金更换策略后须撤回旧建议')
+    send({ event: 'shopAdvice', data: sameMoneyAdvice })
+    await tick()
+    assert(app.shopAdvice === null, '更换策略后迟到的旧编号不能恢复建议')
+    send({ event: 'match', data: { ...current, strategyId: 'changed-strategy',
+      economy: { ...current.economy, level: 5 } } })
+    await tick()
+    assert(app.shopAdvice === null, '本数变化后须保持旧建议撤回')
     result.textContent = JSON.stringify(observations)
     result.dataset.status = 'pass'
   } catch (error) {
