@@ -16,7 +16,8 @@ public sealed class BoardRouteFilterTests(ITestOutputHelper output) : IDisposabl
     private async Task<HostApi> Create(string[] types, string? boss = null)
     {
         var api = await HostApi.CreateAsync(Data, _directory);
-        api.ApplyRecognizedMatch(api.Match with { EnemyTypes = types, BossId = boss }, []);
+        api.ApplyRecognizedMatch(api.Match with { Mode = new("mode_multi_hard", "绝境模拟"),
+            EnemyTypes = types, BossId = boss }, []);
         return api;
     }
 
@@ -38,7 +39,7 @@ public sealed class BoardRouteFilterTests(ITestOutputHelper output) : IDisposabl
     public async Task ReadGroundGroupRemovesFlyingAndUnmatchedNameRestoresPossibilities()
     {
         var api = await Create(["FLY", "DOT"]);
-        var streams = (await PlacementAdapter.LoadAsync(Data)).RoundStreams(5, null, false, api.Match.EnemyTypes, null);
+        var streams = (await PlacementAdapter.LoadAsync(Data)).RoundStreams(5, api.Match.Mode!.Id, false, api.Match.EnemyTypes, null);
         var ground = streams.First(s => s.Spawns.All(e => !e.Flying));
         api.ApplyRoundEnemies(5, ground.Spawns.Select(e => e.Profile.Name).Distinct());
         var before = Routes();
@@ -91,7 +92,7 @@ public sealed class BoardRouteFilterTests(ITestOutputHelper output) : IDisposabl
         api.RecognizeBoard = (_, _, _) => throw new InvalidOperationException("信息更新不应重新识别棋盘");
         Assert.Contains(first.Routes, r => r.Motion == "fly");
         api.ApplyRecognizedMatch(api.Match with { EnemyTypes = ["FLY", "DOT"] }, []);
-        var streams = (await PlacementAdapter.LoadAsync(Data)).RoundStreams(5, null, false, api.Match.EnemyTypes, null);
+        var streams = (await PlacementAdapter.LoadAsync(Data)).RoundStreams(5, api.Match.Mode!.Id, false, api.Match.EnemyTypes, null);
         var ground = streams.First(s => s.Spawns.All(e => !e.Flying));
         var names = ground.Spawns.Select(e => e.Profile.Name).Distinct().ToArray();
         api.ApplyRoundEnemies(5, names);
@@ -109,7 +110,7 @@ public sealed class BoardRouteFilterTests(ITestOutputHelper output) : IDisposabl
         Assert.Equal(6, events[^1]!.Round);
         Assert.Contains(events[^1]!.Routes, r => r.Motion == "fly");
         var round6 = events[^1]!;
-        var nextStreams = (await PlacementAdapter.LoadAsync(Data)).RoundStreams(6, null, false, api.Match.EnemyTypes, null);
+        var nextStreams = (await PlacementAdapter.LoadAsync(Data)).RoundStreams(6, api.Match.Mode!.Id, false, api.Match.EnemyTypes, null);
         api.ApplyRoundEnemies(6, nextStreams.First(s => s.Spawns.All(e => !e.Flying)).Spawns.Select(e => e.Profile.Name).Distinct());
         Assert.DoesNotContain(events[^1]!.Routes, r => r.Motion == "fly");
         Describe(round6, events[^1]!);
