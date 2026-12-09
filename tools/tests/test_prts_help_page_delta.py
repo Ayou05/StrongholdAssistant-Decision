@@ -55,6 +55,25 @@ class HelpPageDeltaTests(unittest.TestCase):
         self.assertIn('调配池计数', changes[0])
         self.assertIn('另有 1 处', changes[1])
 
+    def test_prts_diff_surfaces_both_miracle_conditions_before_layout_edits(self):
+        rows = [
+            ('按钮移到右侧', '按钮移到左侧'),
+            ('盟约“奇迹”到达100层以上时，保证至少刷新出1名等于调度中心等级的干员。', ''),
+            ('', '【奇迹】的二阶段效果会在刷新后将最右侧栏位总是替换为等于调度中心等级的干员。'),
+            ('奖励使用叠加层', '奖励使用浮层'),
+        ]
+        diff = ''.join('<tr><td class="diff-deletedline"><div>' + old + '</div></td>'
+                       '<td class="diff-addedline"><div>' + new + '</div></td></tr>'
+                       for old, new in rows)
+        payload = json.dumps({'compare': {'fromrevid': 458393, 'torevid': 458438,
+                                          '*': diff}}).encode()
+        with patch.object(module, 'urlopen', return_value=io.BytesIO(payload)):
+            changes = module.prts_compare_delta(458393, 458438, limit=2)
+        self.assertIn('二阶段效果', changes[0])
+        self.assertIn('最右侧栏位', changes[0])
+        self.assertIn('到达100层以上', changes[1])
+        self.assertIn('另有 2 处', changes[2])
+
     def test_protocol_page_change_has_bounded_source_excerpt(self):
         diff = ('<tr><td class="diff-deletedline"><div>旧帮助入口</div></td>'
                 '<td class="diff-addedline"><div>新帮助入口</div></td></tr>')

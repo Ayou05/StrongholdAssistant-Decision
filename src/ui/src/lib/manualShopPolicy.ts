@@ -83,7 +83,7 @@ export function manualShopStep(
   const carryNote = (balance: number) => economy.rule !== 'carry' ? ''
     : `利滚利：${balance >= 5 ? '仍保住下回合额外 +1' : money >= 5 ? '余额跌破 5，下回合失去额外 +1' : '余额仍不足 5，下回合没有额外 +1'}${nextWith(balance) != null ? `；若本轮不再花钱，下回合约 ${nextWith(balance)}` : ''}。`
   const miracleNote = miracleTier === economy.level
-    ? `PRTS：奇迹已读到 100 层，本次刷新至少有一名 ${miracleTier} 阶干员；不保证是目标卡。` : ''
+    ? `奇迹二阶段已达 100 层：刷新后最右侧固定为 ${miracleTier} 阶干员，具体是谁未知。` : ''
   const refreshEffect = strategyRefresh(strategyId, facts, bonds?.deployedNames ?? null, bonds?.operators ?? [])
   const unmodeled = '未估算其余策略效果、后续抽卡和战斗收益。'
   // A guide may target level 6 while the shop is still level 4. The HUD cost

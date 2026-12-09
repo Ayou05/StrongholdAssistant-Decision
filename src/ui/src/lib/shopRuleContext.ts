@@ -5,11 +5,13 @@ export function countsBenchForCovenant(id: string): boolean {
   return id === 'visi' || id === 'mira' || id === 'invest'
 }
 
-/** PRTS help: at 100 奇迹 layers, a refresh contains a current-level operator. */
+/** PRTS covenant report rev.457327 + help-v2 rev.458438: at stage two after 100 layers,
+ * a refresh replaces the rightmost slot with a current-level operator. This is a display
+ * hint only; unknown future stock is not scored as a guaranteed target operator. */
 export function miracleRefreshTier(bar: readonly CovenantBarItem[] | null | undefined,
   economy: Economy | null | undefined): number | null {
   if (economy?.round == null || economy.level == null || economy.level < 1 || economy.level > 6) return null
-  return bar?.some(item => item.id === 'mira' && item.level != null && item.level >= 1
+  return bar?.some(item => item.id === 'mira' && item.level != null && item.level >= 2
     && item.layers != null && item.layers >= 100 && item.round === economy.round) ? economy.level : null
 }
 

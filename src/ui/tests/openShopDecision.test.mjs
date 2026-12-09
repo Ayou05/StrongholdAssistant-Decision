@@ -174,9 +174,9 @@ test('an observed miracle tier changes only refresh evidence, not the chosen act
   const observed = openShopDecision(e, shop, field, ops, [], new Set(), null, 4)
   assert.deepEqual(observed.choices.map(choice => choice.kind), plain.choices.map(choice => choice.kind))
   const refresh = observed.choices.find(choice => choice.kind === 'refresh')
-  assert.match(refresh.note, /至少有一名 4 阶干员；不保证是目标卡/)
+  assert.match(refresh.note, /奇迹二阶段已达 100 层：刷新后最右侧固定为 4 阶干员，具体是谁未知/)
   assert.match(refresh.note, /免费刷新次数可留到后续回合/)
-  assert.doesNotMatch(plain.choices.find(choice => choice.kind === 'refresh').note, /奇迹已读到/)
+  assert.doesNotMatch(plain.choices.find(choice => choice.kind === 'refresh').note, /奇迹二阶段/)
 })
 
 test('ordinary leftover funds expire, so a legal buy outranks doing nothing when refresh is unavailable', () => {
