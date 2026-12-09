@@ -34,6 +34,7 @@ README = (
     '完整解压到新文件夹。手操辅助：运行 StrongholdAssistant.exe。\r\n'
     '自动刷角标短测只用于极速模拟：先在游戏里放弃已有存档并回到卫戍活动首页。\r\n'
     '双击 Run-BadgeNight.cmd 测原有自动路线；双击 Run-Smart-BadgeNight-Test.cmd 测新的买牌与刷新判断。两个入口默认都只跑一局。\r\n'
+    '以上两个启动文件都在最外层；Run-Patched-BadgeNight.cmd 位于 BadgeNight 子文件夹。\r\n'
     '自动模式和手操侧栏是独立程序；不要同时控制游戏。\r\n'
     '测试结束后双击 Collect-BadgeNight-Report.cmd，桌面会生成最新一局报告 ZIP；请连同游戏结算截图一起发送。\r\n'
     '原始报告在 %LOCALAPPDATA%\\StrongholdAssistant\\BadgeNight\\nightly-runs\\。\r\n'

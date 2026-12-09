@@ -1,5 +1,5 @@
 {
-  "source_head": "13e3955302e3a43ab56ab2f8ec07589ea8c9c6c3",
+  "source_head": "dfab05c80e2ec6d1752ada92e90690983d9b8cae",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -12179,8 +12179,8 @@
     },
     {
       "path": "scripts/assemble-combined-portable.py",
-      "size": 7190,
-      "sha256": "882809343a43e3600308a96f407f58ee141524cb63536cbdc8e1c78c4e946454"
+      "size": 7303,
+      "sha256": "75335e900b724cb235a5440869031d76ec980ac4c2e1552ba32ed0630b3a5185"
     },
     {
       "path": "scripts/assemble-manual-ui-refresh.py",
@@ -12434,8 +12434,8 @@
     },
     {
       "path": "scripts/replace-combined-badge.py",
-      "size": 7962,
-      "sha256": "7e62efd6958dabfc8a5e84e72b729e567717e6d739ba77df219e292253442070"
+      "size": 8075,
+      "sha256": "fee0967fa770a27e00f0871c7d58510580ce311e387072f40caac04cc756dd5e"
     },
     {
       "path": "scripts/review-prts-runtime-membership.py",
@@ -24459,8 +24459,8 @@
     },
     {
       "path": "tools/tests/test_assemble_combined_portable.py",
-      "size": 4285,
-      "sha256": "8b2c6f655c1dd3319e0d13ea58c0af59536755b55dcca1199ea9871923c7ab94"
+      "size": 4403,
+      "sha256": "e26b6c568c5de577645e797d465b0d02e45cee64923b1c18920de0818c6d43e8"
     },
     {
       "path": "tools/tests/test_assemble_manual_ui_refresh.py",
@@ -24554,8 +24554,8 @@
     },
     {
       "path": "tools/tests/test_replace_combined_badge.py",
-      "size": 4097,
-      "sha256": "cb7c46e13e3849ddf49f61d24aa65cec73ddbf14f2961371eb66bacea0b0ea34"
+      "size": 4216,
+      "sha256": "a0a38a61091586fdc91807a528317547965239fe51c9627cad5dac191cdc9806"
     },
     {
       "path": "tools/tests/test_review_prts_runtime_membership.py",

@@ -47,6 +47,7 @@ class ReplaceCombinedBadgeTests(unittest.TestCase):
                 self.assertIn(b'--runs 1 --attempts 1 --external-shop',
                               archive.read(f"{root}/Run-Smart-BadgeNight-Test.cmd"))
                 self.assertIn('默认都只跑一局'.encode(), archive.read(f"{root}/COMBINED-READ-ME.txt"))
+                self.assertIn('位于 BadgeNight 子文件夹'.encode(), archive.read(f"{root}/COMBINED-READ-ME.txt"))
                 self.assertIn('只用于极速模拟'.encode(), archive.read(f"{root}/COMBINED-READ-ME.txt"))
                 self.assertIn('放弃已有存档'.encode(), archive.read(f"{root}/COMBINED-READ-ME.txt"))
                 self.assertIn(b"Collect-BadgeNight-Report.cmd",

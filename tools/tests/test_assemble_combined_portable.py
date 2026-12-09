@@ -57,6 +57,7 @@ class CombinedPortableTests(unittest.TestCase):
                 self.assertIn(b'Collect-BadgeNight-Report.cmd', collector)
                 self.assertEqual(b'badge collector', archive.read(root + 'BadgeNight/Collect-BadgeNight-Report.cmd'))
                 self.assertIn('默认都只跑一局'.encode(), archive.read(root + 'COMBINED-READ-ME.txt'))
+                self.assertIn('位于 BadgeNight 子文件夹'.encode(), archive.read(root + 'COMBINED-READ-ME.txt'))
                 self.assertIn('只用于极速模拟'.encode(), archive.read(root + 'COMBINED-READ-ME.txt'))
                 self.assertIn('放弃已有存档'.encode(), archive.read(root + 'COMBINED-READ-ME.txt'))
                 self.assertIn('桌面会生成最新一局报告 ZIP'.encode(), archive.read(root + 'COMBINED-READ-ME.txt'))
