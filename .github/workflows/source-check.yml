@@ -28,7 +28,7 @@ jobs:
       - name: Compile desktop source
         run: dotnet build StrongholdAssistant.sln -c Release
       - name: Run source-only shop decision tests
-        run: dotnet test src/StrongholdAssistant.Tests/StrongholdAssistant.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~ShopSnapshotStaysStableUntilAChoiceInputChanges|FullyQualifiedName~OpeningSecondRequiresOneFreshConfirmedReserveAndCompleteShelf|FullyQualifiedName~TradeoffUsesObservedPriceMoneyAndHeldCopies|FullyQualifiedName~ObservableShopFactsRemainAvailableWithoutAModelRecommendation"
+        run: dotnet test src/StrongholdAssistant.Tests/StrongholdAssistant.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~ShopSnapshotStaysStableUntilAChoiceInputChanges|FullyQualifiedName~OpeningSecondRequiresOneFreshConfirmedReserveAndCompleteShelf|FullyQualifiedName~TradeoffUsesObservedPriceMoneyAndHeldCopies|FullyQualifiedName~ObservableShopFactsRemainAvailableWithoutAModelRecommendation|FullyQualifiedName~ClearSimulatorTests"
       - name: Compile badge runner and opening recognizer
         run: |
           dotnet build src/StrongholdAssistant.BadgeNight/StrongholdAssistant.BadgeNight.csproj -c Release
