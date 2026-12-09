@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import zipfile
 
@@ -29,6 +30,7 @@ def package(base: Path, candidate: Path, output: Path, revision: str,
         after = {item.filename: item for item in new.infolist()}
         changed = [name for name, item in after.items() if name not in before
                    or (item.CRC, item.file_size) != (before[name].CRC, before[name].file_size)]
+        receipt_name = root + 'UI-BUILD-RECEIPT.json'
         if ui_only:
             # A prior build receipt may describe the base package. It is not
             # part of this UI-only update, but every runtime file must match.
@@ -41,6 +43,11 @@ def package(base: Path, candidate: Path, output: Path, revision: str,
             if runtime_changes or runtime_removals:
                 raise ValueError(f'纯界面更新发现运行文件变化：{(runtime_changes + runtime_removals)[:5]}')
             changed = [name for name in changed if name != ignored_receipt]
+        # The candidate may itself have been layered on another ZIP. The
+        # installable update's receipt must name this update's actual base.
+        rebase_receipt = receipt_name in changed
+        if rebase_receipt:
+            changed = [name for name in changed if name != receipt_name]
         allowed = lambda name: name.startswith(root + 'ui/') or name.startswith(root + 'data/') and name.endswith('.json') \
             or name.removeprefix(root) in MANAGED
         unsupported = [name for name in changed if not allowed(name)]
@@ -64,6 +71,12 @@ def package(base: Path, candidate: Path, output: Path, revision: str,
         with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as result:
             for name in changed:
                 result.writestr(name, new.read(name))
+            if rebase_receipt:
+                receipt = json.loads(new.read(receipt_name))
+                with base.open('rb') as stream:
+                    receipt['baseZipSha256'] = hashlib.file_digest(stream, 'sha256').hexdigest()
+                receipt['scope'] = 'UI update over the named base ZIP; runtime files unchanged'
+                result.writestr(receipt_name, json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
             result.writestr(root + 'REVIEW-REVISION.txt', revision + '\r\n')
             result.writestr(root + 'REVIEW-READ-ME.txt', readme)
         with zipfile.ZipFile(output) as result:
@@ -71,9 +84,11 @@ def package(base: Path, candidate: Path, output: Path, revision: str,
                 raise ValueError('更新包完整性检查失败')
             if any(result.read(name) != new.read(name) for name in changed):
                 raise ValueError('更新包内容与候选完整包不同')
+            if rebase_receipt and json.loads(result.read(receipt_name))['baseZipSha256'] != receipt['baseZipSha256']:
+                raise ValueError('更新包底包摘要不一致')
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     output.with_suffix(output.suffix + '.sha256').write_text(f'{digest}  {output.name}\n', encoding='ascii')
-    return len(changed), digest
+    return len(changed) + int(rebase_receipt), digest
 
 
 if __name__ == '__main__':
