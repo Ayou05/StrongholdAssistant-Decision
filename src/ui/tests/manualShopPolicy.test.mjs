@@ -302,10 +302,12 @@ test('keeps carry interest ahead of a paid refresh but still shows the tradeoff'
     rule: 'carry', next: 16 }, null, true, new Set(), new Set())?.kind, 'refresh')
 })
 
-test('does not spend a paid refresh on a frozen shelf or an unread refresh price', () => {
+test('allows an active paid refresh on a frozen shelf, but never invents an unread price', () => {
   const offered = { ...facts(4, []), frozen: true, refreshCost: 1 }
-  assert.equal(manualShopStep(offered, { ...economy, money: 4 }, null,
-    true, new Set(), new Set()), null)
+  const choice = manualShopStep(offered, { ...economy, money: 4 }, null,
+    true, new Set(), new Set())
+  assert.equal(choice?.kind, 'refresh')
+  assert.match(choice.note, /商店已冻结.*仍可主动刷新/)
   assert.equal(manualShopStep({ ...offered, frozen: false, refreshCost: null },
     { ...economy, money: 4 }, null, true, new Set(), new Set()), null)
 })
@@ -405,6 +407,10 @@ test('uses an observed free refresh at level five for a stage pair before a due 
     null, new Set(), null, null, null, pair)?.kind, 'upgrade')
   assert.equal(manualShopStep({ ...shelf, frozen: null }, ...args,
     null, new Set(), null, null, null, pair)?.kind, 'upgrade')
+  const frozen = manualShopStep({ ...shelf, frozen: true }, ...args,
+    null, new Set(), null, null, null, pair)
+  assert.equal(frozen?.kind, 'refresh')
+  assert.equal(frozen.reason, 'promotion_search')
   assert.equal(manualShopStep(shelf, ...args, null, new Set(), null, null, null,
     { ...pair, round: 3 })?.kind, 'upgrade')
   assert.equal(manualShopStep(shelf, ...args, null, new Set(), null, null, null,
@@ -434,7 +440,9 @@ test('shows one paid five-shop promotion search only while the upgrade remains a
   assert.match(result.alternative?.note ?? '', /若刷到，先按实际售价确认能否买下/)
   assert.match(result.alternative?.note ?? '', /尚无可靠出率/)
   assert.equal(choose({ ...shelf, money: 10, refreshCost: 2 }, 10)?.alternative, null)
-  assert.equal(choose({ ...shelf, frozen: true }, 12)?.alternative, null)
+  assert.match(choose({ ...shelf, frozen: true }, 12)?.alternative?.title ?? '',
+    /先刷新找本阶段主力的第三张/)
+  assert.equal(choose({ ...shelf, frozen: null }, 12)?.alternative, null)
   const star = { round: 4, units: [{ operator: '星极', elite: false, status: 'sure' }] }
   const starResult = manualShopStep(shelf, levelFive, { round: 4, level: 6 }, true,
     new Set(['星极']), new Set(['星极']), new Set(), null, new Set(),
