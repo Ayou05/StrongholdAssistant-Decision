@@ -62,8 +62,52 @@ def target_events(events):
             'contentDigest': hashlib.sha256(content.encode()).hexdigest()[:12] if content else None,
             'modeId': data.get('modeId'), 'strategyId': data.get('strategyId'),
             'dataFingerprint': data.get('dataFingerprint'),
+            'lineup': lineup,
         })
     return timeline
+
+
+def guide_coverage(round_rows, targets):
+    """Show observed holdings against the selected stage, without inferring a win."""
+    if not round_rows or not targets:
+        return []
+    last_round = max((row.get('round') or 0 for row in round_rows), default=0)
+    timeline = sorted((item for item in targets if timestamp(item.get('at'))),
+                      key=lambda item: timestamp(item['at']))
+    observations = []
+    for row in round_rows:
+        end = timestamp(row.get('endAt'))
+        if not end or not isinstance(row.get('units'), list):
+            continue
+        selected = next((item for item in reversed(timeline) if timestamp(item['at']) <= end), None)
+        lineup = selected.get('lineup') if selected else None
+        if not lineup:
+            continue
+        number = row.get('round')
+        stage = next((item for item in lineup.get('stages') or []
+                      if item.get('fromRound', 0) <= number <= item.get('toRound', 0)), None)
+        if stage is None:
+            if number != last_round:
+                continue
+            stage = lineup
+            label = '本局末次记录'
+        else:
+            label = stage.get('name') or f"第 {number} 回合阶段"
+        fixed = {item.get('name') for item in stage.get('members') or [] if item.get('name')}
+        groups = stage.get('groups') or []
+        required = len(fixed) + sum(max(0, group.get('need') or 0) for group in groups)
+        if required == 0:
+            continue
+        units = [item for item in row['units'] if item.get('zone') in ('board', 'bench')]
+        held = {item.get('operator') for item in units if item.get('operator')}
+        matched = len(fixed & held) + sum(min(group.get('need') or 0,
+            len(held & {item.get('name') for item in group.get('members') or []})) for group in groups)
+        observations.append({
+            'round': number, 'stage': label, 'matched': matched, 'required': required,
+            'unresolvedCells': sum(not item.get('operator') for item in units),
+            'targetName': selected['name'],
+        })
+    return observations
 
 
 def confirmed_third_offers(state, facts):
@@ -227,6 +271,7 @@ def summarize(package: Path):
     level_six_tiers = [tier for (_, level, _), tiers in shelves.items() if level == 6 for tier in tiers]
     choices = five_level_choices(events)
     targets = target_events(events)
+    coverage = guide_coverage(rounds, targets)
     return {
         'mode': (meta.get('match') or {}).get('mode'),
         'theme': (meta.get('context') or {}).get('theme'),
@@ -256,6 +301,7 @@ def summarize(package: Path):
         },
         'result': result,
         'targets': targets,
+        'guideCoverage': coverage,
     }
 
 
@@ -289,6 +335,17 @@ def render(summary):
             lines.append('目标阵容与导入时的攻略内容不同，成绩不能归给原帖。')
         else:
             lines.append('选中目标只证明助手追踪过这套打法；还需核对实际操作、难度和结算，才能用于攻略审核。')
+    coverage = summary['guideCoverage']
+    if coverage:
+        lines.extend(['', '### 记录到的阶段成型情况', '',
+                      '| 回合 | 目标阶段 | 已持有 / 要求 | 未认出格子 |',
+                      '|---:|---|---:|---:|'])
+        for item in coverage[-5:]:
+            lines.append(f"| {item['round']} | {item['stage']} | {item['matched']}/{item['required']} | "
+                         f"{item['unresolvedCells']} |")
+        if len(coverage) > 5:
+            lines.append(f"其余 {len(coverage) - 5} 次阶段对照保留在原始采集记录中。")
+        lines.append('这里仅对照场上和备战区识别到的干员名单；未读到的格子、精锐、装备、站位和实际操作仍需复核。')
     lines.extend(['', '| 回合 | 开店认出 | 买牌 | 刷新 | 宿主首次产出 | 侧栏首次绘制 | 侧栏首条推荐 | 建议更新 / 撤回 | 休整末帧 |',
         '|---:|---:|---:|---:|---:|---:|---:|---:|---|',
     ])
