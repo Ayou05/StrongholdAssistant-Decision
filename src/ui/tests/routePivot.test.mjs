@@ -3,7 +3,8 @@ import test from 'node:test'
 import { advanceRouteMemory, consecutiveRouteMisses, recordRouteShop, routeMemoryAfterMatch, routePivot } from '../src/lib/routePivot.ts'
 
 const route = (id, { owned = 0, needed = 4, keyOwned = 0, keyVisible = 0, keyOffers = 0, offers = [], keyOfferSlots = [], status = 'candidate', globalOnly = false } = {}) => ({
-  lineup: { id, name: id }, assessment: { status, globalOnly }, owned, needed, keyOwned, keyVisible, keyOffers, keyOfferSlots, offers,
+  lineup: { id, name: id }, assessment: { status, globalOnly }, autoApproved: true,
+  owned, needed, keyOwned, keyVisible, keyOffers, keyOfferSlots, offers,
 })
 const offer = (shopSlot, name, price, affordable = true) => ({ shopSlot, name, price, affordable })
 const facts = (offers, overrides = {}) => ({
@@ -64,6 +65,17 @@ test('a replacement guide with its own review problem is not a one-click pivot',
   assert.equal(provisional?.route.lineup.id, '禁用待确认')
   assert.equal(provisional?.reason, 'blocked')
   assert.equal(provisional?.route.assessment.globalOnly, true)
+})
+
+test('an unpublished imported guide stays available to inspect but never becomes an automatic pivot', () => {
+  const key = offer(1, '攻略核心', 3)
+  const original = route('原路线', { status: 'blocked' })
+  const imported = { ...route('森空岛攻略', { owned: 3, keyOfferSlots: [1], offers: [key] }),
+    autoApproved: false }
+  assert.equal(routePivot([original, imported], '原路线', facts([key], { benchFull: false }), 6, 0), null)
+  const published = { ...imported, autoApproved: true }
+  assert.equal(routePivot([original, published], '原路线', facts([key], { benchFull: false }), 6, 0)?.route.lineup.id,
+    '森空岛攻略')
 })
 
 test('a visible but unaffordable original key is not counted as a missed shop', () => {

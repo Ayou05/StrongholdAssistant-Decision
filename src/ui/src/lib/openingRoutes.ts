@@ -2,6 +2,7 @@ import type { Catalog, Lineup, MatchInfo } from './api/types'
 import { assessLineupCandidate, lineupRecommendationReady, type CandidateAssessment } from './lineupAssessment'
 import { isPrtsDisplayOnly } from './operatorAvailability'
 import { allStages, currentStage } from './stages'
+import { autoRoutePublished } from './guidePublication'
 
 type Offer = { shopSlot: number; name: string; price: number; affordable: boolean }
 
@@ -10,6 +11,8 @@ export type OpeningRoute = {
   assessment: CandidateAssessment
   target: boolean
   recommendable: boolean
+  /** Maintainer-reviewed result for automatic route choice; manual targets remain available. */
+  autoApproved: boolean
   owned: number | null
   needed: number
   keyOwned: number
@@ -43,6 +46,7 @@ export function openingRoutes(
         lineup.origin?.sourceVersion ?? undefined),
       target: lineup.id === targetId,
       recommendable: lineupRecommendationReady(lineup, catalog),
+      autoApproved: autoRoutePublished(lineup, match),
       owned,
       needed: fixed.length + groups.reduce((count, group) => count + group.need, 0),
       keyOwned: ownedNames ? [...keyNames].filter((name) => ownedNames.has(name)).length : 0,
@@ -54,6 +58,7 @@ export function openingRoutes(
   }).sort((a, b) => Number(b.target) - Number(a.target)
     || Number(a.assessment.status === 'blocked') - Number(b.assessment.status === 'blocked')
     || Number(b.recommendable) - Number(a.recommendable)
+    || Number(b.autoApproved) - Number(a.autoApproved)
     || ((b.owned ?? 0) / Math.max(b.needed, 1)) - ((a.owned ?? 0) / Math.max(a.needed, 1))
     || b.keyOwned - a.keyOwned
     || b.keyOffers - a.keyOffers

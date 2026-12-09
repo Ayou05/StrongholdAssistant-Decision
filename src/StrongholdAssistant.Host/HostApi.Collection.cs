@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Text.Json;
 using ASPAssistant.Core.Models;
 using ASPAssistant.Core.Services;
 using Microsoft.Win32;
@@ -16,6 +17,7 @@ public sealed partial class HostApi
     private string _collectionData = "";
     private readonly object _collectionGate = new();
     private bool _collectionCaptureWasEnabled;
+    private string? _collectedTargetSignature;
     private sealed class PromotionFrameProbe(string recordId, int round, long revision)
     {
         public string RecordId { get; } = recordId;
@@ -61,6 +63,7 @@ public sealed partial class HostApi
         bool justEnabled = Settings.Collect && !_collectionCaptureWasEnabled;
         _collectionCaptureWasEnabled = Settings.Collect;
         _collections?.Enable(Settings.Collect);
+        if (justEnabled) { _collectedTargetSignature = null; CollectTargetLineup(); }
         _fieldTracker.Compared = Settings.Collect ? CollectComparison : null;
         if (!Settings.Collect)
             lock (_collectionGate) { _collectionFrame = null; _collectionObservation = null; _collectionRaw = null; _confirmedFieldSource = null; _promotionFrameProbe = null; }
@@ -194,6 +197,29 @@ public sealed partial class HostApi
         Collect(at, batch => batch.Log("shopAdvice", new
         {
             phase, round, state, advice, lastScannedFrameAt
+        }));
+    }
+
+    // Preserve the exact selected route whenever it changes, including edits to an
+    // already selected lineup. A later result must not be credited to the first route.
+    private void CollectTargetLineup()
+    {
+        if (!Settings.Collect || _activeRecord is null) return;
+        var lineup = _trackingTarget;
+        var snapshot = JsonSerializer.Serialize(lineup, JsonOptions);
+        var signature = $"{_activeRecord}|{_trackingSession.TargetLineupId}|{_trackingSession.Stage}|{snapshot}";
+        if (signature == _collectedTargetSignature) return;
+        _collectedTargetSignature = signature;
+        var at = DateTimeOffset.UtcNow;
+        Collect(at, batch => batch.Log("targetLineup", new
+        {
+            lineupId = _trackingSession.TargetLineupId,
+            selectedStage = _trackingSession.Stage,
+            lineup,
+            modeId = Match.Mode?.Id,
+            strategyId = Match.StrategyId,
+            round = Match.Economy?.Round,
+            dataFingerprint = DataFingerprint
         }));
     }
 

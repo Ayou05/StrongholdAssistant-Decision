@@ -92,6 +92,7 @@ export function routePivot(
     facts.thirdCopies.some(c => c.shopSlot === offer.shopSlot && c.name === offer.name
       && c.price === offer.price && c.normalCopies === 2)
   const candidates = routes.filter(route => route.lineup.id !== targetId && route.assessment.status !== 'blocked'
+    && route.autoApproved === true
     && (route.assessment.status !== 'needs_review' || route.assessment.globalOnly === true)
     && route.recommendable !== false
     && route.owned != null && (blocked || (route.keyOwned >= target.keyOwned

@@ -1,6 +1,7 @@
 import gzip
 import importlib.util
 import json
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -14,6 +15,22 @@ spec.loader.exec_module(module)
 
 
 class ManualCollectionSummaryTests(unittest.TestCase):
+    def test_guide_signature_matches_the_ui_for_stages_and_substitutes(self):
+        lineup = {'goals': [{'id': 'yan', 'level': 2}],
+                  'members': [{'name': '甲', 'key': True, 'elite': True,
+                               'equipment': [{'name': '装备甲', 'priority': True}]}],
+                  'equipment': ['装备乙'], 'groups': [{'need': 1, 'members': [
+                      {'name': '乙'}, {'name': '丙', 'transform': 'yan'}]}],
+                  'stages': [{'fromRound': 1, 'toRound': 3, 'goals': [],
+                              'members': [{'name': '丁'}], 'equipment': [], 'groups': []}],
+                  'upgrades': [{'round': 4, 'level': 3}], 'strategyId': 'strategy-a'}
+        code = "import { lineupEvidenceKey } from './src/ui/src/lib/lineupEvidence.ts'; process.stdout.write(lineupEvidenceKey(JSON.parse(await (async () => { let s=''; for await (const c of process.stdin) s+=c; return s })())));"
+        js = subprocess.run(['node', '--input-type=module', '-e', code],
+                            input=json.dumps(lineup, ensure_ascii=False), text=True,
+                            capture_output=True, check=True,
+                            cwd=SCRIPT.parents[1]).stdout
+        self.assertEqual(js, module.guide_content_key(lineup))
+
     @staticmethod
     def shop_event(level, names, tiers, thirds=(), bought_slot=None):
         prices = {item['shopSlot']: item.get('price', 4) for item in thirds}
@@ -69,6 +86,38 @@ class ManualCollectionSummaryTests(unittest.TestCase):
         self.assertEqual(0, summary['decisionEvents'])
         self.assertEqual(0, summary['displayCount'])
         self.assertIn('不能据此断定当时没有出现建议', module.render(summary))
+        self.assertIn('不能据此判断本局没有设目标', module.render(summary))
+
+    def test_route_changes_and_edited_guide_are_not_credited_to_original_post(self):
+        original = {'id': 'one', 'name': '第一套', 'goals': [{'id': 'yan', 'level': 1}],
+                    'members': [{'name': '甲', 'key': True}], 'equipment': [],
+                    'groups': [], 'stages': [], 'upgrades': [], 'strategyId': None}
+        original['origin'] = {'kind': 'skland', 'id': 'post-1', 'sourceVersion': 'V3_1_1',
+                              'contentKey': module.guide_content_key(original)}
+        changed = json.loads(json.dumps(original, ensure_ascii=False))
+        changed['members'][0]['name'] = '乙'
+        events = [
+            {'at': '2026-12-03T00:00:00Z', 'kind': 'targetLineup', 'data': {
+                'round': 1, 'lineupId': 'one', 'lineup': original, 'modeId': 'N12',
+                'strategyId': None, 'dataFingerprint': 'rules-a'}},
+            {'at': '2026-12-03T00:00:10Z', 'kind': 'targetLineup', 'data': {
+                'round': 2, 'lineupId': 'one', 'lineup': changed, 'modeId': 'N12',
+                'strategyId': None, 'dataFingerprint': 'rules-a'}},
+        ]
+        summary = module.summarize(self.package(events))
+        self.assertEqual([True, False], [item['originalContent'] for item in summary['targets']])
+        self.assertEqual(['post-1', 'post-1'], [item['sourceId'] for item in summary['targets']])
+        self.assertIn('本局曾换打法或修改阵容', module.render(summary))
+
+    def test_single_selected_guide_is_still_only_a_candidate_for_review(self):
+        lineup = {'id': 'one', 'name': '单一路线', 'goals': [], 'members': [{'name': '甲'}],
+                  'equipment': [], 'strategyId': None}
+        lineup['origin'] = {'kind': 'skland', 'id': 'post-2', 'sourceVersion': 'V3_1_1',
+                            'contentKey': module.guide_content_key(lineup)}
+        summary = module.summarize(self.package([{'at': '2026-12-03T00:00:00Z',
+            'kind': 'targetLineup', 'data': {'round': 1, 'lineup': lineup}}]))
+        self.assertTrue(summary['targets'][0]['originalContent'])
+        self.assertIn('还需核对实际操作、难度和结算', module.render(summary))
 
     def test_display_receipts_separate_host_output_and_visible_recommendation(self):
         package = self.package([
