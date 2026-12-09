@@ -67,7 +67,7 @@ def target_events(events):
     return timeline
 
 
-def guide_coverage(round_rows, targets):
+def guide_coverage(round_rows, targets, result):
     """Show observed holdings against the selected stage, without inferring a win."""
     if not round_rows or not targets:
         return []
@@ -87,7 +87,10 @@ def guide_coverage(round_rows, targets):
         stage = next((item for item in lineup.get('stages') or []
                       if item.get('fromRound', 0) <= number <= item.get('toRound', 0)), None)
         if stage is None:
-            if number != last_round:
+            # A failed or incomplete run has not necessarily reached its final
+            # formation. Only compare it on a cleared final observation.
+            if number != last_round or not result or result.get('cleared') is not True \
+                    or (result.get('reachedRound') or 0) > number:
                 continue
             stage = lineup
             label = '本局末次记录'
@@ -271,7 +274,7 @@ def summarize(package: Path):
     level_six_tiers = [tier for (_, level, _), tiers in shelves.items() if level == 6 for tier in tiers]
     choices = five_level_choices(events)
     targets = target_events(events)
-    coverage = guide_coverage(rounds, targets)
+    coverage = guide_coverage(rounds, targets, result)
     return {
         'mode': (meta.get('match') or {}).get('mode'),
         'theme': (meta.get('context') or {}).get('theme'),

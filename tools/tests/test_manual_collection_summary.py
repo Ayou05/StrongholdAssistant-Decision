@@ -49,7 +49,7 @@ class ManualCollectionSummaryTests(unittest.TestCase):
                                   for i, name in enumerate(names) if i != bought_slot],
                 'thirdCopies': confirmed}}}}
 
-    def package(self, events, round_rows=None):
+    def package(self, events, round_rows=None, result=None):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         path = Path(temp.name) / 'one-match.zip'
@@ -65,7 +65,9 @@ class ManualCollectionSummaryTests(unittest.TestCase):
             rest = [json.dumps(row) for row in events[1:]]
             archive.writestr('log.jsonl.gz', gzip.compress(('\n'.join(first) + '\n').encode())
                              + gzip.compress(('\n'.join(rest) + '\n').encode()))
-            archive.writestr('result.json', json.dumps({'cleared': True, 'reachedRound': 1}))
+            archive.writestr('result.json', json.dumps(result if result is not None else {
+                'cleared': True, 'reachedRound': max((row.get('round') or 0 for row in
+                    (round_rows if round_rows is not None else [default_round])), default=0)}))
         return path
 
     def test_concatenated_logs_capture_advice_latency_and_withdrawal(self):
@@ -158,6 +160,20 @@ class ManualCollectionSummaryTests(unittest.TestCase):
         self.assertEqual('转阵路线', summary['guideCoverage'][0]['targetName'])
         self.assertEqual(0, summary['guideCoverage'][0]['matched'])
         self.assertIn('本局曾换打法或修改阵容', module.render(summary))
+
+    def test_early_failure_does_not_score_the_unreached_final_formation(self):
+        lineup = {'id': 'one', 'name': '后期成型', 'goals': [],
+                  'members': [{'name': '六阶核心'}], 'equipment': [], 'strategyId': None,
+                  'stages': [{'fromRound': 1, 'toRound': 1, 'members': [{'name': '前期卡'}]}]}
+        event = {'at': '2026-12-03T00:00:00Z', 'kind': 'targetLineup',
+                 'data': {'lineup': lineup}}
+        rounds = [{'round': 1, 'endAt': '2026-12-03T00:00:03Z', 'units': [
+            {'zone': 'board', 'operator': '前期卡'}]},
+            {'round': 2, 'endAt': '2026-12-03T00:00:09Z', 'units': [
+                {'zone': 'board', 'operator': '前期卡'}]}]
+        failed = module.summarize(self.package([event], rounds,
+            result={'cleared': False, 'reachedRound': 2}))
+        self.assertEqual([1], [row['round'] for row in failed['guideCoverage']])
 
     def test_display_receipts_separate_host_output_and_visible_recommendation(self):
         package = self.package([
