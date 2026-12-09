@@ -1,5 +1,5 @@
 {
-  "source_head": "a6eb67783ab3d77b2b5efc9fbbcfa98c03048043",
+  "source_head": "7e1bffedf86f44b19f41b4d88b10c4174ed2ce42",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -12484,8 +12484,8 @@
     },
     {
       "path": "scripts/summarize_manual_collection.py",
-      "size": 16327,
-      "sha256": "d9bf3f8282c9fb58906c97c29c4d23c2a97981804e4cfbe49e05b632492f160d"
+      "size": 20138,
+      "sha256": "2f4a589944dd9b6308d9be0a9808ae264f77ee3bf5b125391acc60fee1cae8ed"
     },
     {
       "path": "scripts/sync-reviewed-prts-runtime.py",
@@ -13379,8 +13379,8 @@
     },
     {
       "path": "src/StrongholdAssistant.Host/CollectionStore.cs",
-      "size": 13825,
-      "sha256": "3a37116b42d919125f2a8b96c8749fa6c80e0745e9cfc6ee2dffc17bbb4863bf"
+      "size": 14164,
+      "sha256": "43e3f78594d8f1406ce18010ef95582ff50b3dbeb714112cf478458828bcc3c5"
     },
     {
       "path": "src/StrongholdAssistant.Host/DeepLinkChannel.cs",
@@ -13429,8 +13429,8 @@
     },
     {
       "path": "src/StrongholdAssistant.Host/HostApi.Collection.cs",
-      "size": 20828,
-      "sha256": "4affb24bf6d5cdf051660e008432382c9a7271dede0f8416b7c23349d3cf5f00"
+      "size": 22020,
+      "sha256": "078ec269b51e164f2c573c3aaba3dcd0b27e3b4fbb23327ead545d633fe3c338"
     },
     {
       "path": "src/StrongholdAssistant.Host/HostApi.Control.cs",
@@ -13459,8 +13459,8 @@
     },
     {
       "path": "src/StrongholdAssistant.Host/HostApi.History.cs",
-      "size": 7791,
-      "sha256": "7c5e54f76f3c5d988c81097c16165ce490e45d8ad14db565ab242b5397a6a413"
+      "size": 7822,
+      "sha256": "4314cd1432389c0d9bfa86177dedc50648710a535b27585513b82d5521d9e21e"
     },
     {
       "path": "src/StrongholdAssistant.Host/HostApi.IncomeSharing.cs",
@@ -13519,8 +13519,8 @@
     },
     {
       "path": "src/StrongholdAssistant.Host/HostApi.Shop.cs",
-      "size": 11261,
-      "sha256": "93f29c5ffa31f96420d68b66142c904ae6cc9408d1c201fb1d4d7c4d2d8b3c49"
+      "size": 11292,
+      "sha256": "d4d7aa00ec8b74d7719457b5f7caba8b74fc80e4e11f418938497f4b373f7bc4"
     },
     {
       "path": "src/StrongholdAssistant.Host/HostApi.ShopAdvice.cs",
@@ -23609,8 +23609,8 @@
     },
     {
       "path": "src/ui/src/components/DecisionNow.svelte",
-      "size": 35903,
-      "sha256": "38c6568dcf52c2b5ba4cd4ee7d98839c97d59c40cc641b0341d7c6bc0cac7945"
+      "size": 35945,
+      "sha256": "3db761a8163de2ca09a25300a7940cd9e03bb7125fde50cb0b12c526c6d60fce"
     },
     {
       "path": "src/ui/src/components/DetailSheet.svelte",
@@ -23838,6 +23838,11 @@
       "sha256": "1a365a2dbfbf94db1d51f898b2d417185160b87c9862a17a67009f3c26e7d036"
     },
     {
+      "path": "src/ui/src/lib/guidePublication.ts",
+      "size": 1562,
+      "sha256": "3bfe78390f5335266d8ab5bb0a9f8b4e178a0156609489d76d3d2343f0a80536"
+    },
+    {
       "path": "src/ui/src/lib/history.svelte.ts",
       "size": 4716,
       "sha256": "1bcb21518c1d6bb5468f24a6d8c437f5b9275c141608c0ad8e1e813087f84b35"
@@ -23899,8 +23904,8 @@
     },
     {
       "path": "src/ui/src/lib/openingRoutes.ts",
-      "size": 3370,
-      "sha256": "d35c3e81eafd76cf4c96720ed8846d4058b5643f97a47f546b2c2c3b68a465ca"
+      "size": 3657,
+      "sha256": "0a73bdcced15f5e792491d8da7d321dcfe01108e1cc298815f94fb5a49887341"
     },
     {
       "path": "src/ui/src/lib/operatorAvailability.ts",
@@ -23949,8 +23954,8 @@
     },
     {
       "path": "src/ui/src/lib/routePivot.ts",
-      "size": 8267,
-      "sha256": "1befe09df7ef0af45e5f0ac406bfbac6ffcd09f28659eafd869c69844945a9b9"
+      "size": 8302,
+      "sha256": "6334c104945130cb0c260a4bd772e60a8ab6131e82ea293fedc418339d577eaa"
     },
     {
       "path": "src/ui/src/lib/share-history.json",
@@ -24044,8 +24049,8 @@
     },
     {
       "path": "src/ui/src/pages/MatchPage.svelte",
-      "size": 59344,
-      "sha256": "9a167f614632262d12f705be3333575c9fe559341faadda135481f5cedfbbcc9"
+      "size": 59531,
+      "sha256": "24b9214412472dae4fe3bd8a0f4743b7858460309a3cfc5e51bc3dc2914d54c6"
     },
     {
       "path": "src/ui/svelte.config.js",
@@ -24054,8 +24059,8 @@
     },
     {
       "path": "src/ui/tests/lineupAssessment.test.mjs",
-      "size": 9584,
-      "sha256": "41706f468bb415f95bac9bff8880ff6d06956ad14b1bae76dec36a0ef1079d33"
+      "size": 11454,
+      "sha256": "3e629b38a5768e595d1de88c298c0db4424ae9ffe39f50c69ee3e24206398d65"
     },
     {
       "path": "src/ui/tests/liveShopTrajectory.test.mjs",
@@ -24084,8 +24089,8 @@
     },
     {
       "path": "src/ui/tests/routePivot.test.mjs",
-      "size": 13183,
-      "sha256": "72c65e1de38c2c083020b1c8fba99889e0f9e07d0d4be42166ee97d14a1165f2"
+      "size": 13858,
+      "sha256": "935a100ce9c51916b97d550364be8d1b1c290ed483bdce0d6e7a9f15505db160"
     },
     {
       "path": "src/ui/tests/shopAdviceReplay.html",
@@ -24509,8 +24514,8 @@
     },
     {
       "path": "tools/tests/test_manual_collection_summary.py",
-      "size": 9223,
-      "sha256": "ebfedf4833aa67ab369c0fb0539fc015e7eff7af4f118ded7e4af5ee70de8a28"
+      "size": 12779,
+      "sha256": "64fd94c4600fa43204e09e954f429846ad5b8828c246bf2c97aed6b31c7f079f"
     },
     {
       "path": "tools/tests/test_prepare_prts_catalog_release.py",

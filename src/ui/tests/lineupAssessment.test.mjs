@@ -6,6 +6,8 @@ import { createServer } from 'vite'
 const vite = await createServer({ configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)), server: { middlewareMode: true }, appType: 'custom' })
 const { assessLineupCandidate, lineupRecommendationReady } = await vite.ssrLoadModule('/src/lib/lineupAssessment.ts')
 const { openingRoutes } = await vite.ssrLoadModule('/src/lib/openingRoutes.ts')
+const { autoRoutePublished } = await vite.ssrLoadModule('/src/lib/guidePublication.ts')
+const { lineupEvidenceKey } = await vite.ssrLoadModule('/src/lib/lineupEvidence.ts')
 after(() => vite.close())
 
 const catalog = {
@@ -36,6 +38,28 @@ test('unreviewed PRTS operators stay visible but do not become an opening route'
   assert.equal(routes[0].lineup.id, 'known')
   assert.equal(routes.find((route) => route.lineup.id === 'new').recommendable, false)
   assert.deepEqual(routes.find((route) => route.lineup.id === 'new').offers, [])
+})
+
+test('an imported guide needs a matching reviewed publication before automatic route selection', () => {
+  const selected = lineup({ id: 'guide-1', strategyId: 'strategy-a' })
+  selected.origin = { kind: 'skland', id: 'post-1', url: '', author: '', sourceVersion: 'V3_1_1',
+    sourceUpdatedAt: null, contentKey: lineupEvidenceKey(selected) }
+  const currentMatch = match({ bansScanned: true, strategyId: 'strategy-a', mode: { id: 'N12', name: '规程 12' } })
+  const offer = { shopSlot: 0, name: '甲', price: 2, affordable: true }
+  const routes = openingRoutes([selected], catalog, currentMatch, 1, new Set(), [offer], null)
+  assert.equal(routes[0].recommendable, true)
+  assert.equal(routes[0].autoApproved, false)
+  const reviewed = { originKind: 'skland', originId: 'post-1', contentKey: selected.origin.contentKey,
+    sourceVersion: 'V3_1_1', season: 'act3autochess/V3_1_1', modeId: 'N12', strategyId: 'strategy-a' }
+  assert.equal(autoRoutePublished(selected, currentMatch, [reviewed]), true)
+  const selfMade = lineup({ id: 'local-plan', strategyId: 'strategy-a' })
+  assert.equal(autoRoutePublished(selfMade, currentMatch, [reviewed]), false)
+  assert.equal(autoRoutePublished(selfMade, currentMatch, [{ ...reviewed, originKind: 'local',
+    originId: 'local-plan', contentKey: lineupEvidenceKey(selfMade), sourceVersion: null }]), true)
+  assert.equal(autoRoutePublished(selected, match({ ...currentMatch, mode: { id: 'N16' } }), [reviewed]), false)
+  assert.equal(autoRoutePublished(selected, match({ ...currentMatch, strategyId: 'strategy-b' }), [reviewed]), false)
+  selected.members[0].key = true
+  assert.equal(autoRoutePublished(selected, currentMatch, [reviewed]), false)
 })
 
 test('a guide with an unreviewed optional substitute remains recommendable when verified choices suffice', () => {

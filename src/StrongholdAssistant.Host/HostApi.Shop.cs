@@ -106,6 +106,7 @@ public sealed partial class HostApi
         _trackingSession = await SessionAsync();
         _trackingTarget = (await LineupsAsync()).SingleOrDefault(l => l.Id == _trackingSession.TargetLineupId);
         RecomputeTracking();
+        CollectTargetLineup();
     }
 
     private void RecomputeTracking()

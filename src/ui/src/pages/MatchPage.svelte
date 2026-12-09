@@ -583,11 +583,12 @@
     {#if open('lineups')}
     <div class="recs" transition:slide={sl}>
       {#if !m.bansScanned}<p class="route-note">禁用名单尚未读全；以下阵容先看思路，已确认的禁用仍会单独标出。</p>{/if}
-      {#each usable as { lineup, assessment, owned, needed, offers } (lineup.id)}
+      {#each usable as { lineup, assessment, owned, needed, offers, autoApproved } (lineup.id)}
         {@const isT = app.session.targetLineupId === lineup.id}
         <LineupCard lineup={lineup} target={isT}>
           {#snippet evidence()}
             {#if !assessment.globalOnly}<span class:blocked={assessment.status === 'blocked'} class:review={assessment.status === 'needs_review'} title={assessment.reasons.join('；') || '静态检查通过，尚无对应实战证据'}>{assessment.label}</span>{/if}
+            {#if !autoApproved}<span title="可以自行设为目标；这套打法尚未完成本版本、本模式和策略下的实战核验">打法待实测</span>{/if}
             {#if owned !== null}<span title="按本局已识别、未卖出的干员和当前回合的阵容阶段统计；只表示已拿到的牌">当前阶段已拿 {owned}/{needed}</span>{/if}
             {#if offers.length && offerMoney !== null}
               <span class="route-offers" title="只对照当前商店和此回合阵容名单，不代表买入建议">商店可补：{offers.slice(0, 2).map((offer) => `${offer.name} ${offer.price}（${offer.affordable ? `买后余 ${offerMoney - offer.price}` : `还差 ${offer.price - offerMoney}`}）`).join('、')}{offers.length > 2 ? `，另有 ${offers.length - 2} 张` : ''}</span>

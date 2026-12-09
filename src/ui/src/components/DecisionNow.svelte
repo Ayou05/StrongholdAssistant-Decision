@@ -109,10 +109,10 @@
       !operator.obtain && (operator.core.includes(covenant) || operator.extra.includes(covenant))).map(operator => operator.name) : [])
   })
   const openingRoute = $derived(!app.target && freshEconomy && economy && economy.round <= 2
-    ? routes.find((item) => item.assessment.status !== 'blocked' && item.recommendable
+    ? routes.find((item) => item.assessment.status !== 'blocked' && item.recommendable && item.autoApproved
         && (item.owned ?? 0) + item.offers.filter((offer) => offer.affordable).length > 0) ?? null : null)
   const routeAlternatives = $derived(openingRoute ? routes.filter((item) => item.lineup.id !== openingRoute.lineup.id
-    && item.assessment.status !== 'blocked' && item.recommendable).slice(0, 2) : [])
+    && item.assessment.status !== 'blocked' && item.recommendable && item.autoApproved).slice(0, 2) : [])
   const manualStep = $derived(manualShopStep(targetFacts, freshEconomy ? economy : null, upgrade,
     targetUsable, ownedNames, stageNames, sixTierTargets, match.strategyId, strategyMembers, bondContext, miracleTier,
     app.catalog.operators, field.state))

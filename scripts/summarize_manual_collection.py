@@ -3,6 +3,7 @@
 
 import argparse
 import gzip
+import hashlib
 import json
 import zipfile
 from collections import defaultdict
@@ -17,6 +18,52 @@ def rows(raw: bytes):
 
 def timestamp(value):
     return datetime.fromisoformat(value.replace('Z', '+00:00')) if value else None
+
+
+def guide_content_key(lineup):
+    """Match the UI's gameplay-content signature for a saved route snapshot."""
+    def member(item):
+        return [item.get('name'), bool(item.get('elite')), bool(item.get('key')),
+                item.get('transform') or '',
+                [[gear.get('name'), bool(gear.get('priority'))] for gear in item.get('equipment') or []]]
+
+    def part(item):
+        return [
+            [[goal.get('id'), goal.get('level')] for goal in item.get('goals') or []],
+            [member(value) for value in item.get('members') or []],
+            item.get('equipment') or [],
+            [[group.get('need'), [member(value) for value in group.get('members') or []]]
+             for group in item.get('groups') or []],
+        ]
+
+    value = [part(lineup),
+             [[stage.get('fromRound'), stage.get('toRound'), part(stage)]
+              for stage in lineup.get('stages') or []],
+             lineup.get('upgrades') or [], lineup.get('strategyId')]
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+
+
+def target_events(events):
+    timeline = []
+    for event in events:
+        if event.get('kind') != 'targetLineup':
+            continue
+        data = event.get('data') or {}
+        lineup = data.get('lineup')
+        origin = (lineup or {}).get('origin') or {}
+        content = guide_content_key(lineup) if lineup else None
+        timeline.append({
+            'at': event.get('at'), 'round': data.get('round'),
+            'name': lineup.get('name') if lineup else None,
+            'source': origin.get('kind') if origin else 'local' if lineup else None,
+            'sourceId': origin.get('id') if origin else None,
+            'sourceVersion': origin.get('sourceVersion') if origin else None,
+            'originalContent': origin.get('contentKey') == content if origin else None,
+            'contentDigest': hashlib.sha256(content.encode()).hexdigest()[:12] if content else None,
+            'modeId': data.get('modeId'), 'strategyId': data.get('strategyId'),
+            'dataFingerprint': data.get('dataFingerprint'),
+        })
+    return timeline
 
 
 def confirmed_third_offers(state, facts):
@@ -179,6 +226,7 @@ def summarize(package: Path):
     durations = sorted(float(item['milliseconds']) for item in recognition if item.get('milliseconds') is not None)
     level_six_tiers = [tier for (_, level, _), tiers in shelves.items() if level == 6 for tier in tiers]
     choices = five_level_choices(events)
+    targets = target_events(events)
     return {
         'mode': (meta.get('match') or {}).get('mode'),
         'theme': (meta.get('context') or {}).get('theme'),
@@ -207,6 +255,7 @@ def summarize(package: Path):
             'levelSixTierSixSlots': sum(tier == 6 for tier in level_six_tiers),
         },
         'result': result,
+        'targets': targets,
     }
 
 
@@ -217,9 +266,32 @@ def render(summary):
         f"共记录 {len(summary['rounds'])} 回合、{summary['decisionEvents']} 次商店建议变化。",
         f"场上认人 {summary['recognitionCount']} 次，失败 {summary['recognitionErrors']} 次"
         + (f"，耗时中位数 {summary['recognitionMedianMs']:.0f}、最慢 {summary['recognitionMaxMs']:.0f} 毫秒。" if summary['recognitionMedianMs'] is not None else '。'),
-        '', '| 回合 | 开店认出 | 买牌 | 刷新 | 宿主首次产出 | 侧栏首次绘制 | 侧栏首条推荐 | 建议更新 / 撤回 | 休整末帧 |',
-        '|---:|---:|---:|---:|---:|---:|---:|---:|---|',
     ]
+    targets = summary['targets']
+    lines.extend(['', '## 本局追过的打法', ''])
+    if not targets:
+        lines.append('没有目标切换记录；旧版采集包没有这一项，不能据此判断本局没有设目标。')
+    else:
+        lines.extend(['| 记录时刻 | 回合 | 目标 | 来源与版本 | 原攻略内容 |',
+                      '|---|---:|---|---|---|'])
+        for entry in targets:
+            source = ('森空岛' if entry['source'] == 'skland' else '阵容广场'
+                      if entry['source'] == 'plaza' else '自编') if entry['name'] else '—'
+            version = entry['sourceVersion'] or '未标版本'
+            original = ('与导入时相同' if entry['originalContent'] is True else '已改动'
+                        if entry['originalContent'] is False else '—')
+            lines.append(f"| {entry['at'] or '—'} | {entry['round'] or '—'} | "
+                         f"{entry['name'] or '取消目标'} | {source} · {version} | {original} |")
+        distinct = {entry['contentDigest'] for entry in targets if entry['contentDigest']}
+        if len(distinct) > 1:
+            lines.append('本局曾换打法或修改阵容，结算不能直接归给某一篇原攻略。')
+        elif any(entry['originalContent'] is False for entry in targets):
+            lines.append('目标阵容与导入时的攻略内容不同，成绩不能归给原帖。')
+        else:
+            lines.append('选中目标只证明助手追踪过这套打法；还需核对实际操作、难度和结算，才能用于攻略审核。')
+    lines.extend(['', '| 回合 | 开店认出 | 买牌 | 刷新 | 宿主首次产出 | 侧栏首次绘制 | 侧栏首条推荐 | 建议更新 / 撤回 | 休整末帧 |',
+        '|---:|---:|---:|---:|---:|---:|---:|---:|---|',
+    ])
     for item in summary['rounds']:
         first = f"{item['firstAdviceSeconds']:.1f} 秒" if item['firstAdviceSeconds'] is not None else '未记录'
         display = f"{item['firstDisplaySeconds']:.1f} 秒" if item['firstDisplaySeconds'] is not None else '未记录'

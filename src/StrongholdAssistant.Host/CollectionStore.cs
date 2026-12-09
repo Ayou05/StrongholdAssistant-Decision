@@ -204,6 +204,7 @@ internal sealed partial class CollectionStore
                     restStart、restEnd、enemyPanel 为本回合休整首帧、末帧、实际出现的敌人面板，均为 1280 像素宽的 JPEG。没有看到的面板不补图。
                     result.json 在看到结算证据时生成。reachedRound 为到达回合，cleared 为是否通关，finalHp 为结算时可见的顶栏耐久，trophies、score、rank 分别为本局获得奖杯、评分、名次。null 表示未取得对应证据。
                     log.jsonl.gz 中 shopAdvice 事件保存稳定商店画面对应的建议和撤回版本；没有 facts 的 unavailable 事件表示上一条建议已撤回。旧版采集包没有这种事件，不能据此推断当时没有建议。
+                    targetLineup 事件在开局、切换目标或修改当前阵容时保存当时的完整阵容快照、来源信息、回合及规则数据指纹。取消目标也会留下 lineup 为 null 的记录。结算结果只能归给最后实际使用过的路线组合；仅凭选中目标不能证明玩家照建议执行。
                     promotionCandidateFrame 记录五本看见可买第三张后离开棋盘的少量画面；它可能是购买确认或其他面板，仍需人工核对，不能直接当作三选一奖励识别结果。
                     """);
         });

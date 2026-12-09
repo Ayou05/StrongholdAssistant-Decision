@@ -65,6 +65,7 @@ public sealed partial class HostApi
         _history.Add(new(_activeRecord, now, new(Match.Mode, Match.Solo, Match.StrategyId,
             Match.Covenants.ToArray(), Match.BannedOperators.ToArray(), Match.BossId, lineup, [], null, now), null));
         SaveHistory();
+        CollectTargetLineup();
     }
 
     private void RecordRecognizedMatch(bool newMatch, bool opening)
