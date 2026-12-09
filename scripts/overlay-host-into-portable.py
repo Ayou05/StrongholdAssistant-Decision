@@ -16,7 +16,8 @@ HOST_FILES = ('ASPAssistant.Core.dll', 'StrongholdAssistant.dll')
 SNAPSHOT_FILES = ('prts_enemy_review_snapshot.json', 'prts_source_revisions.json')
 
 
-def package(source: Path, published: Path, data: Path, output: Path, revision: str) -> None:
+def package(source: Path, published: Path, data: Path, output: Path, revision: str,
+            readme: Path | None = None) -> None:
     if output.exists():
         raise FileExistsError(output)
     with zipfile.ZipFile(source) as original:
@@ -32,10 +33,13 @@ def package(source: Path, published: Path, data: Path, output: Path, revision: s
         if not replacements.keys() <= set(entries):
             raise ValueError('Source ZIP is missing a required entry')
         marker = f'{root}/HOST-REVISION.txt'
+        readme_name = f'{root}/CANDIDATE-READ-ME.txt'
+        if readme and (not readme.is_file() or readme_name not in entries):
+            raise ValueError('Candidate readme is missing')
         with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED,
                              compresslevel=1, allowZip64=True) as result:
             for item in original.infolist():
-                if item.filename == marker:
+                if item.filename == marker or (readme and item.filename == readme_name):
                     continue
                 path = replacements.get(item.filename)
                 if path is not None:
@@ -43,11 +47,14 @@ def package(source: Path, published: Path, data: Path, output: Path, revision: s
                 else:
                     result.writestr(item, original.read(item))
             result.writestr(marker, revision + '\r\n')
+            if readme:
+                result.write(readme, readme_name)
     with zipfile.ZipFile(source) as original, zipfile.ZipFile(output) as result:
         if result.testzip() is not None or len(result.namelist()) != len(set(result.namelist())):
             raise ValueError('Output ZIP failed integrity or duplicate-name check')
         for item in original.infolist():
-            if item.filename not in replacements and item.filename != marker:
+            if item.filename not in replacements and item.filename != marker \
+                    and not (readme and item.filename == readme_name):
                 if item.CRC != result.getinfo(item.filename).CRC:
                     raise ValueError(f'Unexpected change: {item.filename}')
         for name, path in replacements.items():
@@ -55,6 +62,8 @@ def package(source: Path, published: Path, data: Path, output: Path, revision: s
                 raise ValueError(f'Replacement differs from source: {name}')
         if result.read(marker).decode().strip() != revision:
             raise ValueError('Host revision marker differs')
+        if readme and result.read(readme_name) != readme.read_bytes():
+            raise ValueError('Candidate readme differs from source')
     with output.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     output.with_suffix(output.suffix + '.sha256').write_text(
@@ -69,5 +78,6 @@ if __name__ == '__main__':
     parser.add_argument('data', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--revision', required=True)
+    parser.add_argument('--readme', type=Path, help='replace the candidate instructions')
     args = parser.parse_args()
-    package(args.source, args.published, args.data, args.output, args.revision)
+    package(args.source, args.published, args.data, args.output, args.revision, args.readme)
