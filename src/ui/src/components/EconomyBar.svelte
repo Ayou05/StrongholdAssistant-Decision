@@ -144,7 +144,7 @@
     align-items: center;
     gap: 7px;
     font-size: var(--fs-base);
-    color: var(--fg-3);
+    color: var(--fg-2);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
@@ -233,7 +233,7 @@
     color: var(--mint);
   }
   .muted {
-    color: var(--fg-4);
+    color: var(--fg-2);
   }
   .sep {
     width: 1px;
@@ -253,7 +253,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: var(--fs-sm);
-    color: var(--fg-4);
+    color: var(--fg-2);
   }
   .stale .line b,
   .stale .mn b,
@@ -281,7 +281,7 @@
   .sub {
     margin: 4px 0 0;
     font-size: var(--fs-sm);
-    color: var(--fg-4);
+    color: var(--fg-2);
   }
   .chips {
     display: flex;

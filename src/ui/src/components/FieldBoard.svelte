@@ -630,7 +630,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: var(--fg-3);
+    color: var(--fg-2);
     font-size: var(--fs-xs);
   }
   .lg {
