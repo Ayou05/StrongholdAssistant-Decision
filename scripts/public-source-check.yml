@@ -1,0 +1,53 @@
+name: Build public source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: src/ui/package-lock.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check and build interface
+        run: |
+          npm ci --prefix src/ui
+          npm run check --prefix src/ui
+          npm run build --prefix src/ui
+          python scripts/check-badge-decision-bundle.py
+      - name: Replay interface decisions
+        working-directory: src/ui
+        run: node --test
+      - name: Compile desktop source
+        run: dotnet build StrongholdAssistant.sln -c Release
+      - name: Smoke Windows interface and native OCR without game
+        shell: pwsh
+        run: ./scripts/Check-WindowsRuntime.ps1
+      - name: Run source-only decision and catalog tests
+        run: dotnet test src/StrongholdAssistant.Tests/StrongholdAssistant.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~ShopSnapshotStaysStableUntilAChoiceInputChanges|FullyQualifiedName~DisplayedShopActionCannotRunAfterStrategyChanges|FullyQualifiedName~OpeningSecondRequiresOneFreshConfirmedReserveAndCompleteShelf|FullyQualifiedName~TradeoffUsesObservedPriceMoneyAndHeldCopies|FullyQualifiedName~ObservableShopFactsRemainAvailableWithoutAModelRecommendation|FullyQualifiedName~PrtsReferenceTests|FullyQualifiedName~ClearSimulatorTests|FullyQualifiedName~SklandCatalogTests|FullyQualifiedName~PlacementAdapterTests|FullyQualifiedName~IncomeSharingTests|FullyQualifiedName~EconomyHistoryTests|FullyQualifiedName~NonFlyingTrainingKeepsOnlyGroundRoutes|FullyQualifiedName~ReadGroundGroupRemovesFlyingAndUnmatchedNameRestoresPossibilities|FullyQualifiedName~MissingStreamsKeepRoutesAndBossSpotsUnchanged|FullyQualifiedName~BossRoutesAndSpotsArePreserved"
+      - name: Compile badge runner and opening recognizer
+        run: |
+          dotnet build src/StrongholdAssistant.BadgeNight/StrongholdAssistant.BadgeNight.csproj -c Release
+          dotnet build src/StrongholdAssistant.OpeningRecognizer/StrongholdAssistant.OpeningRecognizer.csproj -c Release
+      - name: Stage Windows host assemblies
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path out/candidate-host -Force | Out-Null
+          Copy-Item src/StrongholdAssistant.Host/bin/Release/net8.0-windows/StrongholdAssistant.dll out/candidate-host/
+          Copy-Item src/ASPAssistant.Core/bin/Release/net8.0-windows/ASPAssistant.Core.dll out/candidate-host/
+          if ((Get-ChildItem out/candidate-host -File).Count -ne 2) { throw 'Windows host assemblies missing' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-host-assemblies-${{ github.sha }}
+          path: out/candidate-host/
+          retention-days: 7

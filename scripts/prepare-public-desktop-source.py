@@ -39,39 +39,7 @@ PUBLIC_PATCH_AUTHOR = b"Ayou05@users.noreply.github.com"
 # The development tree inherits upstream release jobs. The public source uses
 # an independent build check, with no upstream MirrorChyan product ID or
 # private screenshot fixtures.
-SOURCE_CHECK = """name: Build public source
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-jobs:
-  windows-build:
-    runs-on: windows-latest
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: src/ui/package-lock.json
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
-      - name: Check and build interface
-        run: |
-          npm ci --prefix src/ui
-          npm run check --prefix src/ui
-          npm run build --prefix src/ui
-      - name: Compile desktop source
-        run: dotnet build StrongholdAssistant.sln -c Release
-      - name: Compile badge runner and opening recognizer
-        run: |
-          dotnet build src/StrongholdAssistant.BadgeNight/StrongholdAssistant.BadgeNight.csproj -c Release
-          dotnet build src/StrongholdAssistant.OpeningRecognizer/StrongholdAssistant.OpeningRecognizer.csproj -c Release
-"""
+SOURCE_CHECK = Path(__file__).with_name("public-source-check.yml").read_text(encoding="utf-8")
 
 
 def included(name: str) -> bool:
