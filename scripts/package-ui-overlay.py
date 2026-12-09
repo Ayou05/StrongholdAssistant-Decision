@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import zipfile
@@ -21,10 +22,22 @@ def main() -> None:
     parser.add_argument("updated_ui", type=Path, help="newly built src/ui/dist directory")
     parser.add_argument("output_zip", type=Path)
     parser.add_argument("--base-name", required=True, help="exact full ZIP filename this update fits")
+    parser.add_argument("--base-zip", required=True, type=Path, help="the exact published full ZIP")
+    parser.add_argument("--revision", required=True, help="source commit used to build updated_ui")
     args = parser.parse_args()
+    if args.base_zip.name != args.base_name:
+        parser.error("--base-name does not match --base-zip")
     base, updated = files(args.base_ui), files(args.updated_ui)
     if "index.html" not in base or "index.html" not in updated:
         parser.error("both UI directories need index.html")
+    with zipfile.ZipFile(args.base_zip) as source:
+        published = {name.removeprefix(PREFIX) for name in source.namelist()
+                     if name.startswith(PREFIX) and not name.endswith("/")}
+        if published != set(base) or any(source.read(PREFIX + name) != path.read_bytes()
+                                         for name, path in base.items()):
+            parser.error("base_ui is not the UI in --base-zip")
+    with args.base_zip.open("rb") as stream:
+        base_digest = hashlib.file_digest(stream, "sha256").hexdigest()
     changed = [name for name, path in sorted(updated.items())
                if name not in base or path.read_bytes() != base[name].read_bytes()]
     if "index.html" not in changed:
@@ -44,10 +57,18 @@ def main() -> None:
     with zipfile.ZipFile(args.output_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name in changed:
             archive.write(updated[name], PREFIX + name)
+        archive.writestr("StrongholdAssistant-candidate/UI-REVISION.txt", args.revision + "\r\n")
+        archive.writestr("StrongholdAssistant-candidate/UI-BUILD-RECEIPT.json",
+                         json.dumps({"uiSource": args.revision, "baseZipSha256": base_digest,
+                                     "scope": "UI update over the named full ZIP; runtime files unchanged"},
+                                    ensure_ascii=False, indent=2) + "\n")
         archive.writestr("StrongholdAssistant-candidate/UI-UPDATE-READ-ME.txt", readme)
     with zipfile.ZipFile(args.output_zip) as archive:
-        if archive.testzip() is not None:
+        if archive.testzip() is not None or len(archive.namelist()) != len(set(archive.namelist())):
             raise RuntimeError("UI update ZIP failed integrity check")
+        receipt = json.loads(archive.read("StrongholdAssistant-candidate/UI-BUILD-RECEIPT.json"))
+        if receipt["baseZipSha256"] != base_digest:
+            raise RuntimeError("UI update base digest does not match")
         for name in referenced:
             if name not in base and PREFIX + name not in archive.namelist():
                 raise RuntimeError(f"UI update leaves {name} unavailable")
