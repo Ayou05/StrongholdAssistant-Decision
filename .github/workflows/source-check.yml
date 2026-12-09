@@ -24,6 +24,7 @@ jobs:
           npm ci --prefix src/ui
           npm run check --prefix src/ui
           npm run build --prefix src/ui
+          python scripts/check-badge-decision-bundle.py
       - name: Compile desktop source
         run: dotnet build StrongholdAssistant.sln -c Release
       - name: Compile badge runner and opening recognizer

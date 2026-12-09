@@ -12,6 +12,7 @@ function Run([scriptblock]$Command) {
     & $Command
     if ($LASTEXITCODE -ne 0) { throw "命令执行失败：$Command" }
 }
+Run { python scripts/check-badge-decision-bundle.py }
 # 只记录已提交且干净的产品输入；测试文件不影响包指纹。
 $release = [IO.Path]::GetFullPath((Join-Path $root 'out/release'))
 $zip = Join-Path $release "StrongholdAssistant-v$Version-win-x64.zip"
