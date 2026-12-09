@@ -133,7 +133,7 @@
     && item.recommendable) ?? null)
   const modelDecision = $derived.by(() => {
     if (!shop || shopReviewPending) return null
-    const action = actionableShopStep(shop, !app.target || targetUsable, app.catalog.operators)
+    const action = actionableShopStep(shop, !app.target || targetUsable, app.catalog.operators, facts)
     if (!action) return null
     const name = action.targetId ? app.catalog.operators.find((op) => op.charId === action.targetId)?.name : null
     const ledger = app.shopAdvice?.tradeoff
@@ -150,7 +150,7 @@
         ? `${action.kind === 'buy' && ledger.heldCopies ? `场上和备战已有同名 ${ledger.heldCopies} 张；` : ''}当前 ${ledger.moneyBefore}，本次花 ${ledger.actionCost} 后余 ${ledger.moneyAfter}${action.kind !== 'upgrade' && ledger.upgradeCost !== null ? `，升本需 ${ledger.upgradeCost}` : ''}。${upgradeTradeoff}单人模型估算；手牌与待入账资金尚未读到。`
         : `已覆盖策略下的单人规程当前操作建议；尚未覆盖多人和完整长期收益。`,
       action: app.settings.decisionView === 'expert' && app.shopAdvice?.alternatives?.some(option =>
-        actionableShopStep(option.action, !app.target || targetUsable, app.catalog.operators))
+        actionableShopStep(option.action, !app.target || targetUsable, app.catalog.operators, facts))
         ? '比较可选操作' : '看商店建议', target: 'match-shop-advice',
     }
   })

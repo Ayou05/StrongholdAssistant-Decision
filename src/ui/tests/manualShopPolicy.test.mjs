@@ -244,8 +244,21 @@ test('withholds action when shop money is stale or the chosen lineup is blocked'
   assert.equal(manualShopStep(facts(10, offer.routeCards), economy, due, true, null, new Set(['关键卡'])), null)
   assert.equal(manualShopStep({ ...facts(10, offer.routeCards), rosterFresh: false }, economy, due, true, new Set(), new Set(['关键卡'])), null)
   assert.equal(manualShopStep({ ...facts(10, offer.routeCards), shelfComplete: false }, economy, due, true, new Set(), new Set(['关键卡'])), null)
-  assert.equal(manualShopStep({ ...facts(10, offer.routeCards), benchFull: null }, economy, due, true, new Set(), new Set(['关键卡'])), null)
+  assert.equal(manualShopStep({ ...facts(10, offer.routeCards), benchFull: null }, economy, due, true, new Set(), new Set(['关键卡']))?.kind, 'upgrade')
   assert.equal(manualShopStep({ ...facts(10, offer.routeCards), visibleOffers: [] }, economy, due, true, new Set(), new Set(['关键卡'])), null)
+})
+
+test('unknown bench capacity still allows safe upgrade and confirmed promotion, but not an ordinary buy', () => {
+  const key = card('关键卡', 'key', 3)
+  const unknown = { ...facts(10, [key]), benchFull: null }
+  assert.equal(manualShopStep(unknown, economy, null, true, new Set(), new Set(['关键卡']))?.title,
+    '先确认整备区空位')
+  const third = { ...unknown, thirdCopies: [{ shopSlot: 0, targetId: 'key', name: '关键卡',
+    price: 3, normalCopies: 2 }] }
+  assert.equal(manualShopStep(third, { ...economy, level: 5 }, null, true,
+    new Set(['关键卡']), new Set(['关键卡']))?.kind, 'buy')
+  assert.equal(manualShopStep({ ...facts(10, []), benchFull: null, freeRefresh: true },
+    economy, null, true, new Set(), new Set())?.kind, 'refresh')
 })
 
 test('withdraws a purchase after a same-balance refresh changes its slot or price', () => {
