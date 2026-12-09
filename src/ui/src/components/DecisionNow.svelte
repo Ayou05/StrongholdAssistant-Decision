@@ -23,7 +23,7 @@
   const economy = $derived(match.economy)
   let now = $state(Date.now())
   $effect(() => {
-    const timer = setInterval(() => (now = Date.now()), 5000)
+    const timer = setInterval(() => (now = Date.now()), 1000)
     return () => clearInterval(timer)
   })
   const freshEconomy = $derived(!!economy && now - new Date(economy.readAt).getTime() < 20_000)

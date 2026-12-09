@@ -72,20 +72,18 @@ export function reviewedVisibleRouteCards(facts: ShopFacts | null, operators: re
 /** A direct shop action must still refer to a playable route and a known shop card. */
 export function actionableShopStep(
   action: ShopAdvice['action'], targetReady: boolean, operators: readonly Operator[],
-  facts?: ShopFacts | null,
+  facts: ShopFacts | null,
 ): NonNullable<ShopAdvice['action']> | null {
   if (!action || !targetReady) return null
   if (action.kind !== 'buy') return action
   const operator = operators.find(item => item.charId === action.targetId)
   if (!Number.isInteger(action.shopSlot) || action.shopSlot! < 0 || action.shopSlot! >= 6
     || !operator || operator.obtain) return null
-  if (facts !== undefined) {
-    const offer = facts?.visibleOffers?.find(item => item.shopSlot === action.shopSlot)
-    if (!facts?.shelfComplete || !facts.rosterFresh || offer?.name !== operator.name) return null
-    if (facts.benchFull !== false && ![...facts.thirdCopies, ...(facts.secondCopies ?? [])].some(copy =>
-      copy.shopSlot === action.shopSlot && copy.targetId === action.targetId
-      && copy.name === offer.name && copy.price === offer.price
-      && copy.normalCopies === copiesNeededForPromotion(copy.name ?? '') - 1)) return null
-  }
+  const offer = facts?.visibleOffers?.find(item => item.shopSlot === action.shopSlot)
+  if (!facts?.shelfComplete || !facts.rosterFresh || offer?.name !== operator.name) return null
+  if (facts.benchFull !== false && ![...facts.thirdCopies, ...(facts.secondCopies ?? [])].some(copy =>
+    copy.shopSlot === action.shopSlot && copy.targetId === action.targetId
+    && copy.name === offer.name && copy.price === offer.price
+    && copy.normalCopies === copiesNeededForPromotion(copy.name ?? '') - 1)) return null
   return action
 }
