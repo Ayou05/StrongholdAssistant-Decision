@@ -160,7 +160,7 @@ export function openShopDecision(e: Economy, facts: Facts | null | undefined,
         : new Set([...boardNames].filter((name): name is string => name != null)), operators)
     choices.push({ kind: 'refresh', priority: refresh === 0 && !facts.benchFull ? 30 : 10, cost: refresh,
       title: refresh === 0 ? '点商店的免费刷新' : '点商店刷新',
-      note: `换掉当前商品，花 ${refresh}，${effect.note}余 ${e.money - refresh + effect.refund}。${miracleTier === e.level ? `PRTS：奇迹已读到 100 层，至少有一名 ${miracleTier} 阶干员；不保证是目标卡。` : ''}${refresh === 0 ? '免费刷新次数可留到后续回合。' : ''}其余新商品未知。` })
+      note: `换掉当前商品，花 ${refresh}，${effect.note}余 ${e.money - refresh + effect.refund}。${miracleTier === e.level ? `奇迹二阶段已达 100 层：刷新后最右侧固定为 ${miracleTier} 阶干员，具体是谁未知。` : ''}${refresh === 0 ? '免费刷新次数可留到后续回合。' : ''}其余新商品未知。` })
   } else if (!facts.freeRefresh && refresh == null) {
     missing.push('刷新费用未读到，本次未比较付费刷新。')
   }

@@ -323,11 +323,11 @@ test('a free refresh explains its carryover and a verified miracle tier without 
   const result = manualShopStep(offered, levelFive, null, true, new Set(), new Set(),
     new Set(), null, new Set(), null, 5)
   assert.equal(result?.kind, 'refresh')
-  assert.match(result.note, /至少有一名 5 阶干员；不保证是目标卡/)
+  assert.match(result.note, /奇迹二阶段已达 100 层：刷新后最右侧固定为 5 阶干员，具体是谁未知/)
   assert.match(result.alternative.title, /免费刷新留到后面/)
   assert.match(result.alternative.note, /空格仍补新牌.*普通资金在本轮结束时清零/)
   const unconfirmed = manualShopStep(offered, levelFive, null, true, new Set(), new Set())
-  assert.doesNotMatch(unconfirmed.note, /至少有一名 5 阶干员/)
+  assert.doesNotMatch(unconfirmed.note, /奇迹二阶段/)
 })
 
 test('does not recommend an ordinary purchase with the bench full', () => {
