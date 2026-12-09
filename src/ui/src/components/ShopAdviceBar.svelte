@@ -1,6 +1,6 @@
 <script lang="ts">
   import { app } from '../lib/state.svelte'
-  import { actionableShopStep, currentShopFacts, reviewedVisibleRouteCards, reviewedVisibleThirdCopy } from '../lib/shopEvidence'
+  import { actionableShopStep, freshShopFacts, reviewedVisibleRouteCards, reviewedVisibleThirdCopy } from '../lib/shopEvidence'
   import { assessLineupCandidate, lineupRecommendationReady } from '../lib/lineupAssessment'
   import { dueLineupUpgrade } from '../lib/plannedUpgrade'
   import Icon from './Icon.svelte'
@@ -8,6 +8,11 @@
   // 商店建议（409，单人规程，设置「商店建议」打开才有）：模型来自 garrison-rl（作者 CarlosDJY）。
   // 一行：「建议 买第 2 格 摆渡人 · 把握 62%」；给不出时说一句为什么、怎么办。
   const a = $derived(app.shopAdvice)
+  let now = $state(Date.now())
+  $effect(() => {
+    const timer = setInterval(() => (now = Date.now()), 5000)
+    return () => clearInterval(timer)
+  })
   const name = (charId: string | null) => (charId ? app.catalog.operators.find((o) => o.charId === charId)?.name : undefined)
   function actionLabel(action: { kind: 'buy' | 'refresh' | 'upgrade'; targetId: string | null; shopSlot: number | null }) {
     if (action.kind === 'refresh') return '刷新商店'
@@ -36,7 +41,7 @@
     ['unsupportedTopAction', '这一轮模型更想卖人或直接结束，先不给建议'],
   ]
   const reason = $derived(a?.status === 'unavailable' ? (REASONS.find(([k]) => a.missingInputs.includes(k))?.[1] ?? null) : null)
-  const facts = $derived(currentShopFacts(a, app.match.economy))
+  const facts = $derived(freshShopFacts(a, app.match.economy, now))
   const targetAssessment = $derived(app.target ? assessLineupCandidate(app.target, app.catalog, app.match) : null)
   const targetReady = $derived(!app.target || (targetAssessment?.status !== 'blocked'
     && lineupRecommendationReady(app.target, app.catalog)))

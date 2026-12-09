@@ -21,7 +21,7 @@
   import { api } from '../lib/api'
   import { field } from '../lib/field.svelte'
   import { openingRoutes } from '../lib/openingRoutes'
-  import { currentShopFacts } from '../lib/shopEvidence'
+  import { freshShopFacts } from '../lib/shopEvidence'
   import { openMenu, operatorMenu, slotMenu } from '../lib/menu.svelte'
 
   // 本局：开局识别到的信息，排版仿游戏「确认本局信息」页；可手动修正；后面接本局能用的已存阵容
@@ -134,7 +134,12 @@
   // 工作台里够宽就排成三栏（宽度按页面自己量，侧栏里不会触发）
   let pageW = $state(0)
   const wide = $derived(app.workbench && pageW >= 960)
-  const currentFacts = $derived(currentShopFacts(app.shopAdvice, m.economy))
+  let shopNow = $state(Date.now())
+  $effect(() => {
+    const timer = setInterval(() => (shopNow = Date.now()), 5000)
+    return () => clearInterval(timer)
+  })
+  const currentFacts = $derived(freshShopFacts(app.shopAdvice, m.economy, shopNow))
   const routeRoster = $derived.by(() => {
     const state = field.state
     const round = m.economy?.round

@@ -21,6 +21,13 @@ export function currentShopFacts(advice: ShopAdvice | null, economy: Economy | n
     ? facts : null
 }
 
+/** Do not keep a purchase suggestion after the HUD has stopped updating. */
+export function freshShopFacts(advice: ShopAdvice | null, economy: Economy | null, now: number) {
+  if (!economy?.readAt || !Number.isFinite(Date.parse(economy.readAt))
+    || now - Date.parse(economy.readAt) >= 20_000) return null
+  return currentShopFacts(advice, economy)
+}
+
 /** A change to any input that can affect a shop choice withdraws the old
  * recommendation immediately, even if this round's displayed money matches. */
 export function shopAdviceContext(match: MatchInfo): string {
