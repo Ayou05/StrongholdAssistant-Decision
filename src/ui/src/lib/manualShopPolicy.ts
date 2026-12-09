@@ -221,7 +221,7 @@ export function manualShopStep(
   }
   if (canUpgrade) {
     const other = buy ?? eligible[0]
-    if (economy.level === 5 && facts.freeRefresh && facts.frozen === false && stagePair
+    if (economy.level === 5 && facts.freeRefresh && facts.frozen != null && stagePair
       && eligible.length === 0 && !bondOffer) {
       return {
         kind: 'refresh', reason: 'promotion_search', shopSlot: null,
@@ -237,7 +237,7 @@ export function manualShopStep(
     const paidRefresh = !facts.freeRefresh && facts.refreshCost != null && facts.refreshCost > 0
       ? facts.refreshCost : null
     const afterRefresh = paidRefresh == null ? null : money - paidRefresh + refreshEffect.refund
-    const promotionSearchAlternative = economy.level === 5 && facts.frozen === false && stagePair
+    const promotionSearchAlternative = economy.level === 5 && facts.frozen != null && stagePair
       && eligible.length === 0 && !bondOffer && paidRefresh != null
       && afterRefresh != null && afterRefresh >= upgradeCost!
       ? { title: `改为先刷新找${stagePair}的${copiesNeededForPromotion(stagePair) === 2 ? '第二' : '第三'}张`,
@@ -288,7 +288,7 @@ export function manualShopStep(
   const refreshCost = facts.freeRefresh ? 0 : facts.refreshCost
   const noActionableCard = eligible.length === 0 && !promotion && !bondOffer
   if (noActionableCard && facts.benchFull !== true && refreshCost != null && refreshCost >= 0
-    && refreshCost <= money && (facts.freeRefresh || facts.frozen !== true)) {
+    && refreshCost <= money) {
     const after = money - refreshCost + refreshEffect.refund
     if (refreshCost > 0 && economy.rule === 'carry' && money >= 5 && after < 5) {
       return {
