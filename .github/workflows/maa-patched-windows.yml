@@ -59,7 +59,17 @@ jobs:
         shell: pwsh
         run: |
           dotnet publish fork/src/StrongholdAssistant.OpeningRecognizer -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o bundle/recognizer
+          # dotnet single-file publish warns that MaaFramework native DLLs were
+          # excluded. Keep the win-x64 native runtime beside the recognizer.
+          $runtime = Get-ChildItem "$env:USERPROFILE/.nuget/packages/maa.framework.runtime.win-x64" -Directory | Sort-Object Name -Descending | Select-Object -First 1
+          if (-not $runtime) { throw 'MaaFramework win-x64 native runtime missing from NuGet cache' }
+          $native = 'bundle/recognizer/runtimes/win-x64/native'
+          New-Item $native -ItemType Directory -Force | Out-Null
+          Copy-Item (Join-Path $runtime.FullName 'bin/*.dll') $native -Force
           Get-ChildItem bundle/recognizer/runtimes -Directory | Where-Object Name -ne 'win-x64' | Remove-Item -Recurse -Force
+          foreach ($name in @('MaaFramework.dll', 'MaaToolkit.dll', 'MaaUtils.dll', 'fastdeploy_ppocr_maa.dll', 'onnxruntime_maa.dll')) {
+            if (-not (Test-Path (Join-Path $native $name))) { throw "Opening recognizer native runtime missing: $name" }
+          }
       - name: Assemble patched portable bundle
         shell: pwsh
         run: |
