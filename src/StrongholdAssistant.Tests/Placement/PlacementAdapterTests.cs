@@ -149,9 +149,12 @@ public class PlacementAdapterTests(ITestOutputHelper output)
     {
         var ops = await new ASPAssistant.Core.Placement.JsonDataStore(Data).LoadOperatorsAsync();
         var planner = new PlacementPlanner(ops.ToDictionary(o => o.Name), []);
-        var pending = ops.Where(op => op.Obtain?.StartsWith("PRTS 图鉴已收录", StringComparison.Ordinal) == true).ToArray();
-        Assert.All(pending, op => Assert.False(planner.CanPlace(op.Name), op.Name));
-        Assert.All(ops.Except(pending), op => Assert.True(planner.CanPlace(op.Name), op.Name));
+        using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(Data, "operators.json")));
+        var pending = source.RootElement.GetProperty("operators").EnumerateArray()
+            .Where(entry => entry.TryGetProperty("inShopPool", out var pool) && pool.ValueKind == JsonValueKind.False)
+            .Select(entry => entry.GetProperty("name").GetString()!).ToHashSet();
+        Assert.All(ops.Where(op => pending.Contains(op.Name)), op => Assert.False(planner.CanPlace(op.Name), op.Name));
+        Assert.All(ops.Where(op => !pending.Contains(op.Name)), op => Assert.True(planner.CanPlace(op.Name), op.Name));
         foreach (var name in new[] { "凯尔希", "陈", "银灰", "能天使", "暴躁铁皮", "Pith（优等生）" })
         {
             var profile = ops.Single(o => o.Name == name).Profile!;
