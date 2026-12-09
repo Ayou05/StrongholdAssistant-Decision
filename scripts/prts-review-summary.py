@@ -22,6 +22,46 @@ def safe(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
+HELP_PRIORITY_TOPICS = (
+    ('初始计数', '刷新权重', '计数小于等于0', '调配池中的干员'),
+    ('【奇迹】的二阶段', '刷新后将最右侧'),
+    ('获得1次晋升奖励', '高于调度中心等级1阶'),
+    ('交换位置', '重新选择部署方向'),
+    ('限伤机制', '30万'),
+    ('调和', '所有核心盟约激活计数'),
+    ('佩戴的装备无法手动卸除', '卸除至整备区'),
+    ('整备区内的干员亦会参与', '同名干员同时', '临时层数'),
+    ('自选加入的干员不会拥有任何特质', '特质的发动', '休整期结束时'),
+    ('机变阶段', '16 秒独立决策', '悬赏通用规则'),
+    ('非领袖敌人进入传送门', '传送门'),
+    ('叠加层', '在调度中心出现'),
+    ('免费刷新次数', '手动刷新时优先', '回合刷新'),
+    ('冻结按钮', '冻结补给', '冻结后'),
+    ('获得类', '晋升奖励', '干员晋升'),
+    ('传送门', '全局总血池', '联防阶段'),
+    ('奇迹', '等阶 ≤', '调度中心等级', '升级消耗'),
+    ('剩余资金将清零', '资金消耗'),
+    ('全局总血池', '领袖作战阶段没有联防阶段'),
+    ('目前战场区干员和精锐情况',),
+    ('已激活的盟约和层数',),
+    ('点击任意玩家的头像', '再次点击玩家的头像可以前往观战'),
+    ('使用的策略（不会显示指令）', '当前指令效果'),
+    ('头像正下方显示玩家的生命值',),
+    ('在全屏面板中，再次点击玩家的头像可以前往观战',),
+)
+
+
+def priority_indices(rows: list[str]) -> list[int]:
+    selected: list[int] = []
+    for terms in HELP_PRIORITY_TOPICS:
+        match = next((index for term in terms for index, row in enumerate(rows)
+                      if index not in selected and term in row), None)
+        if match is not None:
+            selected.append(match)
+    selected.extend(index for index in range(len(rows)) if index not in selected)
+    return selected
+
+
 def disagreement_delta(current, known):
     """Report changes in unresolved conflicts, never treating a known conflict as approved."""
     def operator_key(row):
@@ -93,8 +133,11 @@ def prts_compare_delta(previous_revid: int, current_revid: int, limit: int = 7,
         return ['PRTS 修订差异未列出正文变动；请打开原文核对页面结构。']
     def clip(value: str) -> str:
         return value[:135] + ('…' if len(value) > 135 else '')
+    rows = parser.rows
+    if page_label == '帮助页':
+        rows = [rows[index] for index in priority_indices([old + ' ' + new for old, new in rows])]
     lines = []
-    for old, new in parser.rows[:limit]:
+    for old, new in rows[:limit]:
         lines.append(f'PRTS 修订差异：旧「{clip(old)}」→ 新「{clip(new)}」' if old and new else
                      f'PRTS 修订差异：{"新稿" if new else "旧稿删去"}「{clip(new or old)}」')
     if len(parser.rows) > limit:
@@ -185,36 +228,7 @@ def help_page_delta(manifest_path: Path, previous_revid: int | None, limit: int 
         return ['正文逐行未变；可能是页面格式或抓取结构变化，请核对原文。']
     # The first diff lines may be spelling edits. Give each gameplay area one
     # slot so a revised refresh or co-op rule is not buried below them.
-    topics = (
-        ('限伤机制', '30万'),
-        ('调和', '所有核心盟约激活计数'),
-        ('佩戴的装备无法手动卸除', '卸除至整备区'),
-        ('整备区内的干员亦会参与', '同名干员同时', '临时层数'),
-        ('自选加入的干员不会拥有任何特质', '特质的发动', '休整期结束时'),
-        ('机变阶段', '16 秒独立决策', '悬赏通用规则'),
-        ('非领袖敌人进入传送门', '传送门'),
-        ('叠加层', '在调度中心出现'),
-        ('免费刷新次数', '手动刷新时优先', '回合刷新'),
-        ('冻结按钮', '冻结补给', '冻结后'),
-        ('获得类', '晋升奖励', '干员晋升'),
-        ('传送门', '全局总血池', '联防阶段'),
-        ('奇迹', '等阶 ≤', '调度中心等级', '升级消耗'),
-        ('剩余资金将清零', '资金消耗'),
-        ('全局总血池', '领袖作战阶段没有联防阶段'),
-        ('目前战场区干员和精锐情况',),
-        ('已激活的盟约和层数',),
-        ('点击任意玩家的头像', '再次点击玩家的头像可以前往观战'),
-        ('使用的策略（不会显示指令）', '当前指令效果'),
-        ('头像正下方显示玩家的生命值',),
-        ('在全屏面板中，再次点击玩家的头像可以前往观战',),
-    )
-    selected: list[int] = []
-    for terms in topics:
-        match = next((index for term in terms for index, (raw, _) in enumerate(changes)
-                      if index not in selected and term in raw), None)
-        if match is not None:
-            selected.append(match)
-    selected.extend(index for index in range(len(changes)) if index not in selected)
+    selected = priority_indices([raw for raw, _ in changes])
     shown = [changes[index][1] for index in selected[:limit]]
     remaining = []
     if len(changes) > limit:

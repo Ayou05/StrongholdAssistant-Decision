@@ -1,5 +1,5 @@
 {
-  "source_head": "ab2e0974a310bdb28e541a7e3dc6b5ccd21dcbea",
+  "source_head": "647a7be2d42f121639f8b31ab5b59b4b490fa7e0",
   "scope": "desktop app, local data tools, MAA patches; no Git history, player captures, test frames, website or deployment files",
   "files": [
     {
@@ -5500,7 +5500,7 @@
     {
       "path": "data/prts_source_revisions.json",
       "size": 1392,
-      "sha256": "ee2fb28a02cb530108f3381327a1573719701c064e2361b57957c658886b49d8"
+      "sha256": "56af0699e8b3211d955777ec7a6a33579ba49118db26490a3080972853ba430e"
     },
     {
       "path": "data/recognition/tier_samples.json",
@@ -12394,8 +12394,8 @@
     },
     {
       "path": "scripts/prts-review-summary.py",
-      "size": 35298,
-      "sha256": "812c7515da7076ddf956b0e612ab1508acfdb913af7b6018548d89a066752a16"
+      "size": 35768,
+      "sha256": "f6c4d094b6dc0243891a30a001b14976a336a965c270f67bee4df0107bc2466d"
     },
     {
       "path": "scripts/prts-revision-preflight.py",
@@ -24519,8 +24519,8 @@
     },
     {
       "path": "tools/tests/test_prts_help_page_delta.py",
-      "size": 11904,
-      "sha256": "6bac6b24bad4263e46014c0ed2cfdc8693dd90140c1f9202530262c89daf53eb"
+      "size": 13759,
+      "sha256": "99c120d4ba34712a6f56383592e1ec3398e235941980acac0673189f01f0634a"
     },
     {
       "path": "tools/tests/test_prts_map_review_snapshot.py",

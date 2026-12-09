@@ -44,6 +44,17 @@ class HelpPageDeltaTests(unittest.TestCase):
             self.assertIn('规程主页旧版', module.prts_compare_delta(
                 457202, 458392, page_label='规程主页')[0])
 
+    def test_prts_diff_fallback_prioritizes_shop_pool_rule(self):
+        diff = ('<tr><td class="diff-deletedline"><div>撤回按钮改名</div></td>'
+                '<td class="diff-addedline"><div>撤回按钮新名称</div></td></tr>'
+                '<tr><td class="diff-deletedline"></td>'
+                '<td class="diff-addedline"><div>调配池计数决定刷新权重。</div></td></tr>')
+        payload = json.dumps({'compare': {'fromrevid': 10, 'torevid': 11, '*': diff}}).encode()
+        with patch.object(module, 'urlopen', return_value=io.BytesIO(payload)):
+            changes = module.prts_compare_delta(10, 11, limit=1)
+        self.assertIn('调配池计数', changes[0])
+        self.assertIn('另有 1 处', changes[1])
+
     def test_protocol_page_change_has_bounded_source_excerpt(self):
         diff = ('<tr><td class="diff-deletedline"><div>旧帮助入口</div></td>'
                 '<td class="diff-addedline"><div>新帮助入口</div></td></tr>')
@@ -96,6 +107,25 @@ class HelpPageDeltaTests(unittest.TestCase):
             self.assertIn('全局总血池', changes[2])
             self.assertTrue(all('旧「旧的' not in row for row in changes[:3]))
             self.assertIn('另有', changes[3])
+
+    def test_shop_pool_rule_is_visible_before_layout_rewrite(self):
+        with tempfile.TemporaryDirectory() as folder:
+            old = Path(folder) / 'old'
+            new = Path(folder) / 'new'
+            for directory, revision, body in (
+                (old, 10, '相同\n标题旧写法\n相同2\n帮助页布局说明\n结尾\n'),
+                (new, 11, '相同\n标题新写法\n相同2\n帮助页布局说明调整\n'
+                 '调配池中的干员按剩余计数决定刷新权重。\n结尾\n'),
+            ):
+                source = directory / 'sources/prts'
+                source.mkdir(parents=True)
+                (source / 'help-v2.txt').write_text(body, encoding='utf-8')
+                (directory / 'manifest.json').write_text(json.dumps({
+                    'sourceRefs': [{'title': '卫戍协议/帮助v2', 'revid': revision}]
+                }, ensure_ascii=False), encoding='utf-8')
+            changes = module.help_page_delta(new / 'manifest.json', 10, limit=1)
+            self.assertIn('调配池', changes[0])
+            self.assertIn('另有', changes[1])
 
     def test_unrelated_single_line_replacement_is_not_called_old_new_rule(self):
         with tempfile.TemporaryDirectory() as folder:
