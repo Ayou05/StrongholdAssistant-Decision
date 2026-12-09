@@ -16,6 +16,24 @@ public sealed class ShopAdviceTests(ITestOutputHelper output)
     private sealed record Example(MatchState State, ShopContext Context, Dictionary<string, string> Hashes, int Top);
 
     [Fact]
+    public async Task ShopSnapshotStaysStableUntilAChoiceInputChanges()
+    {
+        var dir = Directory.CreateTempSubdirectory();
+        var api = await HostApi.CreateAsync(Data, dir.FullName);
+        try
+        {
+            var state = new MatchState { Round = MatchFact<int?>.Of(1), Money = MatchFact<int?>.Of(8),
+                StrategyId = MatchFact<string?>.Of("band_fund") };
+            string before = api.CurrentShopAdviceKey(state);
+            Assert.Equal(before, api.CurrentShopAdviceKey(state));
+            Assert.NotEqual(before, api.CurrentShopAdviceKey(state with
+            { StrategyId = MatchFact<string?>.Of("band_protect") }));
+            Assert.NotEqual(before, api.CurrentShopAdviceKey(state with { Money = MatchFact<int?>.Of(7) }));
+        }
+        finally { api.CloseShopAdvice(); dir.Delete(true); }
+    }
+
+    [Fact]
     public void OpeningSecondRequiresOneFreshConfirmedReserveAndCompleteShelf()
     {
         var operatorCard = new MatchEntity { Id = MatchFact<string?>.Of("char_ranged"),
