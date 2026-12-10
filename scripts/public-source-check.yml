@@ -28,6 +28,10 @@ jobs:
       - name: Replay interface decisions
         working-directory: src/ui
         run: node --test
+      - name: Replay observed shop trajectories
+        run: |
+          node tools/decision-replay/bad-luck.mjs
+          node tools/decision-replay/covenant-pivot.mjs
       - name: Replay collected match summary
         run: python -m unittest tools.tests.test_summarize_collection tools.tests.test_prepare_public_desktop_source tools.tests.test_assemble_manual_ui_refresh tools.tests.test_package_reviewed_overlay
       - name: Compile desktop source
