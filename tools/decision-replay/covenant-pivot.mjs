@@ -24,7 +24,8 @@ function replay(assumeUnknownSlotSold, held, { moneyCap = Infinity, carryFunds =
       const matches = offers.filter(o => members.includes(o.name))
       const affordable = matches.filter(o => o.affordable)
       const owned = members.filter(n => held.includes(n)).length
-      return { lineup: { id }, assessment: { status: 'available' }, needed: members.length,
+      return { lineup: { id }, assessment: { status: 'available' }, autoApproved: true, recommendable: true,
+        needed: members.length,
         owned, keyOwned: owned, offers: matches, keyVisible: matches.length,
         keyOffers: affordable.length, keyOfferSlots: affordable.map(o => o.shopSlot) }
     })
