@@ -55,6 +55,27 @@ class HelpPageDeltaTests(unittest.TestCase):
         self.assertIn('调配池计数', changes[0])
         self.assertIn('另有 1 处', changes[1])
 
+    def test_help_rewrite_omits_exact_moves_and_surfaces_coop_rules(self):
+        rows = [
+            ('', '策略决定初始生命值。'),
+            ('晋升会获得奖励。', ''),
+            ('', '联合模拟下，干员的初始计数为2倍，装备的初始计数不变。'),
+            ('', '晋升会获得奖励。'),
+            ('', '未被击倒的敌人扣除其所属玩家等量的生命值，每回合至多10点。'),
+            ('策略决定初始生命值。', ''),
+            ('按钮在左侧。', '按钮移至右侧。'),
+        ]
+        diff = ''.join('<tr><td class="diff-deletedline"><div>' + old + '</div></td>'
+                       '<td class="diff-addedline"><div>' + new + '</div></td></tr>'
+                       for old, new in rows)
+        payload = json.dumps({'compare': {'fromrevid': 10, 'torevid': 11, '*': diff}}).encode()
+        with patch.object(module, 'urlopen', return_value=io.BytesIO(payload)):
+            changes = module.prts_compare_delta(10, 11, limit=2)
+        self.assertIn('其所属玩家', changes[0])
+        self.assertIn('装备的初始计数不变', changes[1])
+        self.assertNotIn('晋升会获得奖励', '\n'.join(changes))
+        self.assertIn('另有 1 处', changes[-1])
+
     def test_prts_diff_surfaces_both_miracle_conditions_before_layout_edits(self):
         rows = [
             ('按钮移到右侧', '按钮移到左侧'),

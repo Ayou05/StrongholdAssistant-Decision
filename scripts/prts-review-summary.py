@@ -23,6 +23,14 @@ def safe(text):
 
 
 HELP_PRIORITY_TOPICS = (
+    ('未被击倒（或未能出场）', '其所属玩家等量的生命值'),
+    ('联防阶段衍生的敌人不具有归属',),
+    ('装备的初始计数', '干员的初始计数通常'),
+    ('未被禁用的干员', '正在贡献激活计数的干员'),
+    ('替换指令时玩家的策略', '策略及目标生命值不会变更'),
+    ('未成功执行的指令不会冷却',),
+    ('大于30万时', '大于等于30万'),
+    ('装备已满时，无法购入装备',),
     ('初始计数', '刷新权重', '计数小于等于0', '调配池中的干员'),
     ('【奇迹】的二阶段', '刷新后将最右侧'),
     ('盟约“奇迹”到达100层', '盟约"奇迹"到达100层', '【奇迹】到达100层', '奇迹”到达100层'),
@@ -113,6 +121,15 @@ class _CompareRows(HTMLParser):
             self.rows.append((self.row['old'].strip(), self.row['new'].strip()))
 
 
+def without_exact_moves(rows: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """A page restructure must not report unchanged lines as new or deleted rules."""
+    old_only = {old for old, new in rows if old and not new}
+    new_only = {new for old, new in rows if new and not old}
+    moved = old_only & new_only
+    return [(old, new) for old, new in rows
+            if not ((old in moved and not new) or (new in moved and not old))]
+
+
 def prts_compare_delta(previous_revid: int, current_revid: int, limit: int = 7,
                        page_label: str = '帮助页') -> list[str]:
     """Use PRTS's own revision diff when the previous browser capture is absent."""
@@ -134,15 +151,15 @@ def prts_compare_delta(previous_revid: int, current_revid: int, limit: int = 7,
         return ['PRTS 修订差异未列出正文变动；请打开原文核对页面结构。']
     def clip(value: str) -> str:
         return value[:135] + ('…' if len(value) > 135 else '')
-    rows = parser.rows
+    rows = without_exact_moves(parser.rows)
     if page_label == '帮助页':
         rows = [rows[index] for index in priority_indices([old + ' ' + new for old, new in rows])]
     lines = []
     for old, new in rows[:limit]:
         lines.append(f'PRTS 修订差异：旧「{clip(old)}」→ 新「{clip(new)}」' if old and new else
                      f'PRTS 修订差异：{"新稿" if new else "旧稿删去"}「{clip(new or old)}」')
-    if len(parser.rows) > limit:
-        lines.append(f'另有 {len(parser.rows) - limit} 处变动；见 PRTS 原文差异。')
+    if len(rows) > limit:
+        lines.append(f'另有 {len(rows) - limit} 处变动；见 PRTS 原文差异。')
     return lines
 
 
