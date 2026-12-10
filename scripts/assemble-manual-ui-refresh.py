@@ -40,6 +40,11 @@ def main() -> None:
         'baseZipSha256': digest(args.base),
         'scope': 'ui refresh; non-ui files and omitted static assets/data files copied from the base ZIP',
     }
+    ui_receipt = {
+        'uiSource': source,
+        'baseZipSha256': receipt['baseZipSha256'],
+        'scope': 'UI refresh over the named base ZIP; runtime files unchanged',
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(args.base) as old, ZipFile(args.output, 'w', ZIP_DEFLATED, compresslevel=6, allowZip64=True) as new:
         retained_static = set()
@@ -50,7 +55,7 @@ def main() -> None:
                     continue
                 retained_static.add(relative)
             if info.filename in {
-                PREFIX + 'MANUAL-BUILD-RECEIPT.json', PREFIX + 'UI-REVISION.txt'
+                PREFIX + 'MANUAL-BUILD-RECEIPT.json', PREFIX + 'UI-BUILD-RECEIPT.json', PREFIX + 'UI-REVISION.txt'
             }:
                 continue
             with old.open(info) as incoming, new.open(info, 'w') as outgoing:
@@ -59,6 +64,7 @@ def main() -> None:
             new.write(path, UI_PREFIX + path.relative_to(args.ui).as_posix())
         new.writestr(PREFIX + 'UI-REVISION.txt', source + '\r\n')
         new.writestr(PREFIX + 'MANUAL-BUILD-RECEIPT.json', json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
+        new.writestr(PREFIX + 'UI-BUILD-RECEIPT.json', json.dumps(ui_receipt, ensure_ascii=False, indent=2) + '\n')
     with ZipFile(args.base) as old, ZipFile(args.output) as new:
         if bad := new.testzip():
             raise ValueError(f'候选 ZIP 文件损坏：{bad}')
@@ -69,7 +75,7 @@ def main() -> None:
             if info.filename.startswith(UI_PREFIX) and info.filename[len(UI_PREFIX):] not in retained_static:
                 continue
             if info.filename in {
-                PREFIX + 'MANUAL-BUILD-RECEIPT.json', PREFIX + 'UI-REVISION.txt'
+                PREFIX + 'MANUAL-BUILD-RECEIPT.json', PREFIX + 'UI-BUILD-RECEIPT.json', PREFIX + 'UI-REVISION.txt'
             }:
                 continue
             with old.open(info) as left, new.open(info.filename) as right:
@@ -80,6 +86,8 @@ def main() -> None:
             raise ValueError('包内侧栏文件与当前构建不一致')
         if new.read(PREFIX + 'UI-REVISION.txt').decode().strip() != source:
             raise ValueError('侧栏版本标记与当前源码不一致')
+        if json.loads(new.read(PREFIX + 'UI-BUILD-RECEIPT.json')) != ui_receipt:
+            raise ValueError('界面收据与当前源码或底包不一致')
     print(json.dumps({'output': str(args.output), 'source': source, 'baseZipSha256': receipt['baseZipSha256'],
         'bundleSha256': digest(args.output), 'bundleBytes': args.output.stat().st_size,
         'entries': len(names), 'uiFiles': len(ui_files)}, ensure_ascii=False, indent=2))
